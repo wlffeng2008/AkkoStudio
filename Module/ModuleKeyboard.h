@@ -1,10 +1,12 @@
 #ifndef MODULEKEYBOARD_H
 #define MODULEKEYBOARD_H
 
+#include <QButtonGroup>
 #include <QAbstractButton>
 #include <QFrame>
 
 #include "SuperLabel.h"
+#include "keyboardbutton.h"
 
 namespace Ui {
 class ModuleKeyboard;
@@ -17,6 +19,9 @@ class ModuleKeyboard : public QFrame
 public:
     explicit ModuleKeyboard(QWidget *parent = nullptr);
     ~ModuleKeyboard();
+    static void switchLayout(int bkId);
+
+    void rebuildLayout();
 
     void setKeyFixMode();
     void setkeyHited(int id);
@@ -67,6 +72,7 @@ private:
     void setButtonEnable(QAbstractButton*btn,bool bEnable=true, bool bToDevice=true) ;
     QList<QAbstractButton*>m_disables ;
     QAbstractButton*m_curBtn = nullptr;
+    KeyboardButton *getButton(int hid);
 
     CustomTooltip *m_Menu = nullptr;
 
@@ -81,6 +87,8 @@ private:
     QPoint m_nowPt={0,0} ;
 
     QByteArray m_data0;
+
+    QButtonGroup *pNewGroup = nullptr;
 };
 
 #endif // MODULEKEYBOARD_H

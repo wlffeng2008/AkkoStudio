@@ -46,8 +46,6 @@ public:
     QString strPath2;
 };
 
-
-
 #include <QProxyStyle>
 #include <QPainter>
 #include <QPainterPath>
@@ -127,6 +125,7 @@ private:
 int getCurrentLang();
 QString getUserDataPath(const QString &strSubPath="");
 QSettings *getUserSetting();
+QString getConfigPath(const QString &strSubPath="");
 
 class MainWindow : public QMainWindow
 {
@@ -186,6 +185,7 @@ private:
     QPointF m_dragPosition;
     bool m_dragging = false;
     bool m_closeShow = false;
+    bool m_popupShow = false;
     bool m_bActive = true;
     bool m_bReadAll=false;
     bool m_KeyTesting=false;

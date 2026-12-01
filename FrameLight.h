@@ -63,7 +63,7 @@ public:
 protected:
     bool eventFilter(QObject *watched,QEvent *event) override;
     void changeEvent(QEvent *pEvt) final;
-
+    void showEvent(QShowEvent *event) final;
 
 private:
     Ui::FrameLight *ui;

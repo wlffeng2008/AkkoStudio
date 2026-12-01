@@ -625,16 +625,16 @@ DialogMouse::DialogMouse(QWidget *parent)
 
         pMacroRecord->setLayout(pVBox);
 
-        QLabel *labelRecord = new QLabel(pMacroRecord);
-        labelRecord->setAlignment(Qt::AlignCenter);
-        labelRecord->setWordWrap(true);
-        labelRecord->setFocusPolicy(Qt::StrongFocus);
-        labelRecord->setText(tr("正在录制宏,请在此界面按下/松开鼠标按键或者键盘按键......"));
-        labelRecord->setStyleSheet("QLabel{font-size: 24px; background: none; text-align: center;background-color: rgba(0, 220, 0, 0.3); } QLabel:focus{background-color:background-color: rgba(0, 220, 0, 0.5);}");
-        pHBox0->addWidget(labelRecord);
+        QPushButton *buttonRecord = new QPushButton(pMacroRecord);
+        buttonRecord->setObjectName("buttonRecord");
+        buttonRecord->setFocusPolicy(Qt::StrongFocus);
+        buttonRecord->setText(tr("正在录制宏,请在此界面按下/松开鼠标按键或者键盘按键......"));
+        buttonRecord->setStyleSheet("QPushButton{height:620px; border-radius:24px; font-size: 24px; background: none; text-align: center;background-color: rgba(0, 220, 0, 0.3); } QPushButton:focus{background-color:background-color: rgba(0, 220, 0, 0.5);}");
+
+        pHBox0->addWidget(buttonRecord);
 
         QPushButton *btnStop = new QPushButton(tr("停止录制"),pMacroRecord);
-        btnStop->setStyleSheet("QPushButton{font-size: 24px; border: 1px solid gray; background-color: #6329B6; color:white; border-radius:8px; }");
+        btnStop->setStyleSheet("QPushButton{font-size: 24px;height:32px; border: 1px solid gray; background-color: #6329B6; color:white; border-radius:8px; max-width:200px; }");
         btnStop->setCursor(Qt::PointingHandCursor);
         pHBox1->addWidget(btnStop);
         connect(btnStop,&QPushButton::clicked,this,[=]{
@@ -649,6 +649,7 @@ DialogMouse::DialogMouse(QWidget *parent)
         labelInfo->setStyleSheet("QLabel{font-size: 24px;}");
         pHBox1->addWidget(labelInfo);
         pHBox1->setSpacing(60);
+        pHBox1->setStretch(0,1);
 
         connect(this,&DialogMouse::addNewItem,this,[=](int defId,bool down){
             QString strAction(down?tr("按下"):tr("松开"));
@@ -656,7 +657,7 @@ DialogMouse::DialogMouse(QWidget *parent)
             labelInfo->setText(QString("%1 %2                %3 / 70").arg(keyMapset[defId]).arg(strAction).arg(macroGroup.count()));
         });
 
-        pVBox->setStretch(0,1);
+        pVBox->setStretch(1,0);
 
         MyEasyApp *app = dynamic_cast<MyEasyApp *>(qApp);
         static QElapsedTimer ignTm;
@@ -671,7 +672,7 @@ DialogMouse::DialogMouse(QWidget *parent)
             QWheelEvent *wEvent = static_cast<QWheelEvent*>(event);
             QWidget *widget = static_cast<QWidget*>(receiver);
 
-            if(receiver != labelRecord && m_recording)
+            if(receiver != buttonRecord && m_recording)
             {
                 return ;
                // qDebug() << "哇哈哈哈哈哈哈" << event->type();
@@ -714,7 +715,7 @@ DialogMouse::DialogMouse(QWidget *parent)
                 //if(nDelay>nLimit)
                 //    qDebug() << "Global::MouseMove   ------- " << nDelay <<"ms";
                 //ignTm.restart();
-                if(m_recording) labelRecord->setFocus();
+                if(m_recording) buttonRecord->setFocus();
             }
 
             if(event->type() == QEvent::Wheel)
@@ -983,18 +984,19 @@ DialogMouse::DialogMouse(QWidget *parent)
             QRect maskRect = ui->stackedWidget->geometry();
             recMask.setContent(pMacroRecord,ui->stackedWidget);
             recMask.raise();
-
             recMask.setStyleSheet("QDialog { background-color: rgba(220, 220, 220, 0.96); border: none; border-radius: 20px;}");
             pMacroRecord->setStyleSheet("QFrame {border: none; border-radius: 20px;}");
             pMacroRecord->setFixedSize(maskRect.width()-20,maskRect.height()-20);
+            pMacroRecord->setFocusPolicy(Qt::StrongFocus);
             pMacroRecord->show();
 
             m_insertAt = -1;
             m_recording = true;
-            QTimer::singleShot(100,this,[=]{
+            QTimer::singleShot(300,this,[=]{
                 pMacroRecord->setFocus();
-                labelRecord->setFocus();
-                labelRecord->update();
+                buttonRecord->setFocus();
+                buttonRecord->update();
+                qDebug() <<  "buttonRecord::hasFocus" << buttonRecord->hasFocus() << QApplication::focusWidget();
             });
             recMask.exec();
 
@@ -1049,7 +1051,6 @@ DialogMouse::DialogMouse(QWidget *parent)
             }
 
             saveLoadMacroContent(m_currentId,macroGroup,true);
-            //EasyToast::information("宏数据已保存！",600);
         });
 
         connect(ui->tableViewMContent->selectionModel(), &QItemSelectionModel::selectionChanged, this, [=](const QItemSelection &selected, const QItemSelection &deselected){
@@ -1404,7 +1405,7 @@ DialogMouse::DialogMouse(QWidget *parent)
             if(ui->radioButtonMLoop4->isChecked()) loopType = 4;
             if(ui->radioButtonMLoop5->isChecked()) loopType = 5;
 
-            macroKeyData.macroId = 8;						// 宏 ID
+            macroKeyData.macroId = index;						// 宏 ID
             macroKeyData.macroType = (InfortechDef::MacroType)loopType;
             macroKeyData.cycleNumber = ui->spinBoxMacroLoop->value();				// 宏循环次数
 
@@ -1423,7 +1424,7 @@ DialogMouse::DialogMouse(QWidget *parent)
                 updateButtonInfo();
             });
 
-            serviceDevice->setMacroKeyInf(keyId, macroKeyData);
+            serviceDevice->setMacroKeyInf(keyId, macroKeyData, true);
             EasyToast::information(tr("宏 设置成功！"));
         });
 
@@ -1572,7 +1573,7 @@ DialogMouse::DialogMouse(QWidget *parent)
                 dpiColors[dpiIndex] = color.name();
                 preColors[dpiIndex] = color.name();
 
-                pDpiSelBrn->setStyleSheet(QString("QPushButton{background-color: %1; border-radius:10px;}").arg(color.name()));
+                pDpiSelBrn->setStyleSheet(QString(R"( QPushButton{ background-color: %1; border-radius:10px;} )").arg(color.name()));
                 serviceDevice->setDpiColor(dpiIndex,color.name().toStdString().c_str());
 
                 SetButtonTipColor(btnsX[dpiIndex],color.name());

@@ -74,7 +74,7 @@ void FrameDeviceShow::updateBattery()
     int nlen = 0;
     if(m_pDevEI->creator == 0)
     {
-        char buf[1024] = {0};
+      static  char buf[120] = {0};
 
         hid_device *pDev = hid_open_path(strPath.toStdString().c_str());
         if(!pDev) return;
@@ -319,9 +319,7 @@ void FrameDeviceShow::setImage(const QString &image,int type)
     m_pDevEI->strImage = m_image;
     ui->labelImage->setScaledContents(true);
     ui->labelImage->setPixmap(Img);
-
 }
-
 
 void FrameDeviceShow::setSelect(bool select)
 {

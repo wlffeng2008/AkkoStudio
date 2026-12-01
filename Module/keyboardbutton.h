@@ -42,7 +42,7 @@ public:
 
     void setTipText(const QString&strText1="", const QString&strText2="");
     bool hasTip();
-
+    static void setRoundButton(bool bSet=true);
 protected:
     void paintEvent(QPaintEvent *event) override;
     bool event(QEvent *event) override;

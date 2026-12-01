@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1176</width>
-    <height>744</height>
+    <width>1126</width>
+    <height>740</height>
    </rect>
   </property>
   <property name="focusPolicy">
@@ -23,15 +23,18 @@
    <string notr="true"/>
   </property>
   <property name="styleSheet">
-   <string notr="true">QFrame#frameTop{background-color: #F6F6F6;border-radius:32px;}
-QFrame#frameBLeft{background-color: #F6F6F6;border-radius:32px;}
-QFrame#frameBRight{background-color: #F6F6F6;border-radius:32px;}
+   <string notr="true">#frameTop{background-color: #F6F6F6;border-radius:32px;}
+#frameBLeft{background-color: #F6F6F6;border-radius:32px;}
+#frameBRight{background-color: #F6F6F6;border-radius:32px;}
 </string>
   </property>
   <property name="lineWidth">
    <number>0</number>
   </property>
-  <layout class="QGridLayout" name="gridLayout">
+  <layout class="QVBoxLayout" name="verticalLayout_24" stretch="0,1">
+   <property name="spacing">
+    <number>20</number>
+   </property>
    <property name="leftMargin">
     <number>0</number>
    </property>
@@ -44,7 +47,7 @@ QFrame#frameBRight{background-color: #F6F6F6;border-radius:32px;}
    <property name="bottomMargin">
     <number>0</number>
    </property>
-   <item row="0" column="0" alignment="Qt::AlignmentFlag::AlignTop">
+   <item>
     <widget class="QFrame" name="frameTop">
      <property name="minimumSize">
       <size>
@@ -70,11 +73,23 @@ QFrame#frameBRight{background-color: #F6F6F6;border-radius:32px;}
      <property name="lineWidth">
       <number>0</number>
      </property>
-     <layout class="QHBoxLayout" name="horizontalLayout_10">
-      <property name="topMargin">
-       <number>15</number>
+     <layout class="QVBoxLayout" name="verticalLayout">
+      <property name="spacing">
+       <number>0</number>
       </property>
-      <item alignment="Qt::AlignmentFlag::AlignHCenter|Qt::AlignmentFlag::AlignTop">
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <item alignment="Qt::AlignmentFlag::AlignHCenter">
        <widget class="ModuleKeyboard" name="frameKeyboard">
         <property name="frameShape">
          <enum>QFrame::Shape::StyledPanel</enum>
@@ -87,7 +102,7 @@ QFrame#frameBRight{background-color: #F6F6F6;border-radius:32px;}
      </layout>
     </widget>
    </item>
-   <item row="1" column="0">
+   <item>
     <widget class="QFrame" name="frameBottom">
      <property name="minimumSize">
       <size>
@@ -2051,8 +2066,8 @@ QPushButton:checked { border-color: #6329B6; }</string>
                    <rect>
                     <x>0</x>
                     <y>0</y>
-                    <width>495</width>
-                    <height>60</height>
+                    <width>18</width>
+                    <height>18</height>
                    </rect>
                   </property>
                   <layout class="QHBoxLayout" name="horizontalLayout_16"/>
@@ -2082,8 +2097,8 @@ QPushButton:checked { border-color: #6329B6; }</string>
                    <rect>
                     <x>0</x>
                     <y>0</y>
-                    <width>495</width>
-                    <height>147</height>
+                    <width>16</width>
+                    <height>16</height>
                    </rect>
                   </property>
                   <layout class="QHBoxLayout" name="horizontalLayout_17">
@@ -2130,15 +2145,15 @@ QPushButton:checked { border-color: #6329B6; }</string>
    <header>togglebutton.h</header>
   </customwidget>
   <customwidget>
-   <class>ModuleLinear</class>
-   <extends>QFrame</extends>
-   <header>modulelinear.h</header>
-   <container>1</container>
-  </customwidget>
-  <customwidget>
    <class>ModuleKeyboard</class>
    <extends>QFrame</extends>
    <header>modulekeyboard.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>ModuleLinear</class>
+   <extends>QFrame</extends>
+   <header>modulelinear.h</header>
    <container>1</container>
   </customwidget>
  </customwidgets>
@@ -2147,7 +2162,7 @@ QPushButton:checked { border-color: #6329B6; }</string>
  </resources>
  <connections/>
  <buttongroups>
-  <buttongroup name="buttonGroupMT"/>
   <buttongroup name="buttonGroupStab"/>
+  <buttongroup name="buttonGroupMT"/>
  </buttongroups>
 </ui>

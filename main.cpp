@@ -18,8 +18,8 @@
 int main(int argc, char *argv[])
 {
     QApplication::setHighDpiScaleFactorRoundingPolicy(Qt::HighDpiScaleFactorRoundingPolicy::PassThrough);
-    QApplication::setAttribute(Qt::AA_EnableHighDpiScaling);      // 开启高分屏缩放
-    QApplication::setAttribute(Qt::AA_UseHighDpiPixmaps);       // 图片高清
+    //QApplication::setAttribute(Qt::AA_EnableHighDpiScaling);      // 开启高分屏缩放
+    //QApplication::setAttribute(Qt::AA_UseHighDpiPixmaps);       // 图片高清
 
 #ifdef _WIN32
     setlocale(LC_ALL, ".UTF-8");
@@ -32,10 +32,8 @@ int main(int argc, char *argv[])
 
     QTranslator translatorM;
     const QStringList uiLanguages = QLocale::system().uiLanguages();
-    qDebug() << uiLanguages;
     for (const QString &locale : uiLanguages) {
         const QString baseName = "AKKOStudio_" + QLocale(locale).name();
-        qDebug() << baseName;
         if (translatorM.load(":/i18n/" + baseName)) {
             a.installTranslator(&translatorM);
             break;
@@ -76,8 +74,8 @@ int main(int argc, char *argv[])
 
     a.setStyleSheet(R"(
 
-        * { font-family: MiSans,MiSans; border:none; color:#202020;}
-        QLabel { font-size: 14px; font-weight: 400; color: #202020;}
+        * { font-family: MiSans,MiSans; border:none; }
+        QLabel { font-size: 14px; font-weight: 400; }
 
         QLabel:disabled { color: #B3B3B3;}
 
@@ -251,7 +249,7 @@ int main(int argc, char *argv[])
 
         QCheckBox {
             color: #fff;
-            spacing: 8px; /* 方框和文字之间距离 */
+            spacing: 8px;
         }
 
         QCheckBox::indicator {
@@ -489,8 +487,6 @@ int main(int argc, char *argv[])
 
     )");
 
-    //a.setStyle("Fusion");
-    //a.setStyle(new CustomStyle);
     MainWindow w;
     w.m_pMainTrM = &translatorM;
     w.m_pMainTrA = &translatorB;

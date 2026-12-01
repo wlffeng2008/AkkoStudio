@@ -203,6 +203,21 @@ QString getUserDataPath(const QString&strSubPath)
     return strPath;
 }
 
+QString getConfigPath(const QString&strSubPath)
+{
+    QString strPath = (QApplication::applicationDirPath() + "/config").toUtf8();
+    QDir DData(strPath);
+    if(!DData.exists()) DData.mkdir(strPath);
+
+    if(!strSubPath.trimmed().isEmpty())
+    {
+        strPath += QString("/") + strSubPath + "/";
+        QDir DData(strPath);
+        if(!DData.exists()) DData.mkdir(strPath);
+    }
+
+    return strPath;
+}
 static QSettings settings0("HKEY_CURRENT_USER\\Software\\Akko",QSettings::NativeFormat);
 static QSettings settings1("HKEY_CURRENT_USER\\Software\\MonsGeek",QSettings::NativeFormat);
 
@@ -321,28 +336,28 @@ MainWindow::MainWindow(QWidget *parent)
         //     阿拉伯语(沙特阿拉伯)	ar-SA	0x0401	1025
         //     巴斯克语(巴斯克语)	eu-ES	0x042d	1069
         //     保加利亚语(保加利亚)	bg-BG	0x0402	1026
-        //     加泰罗尼亚语     	ca-ES	0x0403	1027
+        //     加泰罗尼亚语          ca-ES	0x0403	1027
         //     中文(简体，中国)    	zh-CN	0x0804	2052
-        //     中文(繁体，台湾 )	zh-TW	0x0404	1028
+        //     中文(繁体，台湾 )     zh-TW	0x0404	1028
         //     克罗地亚语(克罗地亚)	hr-HR	0x041a	1050
         //     捷克语(捷克共和国)	cs-CZ	0x0405	1029
         //     丹麦语(丹麦)      	da-DK	0x0406	1030
         //     荷兰语(荷兰)      	nl-NL	0x0413	1043
-        //     英语(美国)       	en-US	0x0409	2052
-        //     英语(英国)       	en-GB	0x0809	2057
+        //     英语(美国)           	en-US	0x0409	2052
+        //     英语(英国)           	en-GB	0x0809	2057
         //     爱沙尼亚语(爱沙尼亚)	et-EE	0x0425	1061
         //     芬兰语(芬兰)      	fi-FI	0x040b	1035
         //     法语(加拿大)      	fr-CA	0x0c0c	3084
-        //     法语(法国)       	fr-FR	0x040c	1036
+        //     法语(法国)           	fr-FR	0x040c	1036
         //     加利西亚语        	gl-ES	0x0456	1110
-        //     德语(德国)       	de-DE	0x0407	1031
+        //     德语(德国)           	de-DE	0x0407	1031
         //     希腊语(希腊)      	el-GR	0x0408	1032
-        //     希伯来语(以色列)     he-IL	0x040d	1037
+        //     希伯来语(以色列)      he-IL	0x040d	1037
         //     匈牙利语(匈牙利)    	hu-HU	0x040e	1038
         //     印度尼西亚语       	id-ID	0x0421	1057
         //     意大利语(意大利)    	it-IT	0x0410	1040
-        //     日语(日本)       	ja-JP	0x0411	1041
-        //     韩语(韩国)       	ko-KR	0x0412	1042
+        //     日语(日本)           	ja-JP	0x0411	1041
+        //     韩语(韩国)        	ko-KR	0x0412	1042
         //     拉脱维亚语(拉脱维亚)	lv-LV	0x0426	1062
         //     立陶宛语(立陶宛)    	lt-LT	0x0427	1063
         //     挪威语(博克马尔语)	nb-NO	0x0414	1044
@@ -351,16 +366,16 @@ MainWindow::MainWindow(QWidget *parent)
         //     葡萄牙语(葡萄牙)    	pt-PT	0x0816	2070
         //     罗马尼亚语(罗马尼亚)	ro-RO	0x0418	1048
         //     俄语(俄罗斯)      	ru-RU	0x0419	1049
-        //     塞尔维亚语(拉丁语)	sr-Latn-RS	0x241A	9242
+        //     塞尔维亚语(拉丁语)sr-Latn-RS	0x241A	9242
         //     斯洛伐克语(斯洛伐克)	sk-SK	0x041b	1051
-        //     斯洛文尼亚语         sl-SI	0x0424	1060
+        //     斯洛文尼亚语          sl-SI	0x0424	1060
         //     西班牙语(墨西哥)    	es-MX	0x080a	2058
         //     西班牙语(西班牙)    	es-ES	0x0c0a	3082
         //     瑞典语(瑞典)      	sv-SE	0x041d	1053
-        //     泰语(泰国)       	th-TH	0x041e	1054
+        //     泰语(泰国)        	th-TH	0x041e	1054
         //     土耳其语（土耳其）	tr-TR	0x041f	1055
-        //     乌克兰语(乌克兰)     uk-UA	0x0422	1058
-        //     越南语               vi-VN	0x042a	1066
+        //     乌克兰语(乌克兰)      uk-UA	0x0422	1058
+        //     越南语                vi-VN	0x042a	1066
         {
             int id = langId;
             QList<int> langs = {2052,1033,1028,1041,1042,1049,1066,1046,1054,1031,1036,1053,1040,1055};
@@ -382,14 +397,15 @@ MainWindow::MainWindow(QWidget *parent)
     static ModuleGeneralMasker gMask(nullptr);
     gMask.setStyleSheet("QDialog { background-color: rgba(220, 220, 220, 0.96); border: none; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;}");
     gMask.setMinimumSize(QSize(1280,800));
-    //gMask.setParent(this);
     static FrameSystemInfo *pSetInfo = new FrameSystemInfo();
 
     connect(ui->pushButtonSet, &QPushButton::clicked, this, [=] {
         QTimer::singleShot(100,this,[=]{
+            m_popupShow = true;
             gMask.setContent(pSetInfo,ui->stackedWidget);
             gMask.raise();
             gMask.exec();
+            m_popupShow = false;
         });
     });
 
@@ -651,7 +667,6 @@ MainWindow::MainWindow(QWidget *parent)
     connect(pCnn,&DialogDeviceConnect::onReadDone,this,[=]{
         m_bReadAll=false;
 
-        //EasyToast::close();
         EasyToast::information(tr("读取数据完成!"));
     });
     connect(pCnn,&DialogDeviceConnect::onKeyTesting,this,[=](bool testing){
@@ -697,7 +712,7 @@ MainWindow::MainWindow(QWidget *parent)
         connect(pTMEnum,&QTimer::timeout,this,[=]{
             pTMEnum->stop();
 
-            int interval = 60000;
+            int interval = 300000;
             if(ui->stackedWidget->currentIndex() == 0)
                 interval = 30000;
             pTMEnum->start(interval);
@@ -838,10 +853,11 @@ MainWindow::MainWindow(QWidget *parent)
         connect(pRWorker,&Downloader::finished,this,[=](bool success, const QString &msg){
             if(success)
             {
+                m_popupShow = true;
                 if(QMessageBox::question(this, tr("提示"), tr("发现新版本，现在要立即更新吗？") + QString("  (V%1)").arg(strVer)) == QMessageBox::Yes)
                 {
                     //AkkoHubInstaller-V5.44-Win20261107.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /CLOSEAPPLICATIONS /LOG="C:\Temp\AkkoSetup.log"
-                    QProcess::startDetached(strFile,QStringList{"/VERYSILENT","/SP-", "/SUPPRESSMSGBOXES","/NORESTART","/CLOSEAPPLICATIONS"});
+                    QProcess::startDetached(strFile,QStringList{"/SILENT","/SP-", "/SUPPRESSMSGBOXES","/NORESTART","/CLOSEAPPLICATIONS"});
                     trayIcon->hide();
                     exit(0);
                 }
@@ -849,6 +865,7 @@ MainWindow::MainWindow(QWidget *parent)
                 {
                     pTMCheck->start(3600000);
                 }
+                m_popupShow = false;
             }
         });
     });
@@ -911,7 +928,7 @@ void MainWindow::addToHub(DeviceEnumInfo *pDevInfo, int index)
         if(m_creator == 0)
         {
             QList<quint16>IdList={2807,3779,4177}; //,2743,3131,3800
-            if(IdList.contains(dev->driverId) || (dev->strName.contains("5075") && !dev->strName.contains("V3")))
+            if(IdList.contains(dev->driverId) || (dev->strName.contains("5075") && !dev->strName.contains("V3")) || 1)
             {
                 bool bleMode = (dev->connectType == 2);
                 DialogDeviceConnect::instance()->DoConnectDevice(dev->VID,dev->PID,bleMode,dev->strPath1,dev->strPath2);
@@ -1110,6 +1127,7 @@ void MainWindow::addDevice(quint16 VID, quint16 PID, quint64 driverId, const QSt
             QThread::msleep(100);
         }
         break;
+
     case 1:
         if(!isRunning(m_strWsName))
         {
@@ -1117,6 +1135,7 @@ void MainWindow::addDevice(quint16 VID, quint16 PID, quint64 driverId, const QSt
             QThread::msleep(100);
         }
         break;
+
     case 2:
         if(!isRunning(m_strByName))
         {
@@ -1124,6 +1143,7 @@ void MainWindow::addDevice(quint16 VID, quint16 PID, quint64 driverId, const QSt
             QThread::msleep(100);
         }
         break;
+
     case 3:
         if(!isRunning(m_strJmName))
         {
@@ -1131,6 +1151,7 @@ void MainWindow::addDevice(quint16 VID, quint16 PID, quint64 driverId, const QSt
             QThread::msleep(100);
         }
         break;
+
     default:
         break;
     }
@@ -1138,6 +1159,8 @@ void MainWindow::addDevice(quint16 VID, quint16 PID, quint64 driverId, const QSt
 
 void MainWindow::enumDevice()
 {
+    if(m_closeShow) return;
+    if(m_popupShow) return;
     if(m_bEnuming) return;
     if(m_bReadAll) return;
     if(ui->frameHold->m_calibrating) return;
@@ -1365,7 +1388,7 @@ void MainWindow::enumDevice()
                     if(len1 >= 12 && bFound)
                     {
                         QByteArray Log((char *)szBuf,len1);
-                        qDebug().noquote() << "read:" << Log.left(16).toHex(' ').toUpper() << QString::asprintf("PID: 0x%04X",PID) << "Device ID:" << deviceType  << QString::asprintf("0x%04X,0x%04X",UPG,USA);
+                        //qDebug().noquote() << "read:" << Log.left(16).toHex(' ').toUpper() << QString::asprintf("PID: 0x%04X",PID) << "Device ID:" << deviceType  << QString::asprintf("0x%04X,0x%04X",UPG,USA);
 
                         addDevice(VID,PID,deviceType,"null",PATH,connectType,1);
                         allPaths.push_back(PATH);
@@ -1472,22 +1495,22 @@ void MainWindow::showEvent(QShowEvent *event)
 {
     if(!m_closeShow)
     {
-        setAttribute(Qt::WA_Mapped);
+        // setAttribute(Qt::WA_Mapped);
 
-        this->raise();
-        HWND hWnd = (HWND)this->winId();
-        ::BringWindowToTop(hWnd);
-        ::SetForegroundWindow(hWnd);
+        // this->raise();
+        // HWND hWnd = (HWND)this->winId();
+        // ::BringWindowToTop(hWnd);
+        // ::SetForegroundWindow(hWnd);
 
-        this->setFocus();
+        // this->setFocus();
 
-        QTimer::singleShot(200,this,[=]{
-            ::SetWindowPos(hWnd,HWND_TOPMOST,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE);
+        // QTimer::singleShot(200,this,[=]{
+        //     ::SetWindowPos(hWnd,HWND_TOPMOST,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE);
 
-            QTimer::singleShot(2000,this,[=]{
-                ::SetWindowPos(hWnd,HWND_NOTOPMOST,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE);
-            });
-        });
+        //     QTimer::singleShot(2000,this,[=]{
+        //         ::SetWindowPos(hWnd,HWND_NOTOPMOST,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE);
+        //     });
+        // });
 
         if(m_bManHide)
             m_pSet->setValue("AkkoReturn",1);
@@ -1552,7 +1575,7 @@ bool MainWindow::eventFilter(QObject *obj, QEvent *e)
 
     if(e->type() != QEvent::Paint)
     {
-        if(obj == m_pFloatReturn || m_pFloatLeft == obj || m_pFloatRight == obj)
+        if(obj == m_pFloatReturn || obj == m_pFloatLeft || obj == m_pFloatRight)
         {
             qreal scale = 1.0;
             int nYPos = geometry().height()/2 + 50;
@@ -1627,7 +1650,7 @@ bool MainWindow::event(QEvent *event)
         setFocus();
 
         this->showMinimized();
-        QTimer::singleShot(100,this,[=]{this->showNormal();});
+        //QTimer::singleShot(100,this,[=]{this->showNormal();});
 
         QMouseEvent *me = static_cast<QMouseEvent*>(event);
         qDebug() << "非客户区鼠标移动：" << me->globalPos();
@@ -1668,10 +1691,10 @@ bool MainWindow::event(QEvent *event)
     if(event->type() == QEvent::WindowActivate && !m_closeShow)
     {
         m_bActive = true;
-        raise();
-        HWND hWnd = (HWND)this->winId();
-        ::BringWindowToTop(hWnd);
-        ::SetForegroundWindow(hWnd);
+        // raise();
+        // HWND hWnd = (HWND)this->winId();
+        // ::BringWindowToTop(hWnd);
+        // ::SetForegroundWindow(hWnd);
     }
 
     return QMainWindow::event(event);
@@ -1728,6 +1751,7 @@ void MainWindow::paintEvent(QPaintEvent *event)
 void MainWindow::closeEvent(QCloseEvent *event)
 {
     m_pLangMenu->hide();
+
     m_closeShow = true;
     auto res = QMessageBox::question(this, tr("提示"), tr("确定要退出 AKKO 驱动程序？"));
     if(res != QMessageBox::Yes)
@@ -1746,13 +1770,8 @@ void MainWindow::closeEvent(QCloseEvent *event)
     m_pFloatReturn->hide();
     trayIcon->hide();
 
-    for(int i=0; i<10; i++)
-    {
-        if(!s_hWndEmb[i]) continue;
-        ::PostMessage(s_hWndEmb[i],WM_CLOSE,0,0);
-    }
-
     qApp->exit();
+    exit(0);
 
     QMainWindow::closeEvent(event);
 }
@@ -1771,15 +1790,16 @@ void MainWindow::on_pushButtonMin_clicked()
 void MainWindow::keyReleaseEvent(QKeyEvent *event)
 {
     m_pLangMenu->hide();
+
     QScrollBar *sb = ui->scrollArea->horizontalScrollBar();
 
     if(event->key() == Qt::Key_Left || event->key() == Qt::Key_Up)
     {
-        sb->setValue(sb->value() - sb->width());
+        sb->setValue(sb->value() - sb->width()/2);
     }
     if(event->key() == Qt::Key_Right || event->key() == Qt::Key_Down)
     {
-        sb->setValue(sb->value() + sb->width());
+        sb->setValue(sb->value() + sb->width()/2);
     }
 
     QMainWindow::keyReleaseEvent(event);

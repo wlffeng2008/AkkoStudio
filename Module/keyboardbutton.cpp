@@ -60,7 +60,7 @@ void keySetTooltip::paintEvent(QPaintEvent *event)
     QRect rect = this->rect();
 
     painter.setPen(0xD8BDFF);
-    painter.setBrush(QColor("#A0D0D0D0"));
+    painter.setBrush(QColor("#F0D0D0D0"));
     painter.drawRoundedRect(rect.adjusted(0,0,0,-12),12,12);
 
     QRect triRC = this->rect();
@@ -95,6 +95,7 @@ static QString strBasic(R"(
             color: black;
             border: 1px solid #EAEAEA;
             background-color: #FBFBFB;
+            border-radius:14px;
             padding: 0px 0px;
             outline: none;
             font-weight: 600;
@@ -112,6 +113,7 @@ static QString strSetTip(R"(
             color: black;
             border: 1px solid #D8BDFF;
             background-color: #FAF7FF;
+            border-radius:14px;
             padding: 0px 0px;
             outline: none;
             font-weight:600;
@@ -151,15 +153,25 @@ bool KeyboardButton::hasTip()
     return  (m_tip != nullptr);
 }
 
+static bool bRoundAudioButton = false;
+
+void KeyboardButton::setRoundButton(bool bSet)
+{
+    bRoundAudioButton = bSet;
+}
+
 void KeyboardButton::setTipText(const QString&strText1,const QString&strText2)
 {
     QString strStyle = strBasic;
     QString strName=objectName();
     QString strSet("");
 
-    if(strName.contains("_Hid234")) strSet = strVolP;
-    if(strName.contains("_Hid233")) strSet = strVolM;
-    if(strName.contains("_Hid235")) strSet = strVolF;
+    if(bRoundAudioButton)
+    {
+        if(strName.contains("_Hid233")) strSet = strVolP;
+        if(strName.contains("_Hid234")) strSet = strVolM;
+        if(strName.contains("_Hid235")) strSet = strVolF;
+    }
 
     if(strText1.isEmpty() || strText2.isEmpty())
     {

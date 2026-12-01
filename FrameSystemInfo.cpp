@@ -8,7 +8,7 @@
 
 //#include <Windows.h>
 // 12345678
-static QString g_strVer("1.8.6");
+static QString g_strVer("1.8.8");
 
 QString currentVersion()
 {

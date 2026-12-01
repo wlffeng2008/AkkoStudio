@@ -25,29 +25,14 @@
    <string/>
   </property>
   <property name="styleSheet">
-   <string notr="true">#FrameKeySetting{}
-QPushButton {
-            border: 1px solid #EAEAEA;
-			border-radius:16px;
-            color: black;
-            outline: none;
-            background-color: #FBFBFB;
-                        max-width:442px;
-                        min-height:42px;
-                        min-width:42px;
- }
-
-QPushButton:hover { background-color: #EAEAEA; border: 1px solid #EAEAEA;}
-QPushButton:pressed { background-color: #3F3F3F; }
-QPushButton:checked { border-color: #6329B6; background-color: #6329B6; color:white; font-weight:600; }
-QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
+   <string notr="true"/>
   </property>
   <property name="lineWidth">
    <number>0</number>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout" stretch="1,0">
+  <layout class="QVBoxLayout" name="verticalLayout" stretch="0,1">
    <property name="spacing">
-    <number>24</number>
+    <number>20</number>
    </property>
    <property name="leftMargin">
     <number>0</number>
@@ -62,7 +47,7 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
     <number>0</number>
    </property>
    <item>
-    <widget class="QFrame" name="frameT">
+    <widget class="QFrame" name="frameTop">
      <property name="minimumSize">
       <size>
        <width>0</width>
@@ -76,7 +61,7 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
       </size>
      </property>
      <property name="styleSheet">
-      <string notr="true">QFrame#frameT{background-color: #F6F6F6;border-radius:32px;}</string>
+      <string notr="true">#frameTop{background-color: #F6F6F6;border-radius:32px;}</string>
      </property>
      <property name="frameShape">
       <enum>QFrame::Shape::NoFrame</enum>
@@ -95,7 +80,7 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
        <number>0</number>
       </property>
       <property name="topMargin">
-       <number>15</number>
+       <number>0</number>
       </property>
       <property name="rightMargin">
        <number>0</number>
@@ -103,7 +88,7 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
       <property name="bottomMargin">
        <number>0</number>
       </property>
-      <item alignment="Qt::AlignmentFlag::AlignHCenter|Qt::AlignmentFlag::AlignTop">
+      <item>
        <widget class="ModuleKeyboard" name="frameKeyboard">
         <property name="frameShape">
          <enum>QFrame::Shape::StyledPanel</enum>
@@ -131,7 +116,21 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
       </size>
      </property>
      <property name="styleSheet">
-      <string notr="true">color: rgb(0, 0, 0);</string>
+      <string notr="true">QPushButton {
+            border: 1px solid #EAEAEA;
+			border-radius:16px;
+            color: black;
+            outline: none;
+            background-color: #FBFBFB;
+                        max-width:442px;
+                        min-height:42px;
+                        min-width:42px;
+ }
+
+QPushButton:hover { background-color: #EAEAEA; border: 1px solid #EAEAEA;}
+QPushButton:pressed { background-color: #3F3F3F; }
+QPushButton:checked { border-color: #6329B6; background-color: #6329B6; color:white; font-weight:600; }
+QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
      </property>
      <property name="frameShape">
       <enum>QFrame::Shape::NoFrame</enum>
@@ -340,7 +339,7 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
                 </font>
                </property>
                <property name="currentIndex">
-                <number>0</number>
+                <number>2</number>
                </property>
                <widget class="QWidget" name="tab21">
                 <attribute name="title">
@@ -443,7 +442,7 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
                 <widget class="QWidget" name="layoutWidget">
                  <property name="geometry">
                   <rect>
-                   <x>228</x>
+                   <x>230</x>
                    <y>18</y>
                    <width>270</width>
                    <height>58</height>
@@ -612,7 +611,7 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
                   <rect>
                    <x>64</x>
                    <y>8</y>
-                   <width>140</width>
+                   <width>160</width>
                    <height>80</height>
                   </rect>
                  </property>
@@ -646,7 +645,7 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
                 <widget class="QPushButton" name="pushButton_MT1">
                  <property name="geometry">
                   <rect>
-                   <x>222</x>
+                   <x>244</x>
                    <y>92</y>
                    <width>160</width>
                    <height>44</height>
@@ -683,7 +682,7 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
                 <widget class="QPushButton" name="pushButton_MT2">
                  <property name="geometry">
                   <rect>
-                   <x>396</x>
+                   <x>418</x>
                    <y>92</y>
                    <width>160</width>
                    <height>44</height>
@@ -733,7 +732,7 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
                   <string>选定上方键位，可通过选择单击及长按两种触发模式，设置两个功能（支持组合键）</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
                  </property>
                  <property name="wordWrap">
                   <bool>true</bool>
@@ -747,7 +746,7 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
                   <rect>
                    <x>60</x>
                    <y>160</y>
-                   <width>501</width>
+                   <width>521</width>
                    <height>32</height>
                   </rect>
                  </property>
@@ -818,19 +817,19 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
                   <rect>
                    <x>60</x>
                    <y>76</y>
-                   <width>140</width>
+                   <width>160</width>
                    <height>80</height>
                   </rect>
                  </property>
                  <property name="minimumSize">
                   <size>
-                   <width>140</width>
+                   <width>44</width>
                    <height>44</height>
                   </size>
                  </property>
                  <property name="maximumSize">
                   <size>
-                   <width>140</width>
+                   <width>444</width>
                    <height>80</height>
                   </size>
                  </property>
@@ -849,7 +848,7 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
                   <rect>
                    <x>60</x>
                    <y>202</y>
-                   <width>497</width>
+                   <width>517</width>
                    <height>32</height>
                   </rect>
                  </property>
@@ -873,7 +872,7 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
                      <string notr="true">0ms</string>
                     </property>
                     <property name="alignment">
-                     <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+                     <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
                     </property>
                    </widget>
                   </item>
@@ -985,7 +984,7 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
                   <string>选定上方键位，可通过选择连点及长按两种触发模式，设置两个功能</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
                  </property>
                  <property name="wordWrap">
                   <bool>true</bool>
@@ -999,19 +998,19 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
                   <rect>
                    <x>60</x>
                    <y>76</y>
-                   <width>140</width>
+                   <width>160</width>
                    <height>80</height>
                   </rect>
                  </property>
                  <property name="minimumSize">
                   <size>
-                   <width>140</width>
+                   <width>160</width>
                    <height>44</height>
                   </size>
                  </property>
                  <property name="maximumSize">
                   <size>
-                   <width>140</width>
+                   <width>444</width>
                    <height>80</height>
                   </size>
                  </property>
@@ -1037,7 +1036,7 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
                 <widget class="QWidget" name="layoutWidget">
                  <property name="geometry">
                   <rect>
-                   <x>208</x>
+                   <x>232</x>
                    <y>76</y>
                    <width>244</width>
                    <height>82</height>
@@ -1132,13 +1131,13 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
                  </property>
                  <property name="minimumSize">
                   <size>
-                   <width>140</width>
+                   <width>44</width>
                    <height>44</height>
                   </size>
                  </property>
                  <property name="maximumSize">
                   <size>
-                   <width>140</width>
+                   <width>444</width>
                    <height>80</height>
                   </size>
                  </property>
@@ -1175,13 +1174,13 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
                  </property>
                  <property name="minimumSize">
                   <size>
-                   <width>140</width>
+                   <width>44</width>
                    <height>44</height>
                   </size>
                  </property>
                  <property name="maximumSize">
                   <size>
-                   <width>140</width>
+                   <width>444</width>
                    <height>80</height>
                   </size>
                  </property>
@@ -1225,13 +1224,13 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
                   <string>绑定2个选定按键(分别从上面选择)，当两个按键被同时按下时，以最后按下的按键为准</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
                  </property>
                  <property name="wordWrap">
                   <bool>true</bool>
                  </property>
                 </widget>
-                <widget class="QWidget" name="">
+                <widget class="QWidget" name="layoutWidget">
                  <property name="geometry">
                   <rect>
                    <x>66</x>
@@ -1728,8 +1727,8 @@ QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
  </resources>
  <connections/>
  <buttongroups>
-  <buttongroup name="buttonGroupSnap"/>
   <buttongroup name="buttonGroupMT"/>
+  <buttongroup name="buttonGroupSnap"/>
   <buttongroup name="buttonGroupTGL"/>
  </buttongroups>
 </ui>

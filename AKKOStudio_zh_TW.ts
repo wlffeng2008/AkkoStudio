@@ -226,14 +226,14 @@
     <message>
         <location filename="DialogMouse.ui" line="894"/>
         <location filename="DialogMouse.ui" line="1363"/>
-        <location filename="DialogMouse.cpp" line="2353"/>
+        <location filename="DialogMouse.cpp" line="2354"/>
         <source>右键</source>
         <translation>右鍵</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="928"/>
         <location filename="DialogMouse.ui" line="1507"/>
-        <location filename="DialogMouse.cpp" line="2354"/>
+        <location filename="DialogMouse.cpp" line="2355"/>
         <source>中键</source>
         <translation>中鍵</translation>
     </message>
@@ -245,7 +245,7 @@
     <message>
         <location filename="DialogMouse.ui" line="996"/>
         <location filename="DialogMouse.ui" line="1411"/>
-        <location filename="DialogMouse.cpp" line="2352"/>
+        <location filename="DialogMouse.cpp" line="2353"/>
         <source>左键</source>
         <translation>左鍵</translation>
     </message>
@@ -291,81 +291,81 @@
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1347"/>
-        <location filename="DialogMouse.cpp" line="2358"/>
+        <location filename="DialogMouse.cpp" line="2359"/>
         <source>上滚</source>
         <translation>向上滾動</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1379"/>
-        <location filename="DialogMouse.cpp" line="2361"/>
+        <location filename="DialogMouse.cpp" line="2362"/>
         <source>右滚</source>
         <translation>向右滾動</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1395"/>
-        <location filename="DialogMouse.cpp" line="2356"/>
+        <location filename="DialogMouse.cpp" line="2357"/>
         <source>前进</source>
         <translation>前進</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1427"/>
-        <location filename="DialogMouse.cpp" line="2360"/>
+        <location filename="DialogMouse.cpp" line="2361"/>
         <source>左滚</source>
         <translation>向左滾動</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1443"/>
-        <location filename="DialogMouse.cpp" line="2355"/>
+        <location filename="DialogMouse.cpp" line="2356"/>
         <source>后退</source>
         <translation>後退</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1459"/>
-        <location filename="DialogMouse.cpp" line="2363"/>
+        <location filename="DialogMouse.cpp" line="2364"/>
         <source>DPI循环</source>
         <translation>DPI 循環</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="2364"/>
+        <location filename="DialogMouse.cpp" line="2365"/>
         <source>DPI+</source>
         <translation>DPI+</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1491"/>
-        <location filename="DialogMouse.cpp" line="2359"/>
+        <location filename="DialogMouse.cpp" line="2360"/>
         <source>下滚</source>
         <translation>向下滾動</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="2365"/>
+        <location filename="DialogMouse.cpp" line="2366"/>
         <source>DPI-</source>
         <translation>DPI-</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1539"/>
-        <location filename="DialogMouse.cpp" line="2366"/>
+        <location filename="DialogMouse.cpp" line="2367"/>
         <source>BLE循环</source>
         <translation>BLE 循環</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="2367"/>
+        <location filename="DialogMouse.cpp" line="2368"/>
         <source>BLE+</source>
         <translation>BLE+</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="2368"/>
+        <location filename="DialogMouse.cpp" line="2369"/>
         <source>BLE-</source>
         <translation>BLE-</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1587"/>
-        <location filename="DialogMouse.cpp" line="2357"/>
+        <location filename="DialogMouse.cpp" line="2358"/>
         <source>底部按钮</source>
         <translation>底部按鈕</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1603"/>
-        <location filename="DialogMouse.cpp" line="2362"/>
+        <location filename="DialogMouse.cpp" line="2363"/>
         <source>火力按钮</source>
         <translation>連發按鈕</translation>
     </message>
@@ -376,121 +376,121 @@
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1649"/>
-        <location filename="DialogMouse.cpp" line="2378"/>
+        <location filename="DialogMouse.cpp" line="2379"/>
         <source>停止</source>
         <translation>停止</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1665"/>
-        <location filename="DialogMouse.cpp" line="2386"/>
+        <location filename="DialogMouse.cpp" line="2387"/>
         <source>网页停止</source>
         <translation>停止載入網頁</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1681"/>
-        <location filename="DialogMouse.cpp" line="2388"/>
+        <location filename="DialogMouse.cpp" line="2389"/>
         <source>网页后退</source>
         <translation>網頁上一頁</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1697"/>
-        <location filename="DialogMouse.cpp" line="2385"/>
+        <location filename="DialogMouse.cpp" line="2386"/>
         <source>收藏夹</source>
         <translation>我的最愛</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1713"/>
-        <location filename="DialogMouse.cpp" line="2375"/>
+        <location filename="DialogMouse.cpp" line="2376"/>
         <source>我的电脑</source>
         <translation>本機</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1729"/>
-        <location filename="DialogMouse.cpp" line="2371"/>
+        <location filename="DialogMouse.cpp" line="2372"/>
         <source>音量+</source>
         <translation>音量+</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1745"/>
-        <location filename="DialogMouse.cpp" line="2382"/>
+        <location filename="DialogMouse.cpp" line="2383"/>
         <source>主页</source>
         <translation>首頁</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1761"/>
-        <location filename="DialogMouse.cpp" line="2370"/>
+        <location filename="DialogMouse.cpp" line="2371"/>
         <source>亮度-</source>
         <translation>亮度-</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1777"/>
-        <location filename="DialogMouse.cpp" line="2379"/>
+        <location filename="DialogMouse.cpp" line="2380"/>
         <source>暂停</source>
         <translation>暫停</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1793"/>
-        <location filename="DialogMouse.cpp" line="2380"/>
+        <location filename="DialogMouse.cpp" line="2381"/>
         <source>上一首</source>
         <translation>上一首</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1809"/>
-        <location filename="DialogMouse.cpp" line="2381"/>
+        <location filename="DialogMouse.cpp" line="2382"/>
         <source>下一首</source>
         <translation>下一首</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1825"/>
-        <location filename="DialogMouse.cpp" line="2372"/>
+        <location filename="DialogMouse.cpp" line="2373"/>
         <source>音量-</source>
         <translation>音量-</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1841"/>
-        <location filename="DialogMouse.cpp" line="2383"/>
+        <location filename="DialogMouse.cpp" line="2384"/>
         <source>搜索</source>
         <translation>搜尋</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1857"/>
-        <location filename="DialogMouse.cpp" line="2374"/>
+        <location filename="DialogMouse.cpp" line="2375"/>
         <source>计算器</source>
         <translation>計算機</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1873"/>
-        <location filename="DialogMouse.cpp" line="2387"/>
+        <location filename="DialogMouse.cpp" line="2388"/>
         <source>网页前进</source>
         <translation>網頁下一頁</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1889"/>
-        <location filename="DialogMouse.cpp" line="2384"/>
+        <location filename="DialogMouse.cpp" line="2385"/>
         <source>刷新</source>
         <translation>重新整理</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1905"/>
-        <location filename="DialogMouse.cpp" line="2373"/>
+        <location filename="DialogMouse.cpp" line="2374"/>
         <source>静音</source>
         <translation>靜音</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1921"/>
-        <location filename="DialogMouse.cpp" line="2377"/>
+        <location filename="DialogMouse.cpp" line="2378"/>
         <source>播放器</source>
         <translation>播放器</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1937"/>
-        <location filename="DialogMouse.cpp" line="2369"/>
+        <location filename="DialogMouse.cpp" line="2370"/>
         <source>亮度+</source>
         <translation>亮度+</translation>
     </message>
     <message>
         <location filename="DialogMouse.ui" line="1953"/>
-        <location filename="DialogMouse.cpp" line="2376"/>
+        <location filename="DialogMouse.cpp" line="2377"/>
         <source>邮件</source>
         <translation>郵件</translation>
     </message>
@@ -768,71 +768,71 @@
         <translation>清空</translation>
     </message>
     <message>
-        <location filename="DialogMouse.ui" line="9707"/>
+        <location filename="DialogMouse.ui" line="9710"/>
         <source>开始录制</source>
         <translation>開始錄製</translation>
     </message>
     <message>
-        <location filename="DialogMouse.ui" line="9745"/>
+        <location filename="DialogMouse.ui" line="9748"/>
         <source>插入按键</source>
         <translation>插入按鍵</translation>
     </message>
     <message>
-        <location filename="DialogMouse.ui" line="9765"/>
+        <location filename="DialogMouse.ui" line="9768"/>
         <source>延迟时长:</source>
         <translation>延遲時長：</translation>
     </message>
     <message>
-        <location filename="DialogMouse.ui" line="9812"/>
+        <location filename="DialogMouse.ui" line="9815"/>
         <source>应用</source>
         <translation>套用</translation>
     </message>
     <message>
-        <location filename="DialogMouse.ui" line="9849"/>
+        <location filename="DialogMouse.ui" line="9852"/>
         <source>设备规格</source>
         <translation>裝置規格</translation>
     </message>
     <message>
-        <location filename="DialogMouse.ui" line="9869"/>
+        <location filename="DialogMouse.ui" line="9872"/>
         <source>设备名称:</source>
         <translation>裝置名稱：</translation>
     </message>
     <message>
-        <location filename="DialogMouse.ui" line="9895"/>
+        <location filename="DialogMouse.ui" line="9898"/>
         <source>鼠标固件版本:</source>
         <translation>滑鼠韌體版本：</translation>
     </message>
     <message>
-        <location filename="DialogMouse.ui" line="9921"/>
+        <location filename="DialogMouse.ui" line="9924"/>
         <source>无线连接器固件版本:</source>
         <translation>無線接收器韌體版本：</translation>
     </message>
     <message>
-        <location filename="DialogMouse.ui" line="9947"/>
+        <location filename="DialogMouse.ui" line="9950"/>
         <source>当前软件版本:</source>
         <translation>目前軟體版本：</translation>
     </message>
     <message>
-        <location filename="DialogMouse.ui" line="10025"/>
+        <location filename="DialogMouse.ui" line="10028"/>
         <source>鼠标固件更新</source>
         <translation>滑鼠韌體更新</translation>
     </message>
     <message>
-        <location filename="DialogMouse.ui" line="10041"/>
+        <location filename="DialogMouse.ui" line="10044"/>
         <source>无线连接器固件更新</source>
         <translation>無線接收器韌體更新</translation>
     </message>
     <message>
-        <location filename="DialogMouse.ui" line="10057"/>
+        <location filename="DialogMouse.ui" line="10060"/>
         <source>恢复出厂设置</source>
         <translation>恢復原廠設定</translation>
     </message>
     <message>
         <location filename="DialogMouse.cpp" line="376"/>
-        <location filename="DialogMouse.cpp" line="937"/>
-        <location filename="DialogMouse.cpp" line="1016"/>
-        <location filename="DialogMouse.cpp" line="1041"/>
-        <location filename="DialogMouse.cpp" line="1123"/>
+        <location filename="DialogMouse.cpp" line="938"/>
+        <location filename="DialogMouse.cpp" line="1018"/>
+        <location filename="DialogMouse.cpp" line="1043"/>
+        <location filename="DialogMouse.cpp" line="1124"/>
         <source>占用</source>
         <translation>佔用</translation>
     </message>
@@ -842,7 +842,7 @@
         <translation>新巨集</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="632"/>
+        <location filename="DialogMouse.cpp" line="631"/>
         <source>正在录制宏,请在此界面按下/松开鼠标按键或者键盘按键......</source>
         <translation>正在錄製巨集，請在此視窗按下滑鼠按鍵或鍵盤按鍵，再將其鬆開……</translation>
     </message>
@@ -852,116 +852,116 @@
         <translation>停止錄製</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="654"/>
+        <location filename="DialogMouse.cpp" line="655"/>
         <source>按下</source>
         <translation>按下</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="654"/>
+        <location filename="DialogMouse.cpp" line="655"/>
         <source>松开</source>
         <translation>鬆開</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="790"/>
-        <location filename="DialogMouse.cpp" line="978"/>
-        <location filename="DialogMouse.cpp" line="1024"/>
-        <location filename="DialogMouse.cpp" line="1047"/>
-        <location filename="DialogMouse.cpp" line="1066"/>
-        <location filename="DialogMouse.cpp" line="1179"/>
-        <location filename="DialogMouse.cpp" line="1200"/>
-        <location filename="DialogMouse.cpp" line="1209"/>
-        <location filename="DialogMouse.cpp" line="1291"/>
-        <location filename="DialogMouse.cpp" line="1876"/>
+        <location filename="DialogMouse.cpp" line="791"/>
+        <location filename="DialogMouse.cpp" line="979"/>
+        <location filename="DialogMouse.cpp" line="1026"/>
+        <location filename="DialogMouse.cpp" line="1049"/>
+        <location filename="DialogMouse.cpp" line="1067"/>
+        <location filename="DialogMouse.cpp" line="1180"/>
+        <location filename="DialogMouse.cpp" line="1201"/>
+        <location filename="DialogMouse.cpp" line="1210"/>
+        <location filename="DialogMouse.cpp" line="1292"/>
+        <location filename="DialogMouse.cpp" line="1877"/>
         <source>提示</source>
         <translation>提示</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="790"/>
+        <location filename="DialogMouse.cpp" line="791"/>
         <source>首先选择或者新建一个宏！</source>
         <translation>請先選取或新增一個巨集！</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1155"/>
+        <location filename="DialogMouse.cpp" line="1156"/>
         <source>请选择升级文件:</source>
         <translation>請選擇升級檔案：</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1163"/>
+        <location filename="DialogMouse.cpp" line="1164"/>
         <source>请选择一个Bin文件...</source>
         <translation>請選擇一個 BIN 檔案...</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1165"/>
+        <location filename="DialogMouse.cpp" line="1166"/>
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1171"/>
+        <location filename="DialogMouse.cpp" line="1172"/>
         <source>固件文件 (*.bin *.hex *.fw);;所有文件 (*.*)</source>
         <translation>韌體檔案 (*.bin *.hex *.fw);;所有檔案 (*.*)</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1172"/>
+        <location filename="DialogMouse.cpp" line="1173"/>
         <source>选择固件文件</source>
         <translation>選擇韌體檔案</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1179"/>
+        <location filename="DialogMouse.cpp" line="1180"/>
         <source>固件文件无法识别！</source>
         <translation>無法辨識韌體檔案！</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1200"/>
+        <location filename="DialogMouse.cpp" line="1201"/>
         <source>固件升级失败！</source>
         <translation>韌體升級失敗！</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1209"/>
+        <location filename="DialogMouse.cpp" line="1210"/>
         <source>固件升级成功！</source>
         <translation>韌體升級成功！</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1220"/>
+        <location filename="DialogMouse.cpp" line="1221"/>
         <source>开始更新</source>
         <translation>開始更新</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1238"/>
+        <location filename="DialogMouse.cpp" line="1239"/>
         <source>完成</source>
         <translation>完成</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1291"/>
+        <location filename="DialogMouse.cpp" line="1292"/>
         <source>鼠标必须保留一个按键有左键功能！</source>
         <translation>滑鼠必須保留一個按鍵具備左鍵功能！</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1374"/>
+        <location filename="DialogMouse.cpp" line="1375"/>
         <source>快捷键 设置成功！</source>
         <translation>快捷鍵設定成功！</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1385"/>
+        <location filename="DialogMouse.cpp" line="1386"/>
         <source>火力键 设置成功！</source>
         <translation>連發鍵設定成功！</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1427"/>
+        <location filename="DialogMouse.cpp" line="1428"/>
         <source>宏 设置成功！</source>
         <translation>巨集設定成功！</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1439"/>
+        <location filename="DialogMouse.cpp" line="1440"/>
         <source>按键重置 成功！</source>
         <translation>按鍵重設成功！</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1451"/>
+        <location filename="DialogMouse.cpp" line="1452"/>
         <source>改键成功！</source>
         <translation>按鍵修改成功！</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="978"/>
+        <location filename="DialogMouse.cpp" line="979"/>
         <source>首先选择或者新建一个宏，请重试！</source>
         <translation>請先選取或新增一個巨集，請再試一次！</translation>
     </message>
@@ -974,74 +974,74 @@
         <translation type="vanished"> 開始錄製</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1024"/>
-        <location filename="DialogMouse.cpp" line="1047"/>
+        <location filename="DialogMouse.cpp" line="1026"/>
+        <location filename="DialogMouse.cpp" line="1049"/>
         <source>没有选中 宏，请重试！</source>
         <translation>未選取巨集，請再試一次！</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1066"/>
+        <location filename="DialogMouse.cpp" line="1067"/>
         <source>没有选中的宏动作，请重试！</source>
         <translation>未選取巨集動作，請再試一次！</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1876"/>
+        <location filename="DialogMouse.cpp" line="1877"/>
         <source>确定要恢复出厂设置吗？</source>
         <translation>確定要恢復原廠設定嗎？</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1931"/>
+        <location filename="DialogMouse.cpp" line="1932"/>
         <source>普通按键: </source>
         <translation>一般按鍵：</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1949"/>
+        <location filename="DialogMouse.cpp" line="1950"/>
         <source>组合键</source>
         <translation>組合鍵</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1961"/>
         <location filename="DialogMouse.cpp" line="1962"/>
+        <location filename="DialogMouse.cpp" line="1963"/>
         <source>火力键</source>
         <translation>連發鍵</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1963"/>
+        <location filename="DialogMouse.cpp" line="1964"/>
         <source>点击次数</source>
         <translation>點擊次數</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1964"/>
+        <location filename="DialogMouse.cpp" line="1965"/>
         <source>点击间隔</source>
         <translation>點擊間隔</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1965"/>
+        <location filename="DialogMouse.cpp" line="1966"/>
         <source>是</source>
         <translation>是</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1965"/>
+        <location filename="DialogMouse.cpp" line="1966"/>
         <source>否</source>
         <translation>否</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1976"/>
+        <location filename="DialogMouse.cpp" line="1977"/>
         <source>宏</source>
         <translation>巨集</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1977"/>
+        <location filename="DialogMouse.cpp" line="1978"/>
         <source>宏设置:</source>
         <translation>巨集設定：</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1978"/>
+        <location filename="DialogMouse.cpp" line="1979"/>
         <source>类型:</source>
         <translation>類型：</translation>
     </message>
     <message>
-        <location filename="DialogMouse.cpp" line="1979"/>
+        <location filename="DialogMouse.cpp" line="1980"/>
         <source>动作数量:</source>
         <translation>動作數量：</translation>
     </message>
@@ -1141,25 +1141,25 @@
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="105"/>
-        <location filename="FrameDeviceHolder.cpp" line="191"/>
+        <location filename="FrameDeviceHolder.cpp" line="188"/>
         <source>首页</source>
         <translation>首頁</translation>
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="136"/>
-        <location filename="FrameDeviceHolder.cpp" line="192"/>
+        <location filename="FrameDeviceHolder.cpp" line="189"/>
         <source>键盘设置</source>
         <translation>按鍵設定</translation>
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="167"/>
-        <location filename="FrameDeviceHolder.cpp" line="193"/>
+        <location filename="FrameDeviceHolder.cpp" line="190"/>
         <source>磁轴设置</source>
         <translation>磁軸設定</translation>
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="198"/>
-        <location filename="FrameDeviceHolder.cpp" line="195"/>
+        <location filename="FrameDeviceHolder.cpp" line="192"/>
         <source>宏设置</source>
         <translation>巨集設定</translation>
     </message>
@@ -1170,22 +1170,22 @@
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="260"/>
-        <location filename="FrameDeviceHolder.cpp" line="196"/>
+        <location filename="FrameDeviceHolder.cpp" line="193"/>
         <source>关于</source>
         <translation>關於</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.cpp" line="194"/>
+        <location filename="FrameDeviceHolder.cpp" line="191"/>
         <source>灯光设置</source>
         <translation>燈光設定</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.cpp" line="197"/>
+        <location filename="FrameDeviceHolder.cpp" line="194"/>
         <source>用户</source>
         <translation>使用者</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.cpp" line="198"/>
+        <location filename="FrameDeviceHolder.cpp" line="195"/>
         <source>返回</source>
         <translation>返回</translation>
     </message>
@@ -1211,55 +1211,55 @@
         <translation>自訂按鍵</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="534"/>
+        <location filename="FrameKeySetting.cpp" line="536"/>
         <source>动态键程</source>
         <translation>動態鍵程</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="543"/>
+        <location filename="FrameKeySetting.cpp" line="545"/>
         <source>按住单击</source>
         <translation>按住單擊</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="550"/>
+        <location filename="FrameKeySetting.cpp" line="552"/>
         <source>切换开关</source>
         <translation>切換開關</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="617"/>
+        <location filename="FrameKeySetting.cpp" line="618"/>
         <source>系统按键</source>
         <translation>系統按鍵</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="221"/>
+        <location filename="FrameKeySetting.ui" line="220"/>
         <source>高级键</source>
         <translation>進階鍵</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="228"/>
+        <location filename="FrameKeySetting.ui" line="227"/>
         <source>其他设置</source>
         <translation>其他設定</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="565"/>
+        <location filename="FrameKeySetting.cpp" line="567"/>
         <source>宏设置</source>
         <translation>巨集設定</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="347"/>
+        <location filename="FrameKeySetting.ui" line="346"/>
         <source>动态键程(DKS)</source>
         <translation>動態鍵程（DKS）</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="385"/>
-        <location filename="FrameKeySetting.ui" line="810"/>
-        <location filename="FrameKeySetting.ui" line="966"/>
-        <location filename="FrameKeySetting.ui" line="1118"/>
+        <location filename="FrameKeySetting.ui" line="384"/>
+        <location filename="FrameKeySetting.ui" line="809"/>
+        <location filename="FrameKeySetting.ui" line="965"/>
+        <location filename="FrameKeySetting.ui" line="1117"/>
         <source>确定</source>
         <translation>確定</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="207"/>
+        <location filename="FrameKeySetting.ui" line="206"/>
         <source>自定义</source>
         <translation>自訂</translation>
     </message>
@@ -1269,123 +1269,123 @@
         <translation>Frame</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="214"/>
+        <location filename="FrameKeySetting.ui" line="213"/>
         <source>Fn层设置</source>
         <translation>Fn 層設定</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="304"/>
+        <location filename="FrameKeySetting.ui" line="303"/>
         <source>自定义/Fn层设置</source>
         <translation>自訂/Fn 層設定</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="320"/>
+        <location filename="FrameKeySetting.ui" line="319"/>
         <source>*首先点击选择上方按键，在弹出的对话框中可选择组合键、宏设置、系统功能、鼠标功能进行改建设置</source>
         <translation>*請先點選上方按鍵，在彈出的對話框中可選擇組合鍵、巨集設定、系統功能、滑鼠功能進行改鍵設定</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="644"/>
+        <location filename="FrameKeySetting.ui" line="643"/>
         <source>按住/单击(MT)</source>
         <translation>按住/單擊（MT）</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="674"/>
+        <location filename="FrameKeySetting.ui" line="673"/>
         <source>单击</source>
         <translation>單擊</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="708"/>
+        <location filename="FrameKeySetting.ui" line="707"/>
         <source>按住</source>
         <translation>按住</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="733"/>
+        <location filename="FrameKeySetting.ui" line="732"/>
         <source>选定上方键位，可通过选择单击及长按两种触发模式，设置两个功能（支持组合键）</source>
         <translation>選取上方鍵位，可透過單擊與長按兩種觸發模式設定兩個功能（支援組合鍵）</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="762"/>
+        <location filename="FrameKeySetting.ui" line="761"/>
         <source>调整触发“按住&quot;键所需的时间</source>
         <translation>調整觸發「按住」鍵所需的時間</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="922"/>
+        <location filename="FrameKeySetting.ui" line="921"/>
         <source>20 ms</source>
         <translation>20 毫秒</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="931"/>
+        <location filename="FrameKeySetting.ui" line="930"/>
         <source>切换开关(TGL)</source>
         <translation>切換開關（TGL）</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1053"/>
+        <location filename="FrameKeySetting.ui" line="1052"/>
         <source>未设置功能</source>
         <translation>未設定功能</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="985"/>
+        <location filename="FrameKeySetting.ui" line="984"/>
         <source>选定上方键位，可通过选择连点及长按两种触发模式，设置两个功能</source>
         <translation>選取上方鍵位，可透過連點與長按兩種觸發模式設定兩個功能</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1068"/>
+        <location filename="FrameKeySetting.ui" line="1067"/>
         <source>连点</source>
         <translation>連點</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1078"/>
+        <location filename="FrameKeySetting.ui" line="1077"/>
         <source>长按</source>
         <translation>長按</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1089"/>
-        <location filename="FrameKeySetting.cpp" line="556"/>
+        <location filename="FrameKeySetting.ui" line="1088"/>
+        <location filename="FrameKeySetting.cpp" line="558"/>
         <source>SnapKey</source>
         <translation>SnapKey</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1225"/>
+        <location filename="FrameKeySetting.ui" line="1224"/>
         <source>绑定2个选定按键(分别从上面选择)，当两个按键被同时按下时，以最后按下的按键为准</source>
         <translation>綁定 2 個選取的按鍵（分別從上方選擇），當兩個按鍵同時按下時，以最後按下的按鍵為準</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1244"/>
+        <location filename="FrameKeySetting.ui" line="1246"/>
         <source>选择A键</source>
         <translation>選擇 A 鍵</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1260"/>
+        <location filename="FrameKeySetting.ui" line="1256"/>
         <source>选择B键</source>
         <translation>選擇 B 鍵</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1320"/>
+        <location filename="FrameKeySetting.ui" line="1319"/>
         <source>键盘回报率</source>
         <translation>鍵盤回報率</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1372"/>
+        <location filename="FrameKeySetting.ui" line="1371"/>
         <source>2.4G关闭背光</source>
         <translation>2.4G 關閉背光</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1424"/>
+        <location filename="FrameKeySetting.ui" line="1423"/>
         <source>蓝牙关闭背光</source>
         <translation>藍牙關閉背光</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1482"/>
+        <location filename="FrameKeySetting.ui" line="1481"/>
         <source>2.4G深度睡眠时间</source>
         <translation>2.4G 深度睡眠時間</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1562"/>
+        <location filename="FrameKeySetting.ui" line="1561"/>
         <source>蓝牙深度睡眠时间</source>
         <translation>藍牙深度睡眠時間</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1642"/>
+        <location filename="FrameKeySetting.ui" line="1641"/>
         <source>按键防抖等级设置</source>
         <translation>按鍵防抖動等級設定</translation>
     </message>
@@ -1393,83 +1393,83 @@
 <context>
     <name>FrameLight</name>
     <message>
-        <location filename="FrameLight.ui" line="264"/>
-        <location filename="FrameLight.ui" line="645"/>
+        <location filename="FrameLight.ui" line="273"/>
+        <location filename="FrameLight.ui" line="654"/>
         <source>我的作品</source>
         <translation>我的作品</translation>
     </message>
     <message>
-        <location filename="FrameLight.ui" line="320"/>
+        <location filename="FrameLight.ui" line="329"/>
         <source>颜色:</source>
         <translation>顏色：</translation>
     </message>
     <message>
-        <location filename="FrameLight.ui" line="355"/>
+        <location filename="FrameLight.ui" line="364"/>
         <source>随机颜色：</source>
         <translation>隨機顏色：</translation>
     </message>
     <message>
-        <location filename="FrameLight.ui" line="415"/>
+        <location filename="FrameLight.ui" line="424"/>
         <source>清除设置</source>
         <translation>清除設定</translation>
     </message>
     <message>
-        <location filename="FrameLight.ui" line="441"/>
+        <location filename="FrameLight.ui" line="450"/>
         <source>写入层(图):</source>
         <translation>寫入層（圖）：</translation>
     </message>
     <message>
-        <location filename="FrameLight.ui" line="454"/>
-        <location filename="FrameLight.ui" line="548"/>
+        <location filename="FrameLight.ui" line="463"/>
+        <location filename="FrameLight.ui" line="557"/>
         <source>图1</source>
         <translation>圖1</translation>
     </message>
     <message>
-        <location filename="FrameLight.ui" line="467"/>
-        <location filename="FrameLight.ui" line="561"/>
+        <location filename="FrameLight.ui" line="476"/>
+        <location filename="FrameLight.ui" line="570"/>
         <source>图2</source>
         <translation>圖2</translation>
     </message>
     <message>
-        <location filename="FrameLight.ui" line="480"/>
-        <location filename="FrameLight.ui" line="574"/>
+        <location filename="FrameLight.ui" line="489"/>
+        <location filename="FrameLight.ui" line="583"/>
         <source>图3</source>
         <translation>圖3</translation>
     </message>
     <message>
-        <location filename="FrameLight.ui" line="493"/>
-        <location filename="FrameLight.ui" line="587"/>
+        <location filename="FrameLight.ui" line="502"/>
+        <location filename="FrameLight.ui" line="596"/>
         <source>图4</source>
         <translation>圖4</translation>
     </message>
     <message>
-        <location filename="FrameLight.ui" line="506"/>
-        <location filename="FrameLight.ui" line="600"/>
+        <location filename="FrameLight.ui" line="515"/>
+        <location filename="FrameLight.ui" line="609"/>
         <source>图5</source>
         <translation>圖5</translation>
     </message>
     <message>
-        <location filename="FrameLight.ui" line="535"/>
+        <location filename="FrameLight.ui" line="544"/>
         <source>读取层(图):</source>
         <translation>讀取層（圖）：</translation>
     </message>
     <message>
-        <location filename="FrameLight.ui" line="629"/>
+        <location filename="FrameLight.ui" line="638"/>
         <source>作品名称:</source>
         <translation>作品名稱：</translation>
     </message>
     <message>
-        <location filename="FrameLight.ui" line="667"/>
+        <location filename="FrameLight.ui" line="676"/>
         <source>更新</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="FrameLight.ui" line="689"/>
+        <location filename="FrameLight.ui" line="698"/>
         <source>保存</source>
         <translation>儲存</translation>
     </message>
     <message>
-        <location filename="FrameLight.cpp" line="251"/>
+        <location filename="FrameLight.cpp" line="262"/>
         <source>删除</source>
         <translation>刪除</translation>
     </message>
@@ -1593,265 +1593,265 @@
 <context>
     <name>FrameMagic</name>
     <message>
-        <location filename="FrameMagic.ui" line="184"/>
+        <location filename="FrameMagic.ui" line="199"/>
         <source>行程设置</source>
         <translation>行程設定</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="216"/>
-        <location filename="FrameMagic.ui" line="1132"/>
+        <location filename="FrameMagic.ui" line="231"/>
+        <location filename="FrameMagic.ui" line="1147"/>
         <source>轴体设置</source>
         <translation>軸體設定</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="556"/>
+        <location filename="FrameMagic.ui" line="571"/>
         <source>单独设置按键再次按下触发和松开重置行程</source>
         <translation>單獨設定按鍵再次按下觸發與放開重置的行程</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="620"/>
+        <location filename="FrameMagic.ui" line="635"/>
         <source>再次按下按键触发所需的行程(mm)</source>
         <translation>再次按下按鍵觸發所需的行程(mm)</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="810"/>
+        <location filename="FrameMagic.ui" line="825"/>
         <source>松开按键重置所需的行程(mm)</source>
         <translation>放開按鍵重置所需的行程(mm)</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="1793"/>
+        <location filename="FrameMagic.ui" line="1808"/>
         <source>防误触模式</source>
         <translation>防誤觸模式</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="483"/>
+        <location filename="FrameMagic.ui" line="498"/>
         <source>全程连续快速触发（RT）</source>
         <translation>全程連續快速觸發（RT）</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="67"/>
+        <location filename="FrameMagic.cpp" line="68"/>
         <source>星引力</source>
         <translation>星引力</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="67"/>
+        <location filename="FrameMagic.cpp" line="68"/>
         <source>星耀</source>
         <translation>星耀</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="67"/>
+        <location filename="FrameMagic.cpp" line="68"/>
         <source>高特</source>
         <translation>高特</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="67"/>
+        <location filename="FrameMagic.cpp" line="68"/>
         <source>磁玉pro</source>
         <translation>磁玉Pro</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="67"/>
+        <location filename="FrameMagic.cpp" line="68"/>
         <source>磁玉gaming</source>
         <translation>磁玉Gaming</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="67"/>
+        <location filename="FrameMagic.cpp" line="68"/>
         <source>机械轴</source>
         <translation>機械軸</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="67"/>
+        <location filename="FrameMagic.cpp" line="68"/>
         <source>凯华轴</source>
         <translation>凱華軸</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="67"/>
+        <location filename="FrameMagic.cpp" line="68"/>
         <source>矮磁轴</source>
         <comment>冠泰轴</comment>
         <translation>矮磁軸</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="67"/>
+        <location filename="FrameMagic.cpp" line="68"/>
         <source>白泽轴</source>
         <translation>白澤軸</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="67"/>
+        <location filename="FrameMagic.cpp" line="68"/>
         <source>自定义</source>
         <translation>自訂</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="289"/>
-        <location filename="FrameMagic.cpp" line="307"/>
+        <location filename="FrameMagic.cpp" line="286"/>
+        <location filename="FrameMagic.cpp" line="304"/>
         <source>已开启</source>
         <translation>已開啟</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="289"/>
-        <location filename="FrameMagic.cpp" line="307"/>
+        <location filename="FrameMagic.cpp" line="286"/>
+        <location filename="FrameMagic.cpp" line="304"/>
         <source>已关闭</source>
         <translation>已關閉</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="318"/>
+        <location filename="FrameMagic.cpp" line="315"/>
         <source>已选中按键的数量</source>
         <translation>已選取按鍵的數量</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="200"/>
+        <location filename="FrameMagic.ui" line="215"/>
         <source>死区设置</source>
         <translation>死區設定</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="226"/>
+        <location filename="FrameMagic.ui" line="241"/>
         <source>增稳算法</source>
         <translation>增穩演算法</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="236"/>
+        <location filename="FrameMagic.ui" line="251"/>
         <source>模拟测试</source>
         <translation>模擬測試</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="322"/>
+        <location filename="FrameMagic.ui" line="337"/>
         <source>设置按键触发行程</source>
         <translation>設定按鍵觸發行程</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="345"/>
+        <location filename="FrameMagic.ui" line="360"/>
         <source>当前选中的按键数量: 0</source>
         <translation>目前選取的按鍵數量：0</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="361"/>
-        <location filename="FrameMagic.ui" line="1099"/>
+        <location filename="FrameMagic.ui" line="376"/>
+        <location filename="FrameMagic.ui" line="1114"/>
         <source>设置</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="387"/>
+        <location filename="FrameMagic.ui" line="402"/>
         <source>单独设置按下抬起触发行程：</source>
         <translation>單獨設定按下與抬起觸發行程：</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="522"/>
+        <location filename="FrameMagic.ui" line="537"/>
         <source>启用时，快速触发在您完全松开按键时才会终止。
 禁用时，松开按键到轴体触发行程后终止快速触发</source>
         <translation>啟用時，快速觸發會在您完全放開按鍵後才終止。
 停用時，放開按鍵至軸體觸發行程後即終止快速觸發</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="1000"/>
+        <location filename="FrameMagic.ui" line="1015"/>
         <source>按键死区设定</source>
         <translation>按鍵死區設定</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="1067"/>
+        <location filename="FrameMagic.ui" line="1082"/>
         <source>触底到抬起前的距离俗称“死区”。死区可减少磁轴因环境干扰带来的断触问题，磁轴的底部可自定义，您可根据个人需求自定义死区，设定之后，此段行程不会触发。</source>
         <translation>觸底到抬起前的距離俗稱「死區」。死區可減少磁軸因環境干擾造成的斷觸問題，磁軸的底部可自訂，您可依個人需求自訂死區，設定之後，這段行程將不會觸發。</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="1077"/>
+        <location filename="FrameMagic.ui" line="1092"/>
         <source>当前选择按键数量:0</source>
         <translation>目前選取按鍵數量：0</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="1145"/>
+        <location filename="FrameMagic.ui" line="1160"/>
         <source>更换键盘轴体后，选择对应轴体的按键，点击下方对应的轴体选项进行设置来区分不同轴体</source>
         <translation>更換鍵盤軸體後，請選取對應軸體的按鍵，再點選下方對應的軸體選項進行設定，以區分不同軸體</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="1211"/>
-        <location filename="FrameMagic.cpp" line="67"/>
+        <location filename="FrameMagic.ui" line="1226"/>
+        <location filename="FrameMagic.cpp" line="68"/>
         <source>炫光</source>
         <translation>炫光</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="1261"/>
-        <location filename="FrameMagic.cpp" line="67"/>
+        <location filename="FrameMagic.ui" line="1276"/>
+        <location filename="FrameMagic.cpp" line="68"/>
         <source>闪电</source>
         <translation>閃電</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="1311"/>
-        <location filename="FrameMagic.cpp" line="67"/>
+        <location filename="FrameMagic.ui" line="1326"/>
+        <location filename="FrameMagic.cpp" line="68"/>
         <source>星芒磁轴</source>
         <translation>星芒磁軸</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="1361"/>
-        <location filename="FrameMagic.cpp" line="67"/>
+        <location filename="FrameMagic.ui" line="1376"/>
+        <location filename="FrameMagic.cpp" line="68"/>
         <source>磁玉</source>
         <translation>磁玉</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="1411"/>
+        <location filename="FrameMagic.ui" line="1426"/>
         <source>磁玉Pro</source>
         <translation>磁玉Pro</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="1461"/>
+        <location filename="FrameMagic.ui" line="1476"/>
         <source>磁玉Gaming</source>
         <translation>磁玉Gaming</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="1511"/>
-        <location filename="FrameMagic.cpp" line="67"/>
+        <location filename="FrameMagic.ui" line="1526"/>
+        <location filename="FrameMagic.cpp" line="68"/>
         <source>天王</source>
         <translation>天王</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="1561"/>
-        <location filename="FrameMagic.cpp" line="67"/>
+        <location filename="FrameMagic.ui" line="1576"/>
+        <location filename="FrameMagic.cpp" line="68"/>
         <source>万磁王</source>
         <translation>萬磁王</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="1621"/>
+        <location filename="FrameMagic.ui" line="1636"/>
         <source>RT Stab(RT 增稳算法)</source>
         <translation>RT Stab（RT 增穩演算法）</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="1666"/>
+        <location filename="FrameMagic.ui" line="1681"/>
         <source>0%(关闭)</source>
         <translation>0%（關閉）</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="1765"/>
+        <location filename="FrameMagic.ui" line="1780"/>
         <source>RT Stab打开后，算法会介入增强轴体底部的稳定性。介入百分比越大，稳定性越强，延迟也会有所增加。</source>
         <translation>RT Stab 開啟後，演算法會介入以增強軸體底部的穩定性。介入百分比越大，穩定性越強，延遲也會略微增加。</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="1844"/>
+        <location filename="FrameMagic.ui" line="1859"/>
         <source>(已关闭)</source>
         <translation>（已關閉）</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="1856"/>
+        <location filename="FrameMagic.ui" line="1871"/>
         <source>防止极限性能下桌面抖动误触发或轴体公差可能造成还有0.1mm的行程公差。开启后优化底部按键算法补足行程差值提高键盘稳定性。</source>
         <translation>可防止極限效能下桌面抖動造成誤觸發，或軸體公差可能產生的 0.1mm 行程公差。開啟後會最佳化底部按鍵演算法，補足行程差值，提升鍵盤穩定性。</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="1903"/>
+        <location filename="FrameMagic.ui" line="1918"/>
         <source>行程测试</source>
         <translation>行程測試</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="2001"/>
+        <location filename="FrameMagic.ui" line="2016"/>
         <source>按键测试</source>
         <translation>按鍵測試</translation>
     </message>
     <message>
-        <location filename="FrameMagic.ui" line="2065"/>
+        <location filename="FrameMagic.ui" line="2080"/>
         <source>输入值</source>
         <translation>輸入值</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="155"/>
+        <location filename="FrameMagic.cpp" line="154"/>
         <source>顶部死区</source>
         <translation>頂部死區</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="155"/>
+        <location filename="FrameMagic.cpp" line="154"/>
         <source>底部死区</source>
         <translation>底部死區</translation>
     </message>
@@ -2012,7 +2012,7 @@
     </message>
     <message>
         <location filename="MainWindow.ui" line="335"/>
-        <location filename="MainWindow.cpp" line="1510"/>
+        <location filename="MainWindow.cpp" line="1533"/>
         <source>我的设备</source>
         <translation>我的設備</translation>
     </message>
@@ -2031,32 +2031,32 @@
         <translation> 語言選擇</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="649"/>
+        <location filename="MainWindow.cpp" line="665"/>
         <source>正在读取数据，请耐心等候...</source>
         <translation>正在讀取資料，請耐心等候...</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="655"/>
+        <location filename="MainWindow.cpp" line="670"/>
         <source>读取数据完成!</source>
         <translation>讀取資料完成！</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1513"/>
+        <location filename="MainWindow.cpp" line="1536"/>
         <source>显示窗口</source>
         <translation>顯示視窗</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1514"/>
+        <location filename="MainWindow.cpp" line="1537"/>
         <source>隐藏窗口</source>
         <translation>隱藏視窗</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1515"/>
+        <location filename="MainWindow.cpp" line="1538"/>
         <source>退出程序</source>
         <translation>結束程式</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1707"/>
+        <location filename="MainWindow.cpp" line="1730"/>
         <source>正在搜索设备</source>
         <translation>正在搜尋設備</translation>
     </message>
@@ -2065,18 +2065,18 @@
         <translation type="obsolete">請插入設備</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="841"/>
-        <location filename="MainWindow.cpp" line="1732"/>
+        <location filename="MainWindow.cpp" line="857"/>
+        <location filename="MainWindow.cpp" line="1756"/>
         <source>提示</source>
         <translation>提示</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="841"/>
+        <location filename="MainWindow.cpp" line="857"/>
         <source>发现新版本，现在要立即更新吗？</source>
         <translation>發現新版本，現在要立即更新嗎？</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1732"/>
+        <location filename="MainWindow.cpp" line="1756"/>
         <source>确定要退出 AKKO 驱动程序？</source>
         <translation>確定要結束 AKKO 驅動程式？</translation>
     </message>
@@ -2501,573 +2501,573 @@
 <context>
     <name>ModuleGenKeymapping</name>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="69"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="71"/>
         <source>L-Fn键</source>
         <translation>L-Fn 鍵</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="21"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="23"/>
         <source>上一曲</source>
         <translation>上一曲</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="22"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="24"/>
         <source>下一曲</source>
         <translation>下一曲</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="23"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="25"/>
         <source>播放/暂停</source>
         <translation>播放/暫停</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="25"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="27"/>
         <source>静音</source>
         <translation>靜音</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="26"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="28"/>
         <source>音量+</source>
         <translation>音量+</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="27"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="29"/>
         <source>音量-</source>
         <translation>音量-</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="28"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="30"/>
         <source>播放器</source>
         <translation>播放器</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="29"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="31"/>
         <source>计算器</source>
         <translation>計算機</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="31"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="33"/>
         <source>邮件</source>
         <translation>郵件</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="32"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="34"/>
         <source>我的电脑</source>
         <translation>本機</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="33"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="35"/>
         <source>搜索</source>
         <translation>搜尋</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="34"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="36"/>
         <source>主页</source>
         <translation>首頁</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="38"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="40"/>
         <source>刷新</source>
         <translation>重新整理</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="40"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="42"/>
         <source>亮度+</source>
         <translation>亮度+</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="41"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="43"/>
         <source>亮度-</source>
         <translation>亮度-</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="42"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="44"/>
         <source>放大</source>
         <translation>放大</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="43"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="45"/>
         <source>缩小</source>
         <translation>縮小</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="44"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="46"/>
         <source>呼出Siri</source>
         <translation>呼叫 Siri</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="24"/>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="37"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="26"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="39"/>
         <source>停止</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="35"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="37"/>
         <source>后退</source>
         <translation>上一頁</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="36"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="38"/>
         <source>前进</source>
         <translation>下一頁</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="39"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="41"/>
         <source>收藏</source>
         <translation>收藏</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="46"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="48"/>
         <source>切换输入法</source>
         <translation>切換輸入法</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="47"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="49"/>
         <source>返回</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="48"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="50"/>
         <source>Fn键锁屏</source>
         <translation>Fn 鍵鎖定螢幕</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="49"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="51"/>
         <source>锁屏</source>
         <translation>鎖定螢幕</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="50"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="52"/>
         <source>R-Fn键</source>
         <translation>R-Fn 鍵</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="51"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="53"/>
         <source>DPI-Loop</source>
         <translation>DPI-Loop</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="52"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="54"/>
         <source>DPI+</source>
         <translation>DPI+</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="53"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="55"/>
         <source>DPI-</source>
         <translation>DPI-</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="54"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="56"/>
         <source>DPI-Shift</source>
         <translation>DPI-Shift</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="55"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="57"/>
         <source>电源</source>
         <translation>電源</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="56"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="58"/>
         <source>睡眠</source>
         <translation>睡眠</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="57"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="59"/>
         <source>唤醒</source>
         <translation>喚醒</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="59"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="61"/>
         <source>Profile-Value</source>
         <translation>Profile-Value</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="60"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="62"/>
         <source>Profile+</source>
         <translation>Profile+</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="61"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="63"/>
         <source>Profile-</source>
         <translation>Profile-</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="62"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="64"/>
         <source>Profile-Loop</source>
         <translation>Profile-Loop</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="63"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="65"/>
         <source>Profile-1</source>
         <translation>Profile-1</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="64"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="66"/>
         <source>Profile-2</source>
         <translation>Profile-2</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="65"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="67"/>
         <source>Profile-3</source>
         <translation>Profile-3</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="66"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="68"/>
         <source>Profile-4</source>
         <translation>Profile-4</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="67"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="69"/>
         <source>Profile-5</source>
         <translation>Profile-5</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="72"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="74"/>
         <source>切换Win</source>
         <translation>切換 Win</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="73"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="75"/>
         <source>切换Mac</source>
         <translation>切換 Mac</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="75"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="77"/>
         <source>Check Battery</source>
         <translation>檢查電量</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="76"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="78"/>
         <source>WASD切换</source>
         <translation>WASD 切換</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="77"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="79"/>
         <source>Fn层切换</source>
         <translation>Fn 層切換</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="78"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="80"/>
         <source>设备节能</source>
         <translation>裝置節能</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="79"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="81"/>
         <source>APP CTRL切换</source>
         <translation>APP CTRL 切換</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="81"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="83"/>
         <source>背光开/关</source>
         <translation>背光開/關</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="82"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="84"/>
         <source>背光灯效循环</source>
         <translation>背光燈效循環</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="83"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="85"/>
         <source>背光灯效+</source>
         <translation>背光燈效+</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="84"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="86"/>
         <source>背光灯效-</source>
         <translation>背光燈效-</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="85"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="87"/>
         <source>背光亮度循环</source>
         <translation>背光亮度循環</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="88"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="90"/>
         <source>背光速度循环</source>
         <translation>背光速度循環</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="89"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="91"/>
         <source>背光速度-</source>
         <translation>背光速度-</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="90"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="92"/>
         <source>背光速度+</source>
         <translation>背光速度+</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="86"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="88"/>
         <source>背光亮度+</source>
         <translation>背光亮度+</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="87"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="89"/>
         <source>背光亮度-</source>
         <translation>背光亮度-</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="70"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="72"/>
         <source>恢复出厂设置</source>
         <oldsource>背光颜色切换</oldsource>
         <translation>恢復原廠設定</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="71"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="73"/>
         <source>锁Win</source>
         <oldsource>关闭背光</oldsource>
         <translation>鎖定 Win</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="74"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="76"/>
         <source>系统切换</source>
         <translation>系統切換</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="91"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="93"/>
         <source>背光方向循环</source>
         <translation>背光方向循環</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="92"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="94"/>
         <source>背光向左</source>
         <translation>背光向左</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="93"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="95"/>
         <source>背光向右</source>
         <translation>背光向右</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="94"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="96"/>
         <source>背光颜色循环</source>
         <translation>背光顏色循環</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="95"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="97"/>
         <source>背光颜色+</source>
         <translation>背光顏色+</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="96"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="98"/>
         <source>背光颜色-</source>
         <translation>背光顏色-</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="97"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="99"/>
         <source>Use Pic 0</source>
         <translation>Use Pic 0</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="98"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="100"/>
         <source>Use Pic 1</source>
         <translation>Use Pic 1</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="99"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="101"/>
         <source>Use Pic 2</source>
         <translation>Use Pic 2</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="100"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="102"/>
         <source>Use Pic 3</source>
         <translation>Use Pic 3</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="101"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="103"/>
         <source>Use Pic 4</source>
         <translation>Use Pic 4</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="102"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="104"/>
         <source>Use Pic</source>
         <translation>Use Pic</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="104"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="106"/>
         <source>侧光开/关</source>
         <translation>側光開/關</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="105"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="107"/>
         <source>侧光亮度循环</source>
         <translation>側光亮度循環</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="106"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="108"/>
         <source>侧光速度循环</source>
         <translation>側光速度循環</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="107"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="109"/>
         <source>侧光速度+</source>
         <translation>側光速度+</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="108"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="110"/>
         <source>侧光速度-</source>
         <translation>側光速度-</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="109"/>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="112"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="111"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="114"/>
         <source>侧光颜色循环</source>
         <translation>側光顏色循環</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="110"/>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="113"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="112"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="115"/>
         <source>侧光颜色+</source>
         <translation>側光顏色+</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="111"/>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="114"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="113"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="116"/>
         <source>侧光颜色-</source>
         <translation>側光顏色-</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="115"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="117"/>
         <source>2.4G</source>
         <translation>2.4G</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="116"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="118"/>
         <source>蓝牙1</source>
         <translation>藍牙1</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="117"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="119"/>
         <source>蓝牙2</source>
         <translation>藍牙2</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="118"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="120"/>
         <source>蓝牙3</source>
         <translation>藍牙3</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="119"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="121"/>
         <source>有线</source>
         <translation>有線</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="120"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="122"/>
         <source>有线-蓝牙-2.4G</source>
         <translation>有線-藍牙-2.4G</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="121"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="123"/>
         <source>2.4G配对</source>
         <translation>2.4G 配對</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="122"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="124"/>
         <source>蓝牙配对</source>
         <translation>藍牙配對</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="123"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="125"/>
         <source>Insert键</source>
         <translation>Insert 鍵</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="124"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="126"/>
         <source>Print Screen键</source>
         <translation>Print Screen 鍵</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="131"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="130"/>
         <source>右键单击</source>
         <translation>右鍵單擊</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="132"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="131"/>
         <source>中键按下</source>
         <translation>中鍵按下</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="133"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="132"/>
         <source>光标前进</source>
         <translation>游標前進</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="134"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="133"/>
         <source>光标后退</source>
         <translation>游標後退</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="135"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="134"/>
         <source>滚轮-向左</source>
         <translation>滾輪-向左</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="136"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="135"/>
         <source>滚轮-向右</source>
         <translation>滾輪-向右</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="137"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="136"/>
         <source>滚轮-向上</source>
         <translation>滾輪-向上</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="138"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="137"/>
         <source>滚轮-向下</source>
         <translation>滾輪-向下</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="139"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="138"/>
         <source>向上滚屏</source>
         <translation>向上捲頁</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="140"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="139"/>
         <source>向下滚屏</source>
         <translation>向下捲頁</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="141"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="140"/>
         <source>XUP</source>
         <translation>XUP</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="142"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="141"/>
         <source>XDOWN</source>
         <translation>XDOWN</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="143"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="142"/>
         <source>YUP</source>
         <translation>YUP</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="144"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="143"/>
         <source>YDOWN</source>
         <translation>YDOWN</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="708"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="740"/>
         <source>宏设置</source>
         <translation>巨集設定</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="715"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="747"/>
         <source>功能</source>
         <translation>功能</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="723"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="755"/>
         <source>鼠标</source>
         <translation>滑鼠</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="733"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="765"/>
         <source>组合</source>
         <translation>組合</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="130"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="129"/>
         <source>左键单击</source>
         <translation>左鍵單擊</translation>
     </message>
@@ -3075,32 +3075,32 @@
 <context>
     <name>ModuleKeyboard</name>
     <message>
-        <location filename="Module/ModuleKeyboard.ui" line="134"/>
+        <location filename="Module/ModuleKeyboard.ui" line="135"/>
         <source>已选中按键</source>
         <translation>已選取按鍵</translation>
     </message>
     <message>
-        <location filename="Module/ModuleKeyboard.ui" line="183"/>
+        <location filename="Module/ModuleKeyboard.ui" line="184"/>
         <source>已修改按键</source>
         <translation>已修改按鍵</translation>
     </message>
     <message>
-        <location filename="Module/ModuleKeyboard.ui" line="232"/>
+        <location filename="Module/ModuleKeyboard.ui" line="233"/>
         <source>已禁用按键</source>
         <translation>已停用按鍵</translation>
     </message>
     <message>
-        <location filename="Module/ModuleKeyboard.cpp" line="424"/>
+        <location filename="Module/ModuleKeyboard.cpp" line="533"/>
         <source>清除设置</source>
         <translation>清除設定</translation>
     </message>
     <message>
-        <location filename="Module/ModuleKeyboard.cpp" line="424"/>
+        <location filename="Module/ModuleKeyboard.cpp" line="533"/>
         <source>禁用按键</source>
         <translation>停用按鍵</translation>
     </message>
     <message>
-        <location filename="Module/ModuleKeyboard.cpp" line="450"/>
+        <location filename="Module/ModuleKeyboard.cpp" line="559"/>
         <source>取消禁用</source>
         <translation>取消停用</translation>
     </message>

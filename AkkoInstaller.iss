@@ -2,7 +2,7 @@
 ; SEE THE DOCUMENTATION FOR DETAILS ON CREATING INNO SETUP SCRIPT FILES!
 #define AppName "Akko Hub"
 #define AppId "E4CA0A60-4573-483B-8E56-884F19770908"
-#define AppVerName "Akko Hub V1.8.6"
+#define AppVerName "Akko Hub V1.8.8"
 #define AppExe "AKKOStudio.exe"
 
 [Setup]
@@ -21,7 +21,7 @@ DefaultGroupName={#AppName}
 AllowNoIcons=yes
 UsePreviousAppDir=yes
 OutputDir=Z:\·¢²¼Èí¼þ
-OutputBaseFilename=AkkoHubInstaller-V5.45-Win20261119
+OutputBaseFilename=AkkoHubInstaller-V5.48-Win20261201
 SetupIconFile=Akko.ico
 Compression=lzma
 SolidCompression=yes
@@ -32,6 +32,8 @@ UninstallDisplayIcon={app}\Akko.ico
 PrivilegesRequired=admin
 DisableDirPage=no
 AlwaysShowDirOnReadyPage=yes
+DisableStartupPrompt=yes 
+AllowCancelDuringInstall=yes 
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}"
@@ -85,8 +87,8 @@ var
 function RemoveOldVersion(): Boolean;
 var
   UninstallString: String;
+  
 begin
-
     Exec(ExpandConstant('{sys}\taskkill.exe'),'/F /IM {#AppExe} /T', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
     Exec(ExpandConstant('{sys}\taskkill.exe'),'/F /IM Akko-BY.exe /T', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
     Exec(ExpandConstant('{sys}\taskkill.exe'),'/F /IM Akko-WS.exe /T', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
@@ -108,3 +110,5 @@ begin
   Result := True; 
   RemoveOldVersion();
 end;
+
+

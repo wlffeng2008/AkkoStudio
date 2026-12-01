@@ -8,58 +8,42 @@
 #include <QPainter>
 #include <QTimer>
 
-
-static QPoint getGlobalPos(QWidget *widget) {
-    QPoint pos = widget->pos();
-    QWidget *w = widget->parentWidget();
-    if(w && !(w->windowFlags() & Qt::Popup))
-        pos = w->mapToGlobal(pos) ;
-    // while (w)
-    // {
-    //     if()
-    //         pos += w->pos();
-    //     w = w->parentWidget();
-    // }
-    return pos;
-}
-
-
 ModuleGeneralMasker::ModuleGeneralMasker(QWidget *cotnent, QWidget *parent)
     : QDialog(nullptr)
 {
-    setWindowFlags(Qt::FramelessWindowHint | Qt::MSWindowsFixedSizeDialogHint |Qt::Tool | Qt::Popup);
+    setWindowFlags(Qt::FramelessWindowHint | Qt::MSWindowsFixedSizeDialogHint|Qt::Tool);
     setAttribute(Qt::WA_TranslucentBackground);
 
-    //setStyleSheet("QDialog { background-color: rgba(180, 180, 180, 0.8);  border: none; border-radius: 24px;}");
+    setStyleSheet("QDialog { background-color: rgba(240, 240, 240, 0.8);  border: none; border-radius: 20px;}");
 
     mainLayout = new QVBoxLayout(this);
 
-    setContent(cotnent,parent);
+    setFocusPolicy(Qt::StrongFocus);
 
+    setContent(cotnent,parent);
 }
 
 void ModuleGeneralMasker::setContent(QWidget *cotnent, QWidget *pDest)
 {
-    if(cotnent)
+    if(!cotnent) return;
+
+    cotnent->setWindowFlags(Qt::SubWindow | Qt::FramelessWindowHint | Qt::MSWindowsFixedSizeDialogHint);
+    cotnent->setParent(this);
+    mainLayout->addWidget(cotnent, 0, Qt::AlignCenter);
+
+    cotnent->show();
+    cotnent->installEventFilter(this);
+    m_watch = cotnent;
+
+    QRect geoMetry = QApplication::primaryScreen()->geometry();
+    if(pDest)
     {
-        cotnent->setWindowFlags(Qt::SubWindow | Qt::FramelessWindowHint | Qt::MSWindowsFixedSizeDialogHint);
-        cotnent->setParent(this);
-        mainLayout->addWidget(cotnent, 0, Qt::AlignCenter);
-
-        cotnent->show();
-        cotnent->installEventFilter(this);
-        m_watch = cotnent;
-
-        QRect geoMetry = QApplication::primaryScreen()->geometry();
-        if(pDest)
-        {
-            geoMetry = pDest->frameGeometry(); // parent->mapToGlobal(parent->pos());
-            QPoint globalPos = pDest->mapToGlobal(QPoint(0,0));// getGlobalPos(pDest);
-            geoMetry = QRect(globalPos.x(),globalPos.y(),geoMetry.width(),geoMetry.height()).adjusted(1,1,-1,-1);
-        }
-        setGeometry(geoMetry);
-        setFixedSize(geoMetry.size());
+        geoMetry = pDest->frameGeometry();
+        QPoint globalPos = pDest->mapToGlobal(QPoint(0,0));
+        geoMetry = QRect(globalPos.x(),globalPos.y(),geoMetry.width(),geoMetry.height()).adjusted(1,1,-1,-1);
     }
+    setGeometry(geoMetry);
+    setFixedSize(geoMetry.size());
 }
 
 bool ModuleGeneralMasker::eventFilter(QObject*watched,QEvent*event)
@@ -89,19 +73,29 @@ void ModuleGeneralMasker::paintEvent(QPaintEvent *event)
 
 void ModuleGeneralMasker::showEvent(QShowEvent *event)
 {
-    raise();
-    setFocus();
+    QTimer::singleShot(100,this,[=]{
+        raise();
+        setFocus();
+        activateWindow();
+    });
+
     QDialog::showEvent(event);
 }
 
 void ModuleGeneralMasker::mousePressEvent(QMouseEvent *event)
 {
     emit onClicked();
+
     QDialog::mousePressEvent(event);
 }
 
 int ModuleGeneralMasker::exec()
 {
-    this->raise();
+    QTimer::singleShot(100,this,[=]{
+        raise();
+        setFocus();
+        activateWindow();
+    });
+
     return QDialog::exec();
 }

@@ -39,14 +39,20 @@ FrameLight::FrameLight(QWidget *parent)
 {
     ui->setupUi(this);
 
-    m_strWork = getUserDataPath("/work");
-
     ui->frameKeyboard->showFlag(false);
 
     m_picture = QByteArray(500,0);
     m_color.setGreen(220);
 
     DialogDeviceConnect *pCnn = DialogDeviceConnect::instance();
+
+    connect(pCnn,&DialogDeviceConnect::onConnect,this,[=](int deviceId){
+        ui->frameKeyboard->setLightMode();
+        ui->stackedWidgetB->setCurrentIndex(1);
+        ui->frameKeyboard->setColor(0xFF,Qt::black);
+        m_strWork = getUserDataPath(QString::asprintf("/work/%04d",deviceId));
+        saveLoadWork(false);
+    });
 
     connect(ui->frameLEDMode,&ModuleEfMode::onModeChanged,this,[=](int mode,quint8 opt){
         if(mode == -1)
@@ -81,9 +87,7 @@ FrameLight::FrameLight(QWidget *parent)
         }
     });
 
-    ui->frameKeyboard->setLightMode();
-    ui->stackedWidgetB->setCurrentIndex(1);
-    ui->frameKeyboard->setColor(0xFF,Qt::black);
+
     ui->labelColor->installEventFilter(this);
     srand(time(nullptr));
 
@@ -156,7 +160,7 @@ FrameLight::FrameLight(QWidget *parent)
 
     ui->tableView->setFocusPolicy(Qt::NoFocus);
     PictureDelegate *pDele0= new PictureDelegate(this);
-    ui->tableView->setItemDelegateForColumn(0,pDele0);
+    ui->tableView->setItemDelegateForColumn(0,pDele0);    
 
     saveLoadWork(false);
 
@@ -233,6 +237,13 @@ FrameLight::~FrameLight()
     delete ui;
 }
 
+void FrameLight::showEvent(QShowEvent *event)
+{
+    // ui->frameKeyboard->setLightMode();
+    // ui->stackedWidgetB->setCurrentIndex(1);
+    // ui->frameKeyboard->setColor(0xFF,Qt::black);
+}
+
 bool FrameLight::eventFilter(QObject *watched,QEvent *event)
 {
     if(watched == ui->labelColor && event->type() == QEvent::MouseButtonRelease)
@@ -286,6 +297,7 @@ void FrameLight::saveLoadWork(bool save)
     }
     else
     {
+        m_pModel->removeRows(0,m_pModel->rowCount());
         if(WkFile.open(QIODevice::ReadOnly|QIODevice::Text))
         {
             QString strBuf = WkFile.readAll();

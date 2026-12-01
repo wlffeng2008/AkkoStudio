@@ -39,41 +39,41 @@ typedef enum
     CMD_GET_INFOR       = 0x8F,
     CMD_SET_RESET       = 0x01,
     CMD_GET_RESET       = 0x81,  //(disable)
-    CMD_SET_BATTERY     =	0x02,
-    CMD_GET_BATTERY     =	0x82,
-    CMD_SET_REPORT      =	0x03,
-    CMD_GET_REPORT      =0x83,
-    CMD_SET_PROFILE     =0x04,
-    CMD_GET_PROFILE     =0x84,
-    CMD_SET_LEDONOFF    =0x05,
-    CMD_GET_LEDONOFF    =0x85,
-    CMD_SET_DEBOUNCE    =0x06,
-    CMD_GET_DEBOUNCE    =0x86,
-    CMD_SET_LEDPARAM    =0x07,
-    CMD_GET_LEDPARAM    =0x87,
-    CMD_SET_SLEDPARAM   =0x08,
-    CMD_GET_SLEDPARAM   =0x88,
-    CMD_SET_KBOPTION    =0x09,
-    CMD_GET_KBOPTION    =0x89,
-    CMD_SET_KEYMATRIX   =0x0A,
-    CMD_GET_KEYMATRIX   =0x8A,
-    CMD_SET_MACRO       =0x0B,
-    CMD_GET_MACRO       =0x8B,
-    CMD_SET_USERPIC     =0x0C,
-    CMD_GET_USERPIC     =0x8C,
-    CMD_SET_MUSIC       =0x0D,
-    CMD_SET_WINDOWS     =0x0E,
-    CMD_SET_FN          =0x10,
-    CMD_GET_FN          =0x90,
-    CMD_SET_SLEEPTIME  =0x11,
-    CMD_GET_SLEEPTIME	 =0x91,
-    CMD_SET_USERGIF	 =0x12,
-    CMD_SET_AUTOOSEN   =0x17,
-    CMD_GET_AUTOOSEN   =0x97,
-    CMD_SET_SKU         =0x50,
-    CMD_GET_SKU         =0xD0,
-    CMD_SET_MAGNETISM  = 0x1D,
-    CMD_GET_MAGNETISM  = 0x9D,
+    CMD_SET_BATTERY     = 0x02,
+    CMD_GET_BATTERY     = 0x82,
+    CMD_SET_REPORT      = 0x03,
+    CMD_GET_REPORT      = 0x83,
+    CMD_SET_PROFILE     = 0x04,
+    CMD_GET_PROFILE     = 0x84,
+    CMD_SET_LEDONOFF    = 0x05,
+    CMD_GET_LEDONOFF    = 0x85,
+    CMD_SET_DEBOUNCE    = 0x06,
+    CMD_GET_DEBOUNCE    = 0x86,
+    CMD_SET_LEDPARAM    = 0x07,
+    CMD_GET_LEDPARAM    = 0x87,
+    CMD_SET_SLEDPARAM   = 0x08,
+    CMD_GET_SLEDPARAM   = 0x88,
+    CMD_SET_KBOPTION    = 0x09,
+    CMD_GET_KBOPTION    = 0x89,
+    CMD_SET_KEYMATRIX   = 0x0A,
+    CMD_GET_KEYMATRIX   = 0x8A,
+    CMD_SET_MACRO       = 0x0B,
+    CMD_GET_MACRO       = 0x8B,
+    CMD_SET_USERPIC     = 0x0C,
+    CMD_GET_USERPIC     = 0x8C,
+    CMD_SET_MUSIC       = 0x0D,
+    CMD_SET_WINDOWS     = 0x0E,
+    CMD_SET_FN          = 0x10,
+    CMD_GET_FN          = 0x90,
+    CMD_SET_SLEEPTIME   = 0x11,
+    CMD_GET_SLEEPTIME	= 0x91,
+    CMD_SET_USERGIF	    = 0x12,
+    CMD_SET_AUTOOSEN    = 0x17,
+    CMD_GET_AUTOOSEN    = 0x97,
+    CMD_SET_SKU         = 0x50,
+    CMD_GET_SKU         = 0xD0,
+    CMD_SET_MAGNETISM   = 0x1D,
+    CMD_GET_MAGNETISM   = 0x9D,
 }KB_CMD;
 
 class USBNotifier : public QObject, public QAbstractNativeEventFilter
@@ -187,7 +187,7 @@ public:
     float getMultiple();
 
 signals:
-    void onConnect();
+    void onConnect(int kbId);
     void onDisconnect();
     void onReadBack(const QByteArray&data);
     void onGetPictrue(const QByteArray&data);
@@ -235,6 +235,10 @@ private:
     QString m_path1;
     QString m_path2;
     float m_pressDeep=0;
+
+    bool m_bSaveMatix = false;
+
+    QTimer *m_TMRead = nullptr;
 
     bool m_bLedOn=true;
     void makeCmd(int row, bool autoSend=false);

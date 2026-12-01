@@ -48,7 +48,7 @@ FrameKeySetting::FrameKeySetting(QWidget *parent)
 
             QPushButton:hover {border: 1px solid #6329B6; }
 
-            )") ;
+        )") ;
 
         QLayout *pLayout = ui->frameBL->layout();
         pLayout->setSpacing(12);

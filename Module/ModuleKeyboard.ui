@@ -6,19 +6,19 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>960</width>
+    <width>1100</width>
     <height>400</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
-    <width>960</width>
+    <width>1100</width>
     <height>400</height>
    </size>
   </property>
   <property name="maximumSize">
    <size>
-    <width>960</width>
+    <width>1100</width>
     <height>400</height>
    </size>
   </property>
@@ -50,7 +50,8 @@
         QPushButton:hover { background-color: #EAEAEA; border: 1px solid #EAEAEA;}
         QPushButton:pressed { background-color: #3F3F3F; }
         QPushButton:checked { background-color: #3F3F3F; color: white; }
-        QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }</string>
+        QPushButton:disabled { background-color: #EAEAEA; color: #8C8C8C; }
+</string>
   </property>
   <property name="lineWidth">
    <number>0</number>
@@ -58,10 +59,10 @@
   <widget class="QFrame" name="frameFlag">
    <property name="geometry">
     <rect>
-     <x>150</x>
+     <x>142</x>
      <y>352</y>
-     <width>565</width>
-     <height>27</height>
+     <width>683</width>
+     <height>39</height>
     </rect>
    </property>
    <property name="frameShape">
@@ -73,7 +74,7 @@
    <property name="lineWidth">
     <number>0</number>
    </property>
-   <layout class="QHBoxLayout" name="horizontalLayout">
+   <layout class="QHBoxLayout" name="horizontalLayout" stretch="1,0,0,0,0,0,0,0,0,1">
     <property name="leftMargin">
      <number>2</number>
     </property>
@@ -275,9 +276,6 @@
    <property name="text">
     <string notr="true">F10</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid234">
    <property name="geometry">
@@ -319,9 +317,6 @@
    <property name="text">
     <string notr="true">-</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid063">
    <property name="geometry">
@@ -350,9 +345,6 @@
    <property name="text">
     <string notr="true">F6</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid068">
    <property name="geometry">
@@ -381,9 +373,6 @@
    <property name="text">
     <string notr="true">F11</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid066">
    <property name="geometry">
@@ -412,9 +401,6 @@
    <property name="text">
     <string notr="true">F9</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid060">
    <property name="geometry">
@@ -443,9 +429,6 @@
    <property name="text">
     <string notr="true">F3</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid069">
    <property name="geometry">
@@ -474,9 +457,6 @@
    <property name="text">
     <string notr="true">F12</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid059">
    <property name="geometry">
@@ -505,9 +485,6 @@
    <property name="text">
     <string notr="true">F2</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid064">
    <property name="geometry">
@@ -536,9 +513,6 @@
    <property name="text">
     <string notr="true">F7</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid062">
    <property name="geometry">
@@ -567,9 +541,6 @@
    <property name="text">
     <string notr="true">F5</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid058">
    <property name="geometry">
@@ -598,9 +569,6 @@
    <property name="text">
     <string notr="true">F1</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid061">
    <property name="geometry">
@@ -629,9 +597,6 @@
    <property name="text">
     <string notr="true">F4</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid041">
    <property name="geometry">
@@ -660,9 +625,6 @@
    <property name="text">
     <string notr="true">Esc</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid076">
    <property name="geometry">
@@ -697,9 +659,6 @@
    <property name="flat">
     <bool>false</bool>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid065">
    <property name="geometry">
@@ -728,9 +687,6 @@
    <property name="text">
     <string notr="true">F8</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid032">
    <property name="geometry">
@@ -759,9 +715,6 @@
    <property name="text">
     <string notr="true">3 #</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid033">
    <property name="geometry">
@@ -790,9 +743,6 @@
    <property name="text">
     <string notr="true">4 $</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid035">
    <property name="geometry">
@@ -821,9 +771,6 @@
    <property name="text">
     <string notr="true">6 ^</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid036">
    <property name="geometry">
@@ -852,9 +799,6 @@
    <property name="text">
     <string notr="true">7 &amp;&amp;</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid037">
    <property name="geometry">
@@ -883,9 +827,6 @@
    <property name="text">
     <string notr="true">8 *</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid046">
    <property name="geometry">
@@ -914,9 +855,6 @@
    <property name="text">
     <string notr="true">= +</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid042">
    <property name="geometry">
@@ -945,9 +883,6 @@
    <property name="text">
     <string notr="true">Backspace</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid038">
    <property name="geometry">
@@ -976,9 +911,6 @@
    <property name="text">
     <string notr="true">9 (</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid053">
    <property name="geometry">
@@ -1007,9 +939,6 @@
    <property name="text">
     <string notr="true">` ~</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid030">
    <property name="geometry">
@@ -1038,9 +967,6 @@
    <property name="text">
     <string notr="true">1 !</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid034">
    <property name="geometry">
@@ -1069,9 +995,6 @@
    <property name="text">
     <string notr="true">5 %</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid045">
    <property name="geometry">
@@ -1100,9 +1023,6 @@
    <property name="text">
     <string notr="true">- _</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid074">
    <property name="geometry">
@@ -1131,9 +1051,6 @@
    <property name="text">
     <string notr="true">HOME</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid039">
    <property name="geometry">
@@ -1162,9 +1079,6 @@
    <property name="text">
     <string notr="true">0 )</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid031">
    <property name="geometry">
@@ -1193,9 +1107,6 @@
    <property name="text">
     <string notr="true">2 @</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid021">
    <property name="geometry">
@@ -1224,9 +1135,6 @@
    <property name="text">
     <string notr="true">R</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid026">
    <property name="geometry">
@@ -1255,9 +1163,6 @@
    <property name="text">
     <string notr="true">W</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid023">
    <property name="geometry">
@@ -1286,9 +1191,6 @@
    <property name="text">
     <string notr="true">T</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid049">
    <property name="geometry">
@@ -1317,9 +1219,6 @@
    <property name="text">
     <string notr="true">| \</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid075">
    <property name="geometry">
@@ -1348,9 +1247,6 @@
    <property name="text">
     <string notr="true">PGUP</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid020">
    <property name="geometry">
@@ -1379,9 +1275,6 @@
    <property name="text">
     <string notr="true">Q</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid028">
    <property name="geometry">
@@ -1410,9 +1303,6 @@
    <property name="text">
     <string notr="true">Y</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid048">
    <property name="geometry">
@@ -1441,9 +1331,6 @@
    <property name="text">
     <string notr="true"> ] }</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid024">
    <property name="geometry">
@@ -1472,9 +1359,6 @@
    <property name="text">
     <string notr="true">U</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid019">
    <property name="geometry">
@@ -1503,9 +1387,6 @@
    <property name="text">
     <string notr="true">P</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid047">
    <property name="geometry">
@@ -1534,9 +1415,6 @@
    <property name="text">
     <string notr="true">[ {</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid018">
    <property name="geometry">
@@ -1565,9 +1443,6 @@
    <property name="text">
     <string notr="true">O</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid012">
    <property name="geometry">
@@ -1596,9 +1471,6 @@
    <property name="text">
     <string notr="true">I</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid008">
    <property name="geometry">
@@ -1627,9 +1499,6 @@
    <property name="text">
     <string notr="true">E</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid043">
    <property name="geometry">
@@ -1658,9 +1527,6 @@
    <property name="text">
     <string notr="true">Tab</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid015">
    <property name="geometry">
@@ -1689,9 +1555,6 @@
    <property name="text">
     <string notr="true">L</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid013">
    <property name="geometry">
@@ -1720,9 +1583,6 @@
    <property name="text">
     <string notr="true">J</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid004">
    <property name="geometry">
@@ -1751,9 +1611,6 @@
    <property name="text">
     <string notr="true">A</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid010">
    <property name="geometry">
@@ -1782,9 +1639,6 @@
    <property name="text">
     <string notr="true">G</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid051">
    <property name="geometry">
@@ -1813,9 +1667,6 @@
    <property name="text">
     <string notr="true">; :</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid007">
    <property name="geometry">
@@ -1844,9 +1695,6 @@
    <property name="text">
     <string notr="true">D</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid040">
    <property name="geometry">
@@ -1875,9 +1723,6 @@
    <property name="text">
     <string notr="true">Enter</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid052">
    <property name="geometry">
@@ -1906,9 +1751,6 @@
    <property name="text">
     <string notr="true">' &quot;</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid057">
    <property name="geometry">
@@ -1937,9 +1779,6 @@
    <property name="text">
     <string notr="true">CAPS</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid009">
    <property name="geometry">
@@ -1968,9 +1807,6 @@
    <property name="text">
     <string notr="true">F</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid011">
    <property name="geometry">
@@ -1999,9 +1835,6 @@
    <property name="text">
     <string notr="true">H</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid022">
    <property name="geometry">
@@ -2030,9 +1863,6 @@
    <property name="text">
     <string notr="true">S</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid014">
    <property name="geometry">
@@ -2061,9 +1891,6 @@
    <property name="text">
     <string notr="true">K</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid078">
    <property name="geometry">
@@ -2092,9 +1919,6 @@
    <property name="text">
     <string notr="true">PGDN</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid006">
    <property name="geometry">
@@ -2123,9 +1947,6 @@
    <property name="text">
     <string notr="true">C</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid005">
    <property name="geometry">
@@ -2154,9 +1975,6 @@
    <property name="text">
     <string notr="true">B</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid055">
    <property name="geometry">
@@ -2185,9 +2003,6 @@
    <property name="text">
     <string notr="true">. &gt;</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid029">
    <property name="geometry">
@@ -2216,9 +2031,6 @@
    <property name="text">
     <string notr="true">Z</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid082">
    <property name="geometry">
@@ -2257,9 +2069,6 @@
      <height>14</height>
     </size>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid229">
    <property name="geometry">
@@ -2294,9 +2103,6 @@
    <property name="text">
     <string notr="true">SHIFT</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid077">
    <property name="geometry">
@@ -2325,9 +2131,6 @@
    <property name="text">
     <string notr="true">END</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid054">
    <property name="geometry">
@@ -2356,9 +2159,6 @@
    <property name="text">
     <string notr="true">&lt; ,</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid017">
    <property name="geometry">
@@ -2387,9 +2187,6 @@
    <property name="text">
     <string notr="true">N</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid056">
    <property name="geometry">
@@ -2418,9 +2215,6 @@
    <property name="text">
     <string notr="true">/ ?</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid027">
    <property name="geometry">
@@ -2449,9 +2243,6 @@
    <property name="text">
     <string notr="true">X</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid016">
    <property name="geometry">
@@ -2480,9 +2271,6 @@
    <property name="text">
     <string notr="true">M</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid025">
    <property name="geometry">
@@ -2511,9 +2299,6 @@
    <property name="text">
     <string notr="true">V</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid225">
    <property name="geometry">
@@ -2542,9 +2327,6 @@
    <property name="text">
     <string notr="true">SHIFT</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid079">
    <property name="geometry">
@@ -2583,9 +2365,6 @@
      <height>14</height>
     </size>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid250">
    <property name="enabled">
@@ -2617,9 +2396,6 @@
    <property name="text">
     <string notr="true">FN</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid226">
    <property name="geometry">
@@ -2648,9 +2424,6 @@
    <property name="text">
     <string notr="true">ALT</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid228">
    <property name="geometry">
@@ -2679,9 +2452,6 @@
    <property name="text">
     <string notr="true">CTRL</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid224">
    <property name="geometry">
@@ -2710,9 +2480,6 @@
    <property name="text">
     <string notr="true">CTRL</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid227">
    <property name="geometry">
@@ -2741,9 +2508,6 @@
    <property name="text">
     <string notr="true">WIN</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid230">
    <property name="geometry">
@@ -2772,9 +2536,6 @@
    <property name="text">
     <string notr="true">ALT</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid044">
    <property name="geometry">
@@ -2803,9 +2564,6 @@
    <property name="text">
     <string notr="true">SPACE</string>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid080">
    <property name="geometry">
@@ -2844,9 +2602,6 @@
      <height>14</height>
     </size>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid081">
    <property name="geometry">
@@ -2885,9 +2640,6 @@
      <height>14</height>
     </size>
    </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup</string>
-   </attribute>
   </widget>
   <widget class="KeyboardButton" name="pushButton_Hid233">
    <property name="geometry">
@@ -3034,7 +2786,4 @@
   <include location="../res.qrc"/>
  </resources>
  <connections/>
- <buttongroups>
-  <buttongroup name="buttonGroup"/>
- </buttongroups>
 </ui>

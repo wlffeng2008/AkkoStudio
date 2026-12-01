@@ -10,8 +10,6 @@ FrameDragset::FrameDragset(QWidget *parent)
     , ui(new Ui::FrameDragset)
 {
     ui->setupUi(this);
-
-
 }
 
 FrameDragset::~FrameDragset()
@@ -49,14 +47,9 @@ void FrameDragset::paintEvent(QPaintEvent *event)
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing);
 
-
-    //painter.setBrush(Qt::darkCyan);
-    //painter.drawRoundedRect(rect().adjusted(0,0,-1,-1),10,10);
-
     for(int i=3; i>=0; i--)
     {
         m_rects[i].setHeight(m_rectHW);
-        //qDebug() << m_rects[i];
         if(m_values[i])
         {
             painter.setPen(0x6329B6);
@@ -70,7 +63,6 @@ void FrameDragset::paintEvent(QPaintEvent *event)
             painter.setBrush(Qt::NoBrush);
             painter.drawPixmap(m_rects[i],QPixmap(":/images/k/add-circle.png"));
         }
-        //painter.setBrush(m_values[i] ? Qt::red : Qt::blue);
     }
 }
 
@@ -82,6 +74,7 @@ void FrameDragset::leaveEvent(QEvent *event)
 
 void FrameDragset::showValue(quint8 value)
 {
+    m_combine = value;
     m_values[0] = ((value >> 0) & 0x03);
     m_values[1] = ((value >> 2) & 0x03);
     m_values[2] = ((value >> 4) & 0x03);
@@ -248,7 +241,6 @@ void FrameDragset::mouseReleaseEvent(QMouseEvent *event)
     showValue(value);
     m_combine = value;
 
-    //qDebug() << QString::asprintf("0x%02X",value);
     update();
     m_draging = false;
     m_pressed = false;
@@ -307,17 +299,13 @@ void FrameDragset::mouseMoveEvent(QMouseEvent *event)
 
 void FrameDragset::resizeEvent(QResizeEvent*event)
 {
-    //qDebug() << "resizeEvent:" << rect();
     int step = (rect().width() - m_rectHW - 10) / 3;
     m_step = step;
     for(int i=0; i<4; i++)
     {
         m_rects[i].setX(step*i + 5);
         m_rects[i].setY(2);
-        //m_rects[i].setSize(QSize(m_rectHW,m_rectHW));
     }
-
-    //showValue(0x55);
 
     QFrame::resizeEvent(event);
 }

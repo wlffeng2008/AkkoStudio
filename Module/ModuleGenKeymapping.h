@@ -51,6 +51,7 @@ public:
     ~ModuleGenKeymapping();
 
     QString getKeyString(const keyData *data,bool addPreffix=true);
+    static bool switchDefalutMatrix(int kbId);
 
     keyData* getMuData(quint8 index);
     keyData* getFnData(quint8 index);

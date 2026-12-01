@@ -126,7 +126,7 @@ FrameDeviceHolder::FrameDeviceHolder(QWidget *parent)
     }
 
     connect(ui->buttonGroupLayer,&QButtonGroup::idClicked,this,[=](int clikedId){
-        // qDebug() << "buttonGroupLayer" << clikedId;
+        qDebug() << "buttonGroupLayer" << clikedId;
         switch (clikedId) {
         case -2: pCnnt->setProfile(0); break;
         case -3: pCnnt->setProfile(1); break;
@@ -162,13 +162,10 @@ void FrameDeviceHolder::setDevice(void *device,const QString&strImage,const QStr
 
 void FrameDeviceHolder::updateLayer(int layer)
 {
-    switch (layer) {
-    case 0: ui->pushButtonLayer0->click(); break;
-    case 1: ui->pushButtonLayer1->click(); break;
-    case 2: ui->pushButtonLayer2->click(); break;
-    case 3: ui->pushButtonLayer3->click(); break;
-    default: break;
-    }
+    ui->pushButtonLayer0->setChecked(layer == 0);
+    ui->pushButtonLayer1->setChecked(layer == 1);
+    ui->pushButtonLayer2->setChecked(layer == 2);
+    ui->pushButtonLayer3->setChecked(layer == 3);
 }
 
 void FrameDeviceHolder::updateBattery(void *device,const QString&battImg,const QString&typeImg,const QString&tip,const QString&qss)
@@ -239,10 +236,10 @@ bool FrameDeviceHolder::eventFilter(QObject *watch, QEvent *event)
             }
         }
 
-        if(watch == ui->pushButtonLayer0) updateLayer(0);
-        if(watch == ui->pushButtonLayer1) updateLayer(1);
-        if(watch == ui->pushButtonLayer2) updateLayer(2);
-        if(watch == ui->pushButtonLayer3) updateLayer(3);
+        // if(watch == ui->pushButtonLayer0) updateLayer(0);
+        // if(watch == ui->pushButtonLayer1) updateLayer(1);
+        // if(watch == ui->pushButtonLayer2) updateLayer(2);
+        // if(watch == ui->pushButtonLayer3) updateLayer(3);
     }
 
     return QFrame::eventFilter(watch, event);

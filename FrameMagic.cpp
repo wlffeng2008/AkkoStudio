@@ -15,6 +15,8 @@ FrameMagic::FrameMagic(QWidget *parent)
 {
     ui->setupUi(this);
 
+    DialogDeviceConnect *pCnn = DialogDeviceConnect::instance();
+
     {
         QString strStyle(R"(
 
@@ -58,7 +60,6 @@ FrameMagic::FrameMagic(QWidget *parent)
             pBtnGrp->addButton(btn,i);
         }
 
-        DialogDeviceConnect *pCnn = DialogDeviceConnect::instance();
 
         static QList<quint32> colors = {0x9B9B9B, 0x7969F3, 0xF369A7, 0xC7D827, 0xFF8E32, 0xFF6BF3, 0x6B9CFF, 0x2E2EB9, 0x6969F3, 0x2FC1FF, 0x870339, 0x206599, 0xFF6D6B, 0x363636, 0x2258A9, 0x149819};
 
@@ -117,9 +118,7 @@ FrameMagic::FrameMagic(QWidget *parent)
                     ui->frameKeyboard->setMtColor(hid,colors[index]);
                 }
             }
-
         });
-
 
         connect(ui->buttonGroupMT,&QButtonGroup::idClicked,this,[=](int id){
             QList<quint32> types = {25,31,95,1,2,3,4,5};
@@ -282,8 +281,6 @@ FrameMagic::FrameMagic(QWidget *parent)
     }
 
     {
-        DialogDeviceConnect *pCnn = DialogDeviceConnect::instance();
-
         connect(pCnn,&DialogDeviceConnect::onReadDone,this,[=]{
             ui->checkBoxTouch->setChecked(pCnn->getKBOption(2));
             ui->labelTunch->setText(ui->checkBoxTouch->isChecked() ? tr("已开启") : tr("已关闭"));
@@ -396,12 +393,13 @@ FrameMagic::FrameMagic(QWidget *parent)
     ui->labelPress->installEventFilter(this);
     ui->frameKeyboard->setFnKeyEnable(true);
 
-    ui->frameDead->setValue(0,true);
-    ui->frameDead->setValue(0,0);
-    ui->frameKeyboard->showMtFlag();
+    connect(pCnn,&DialogDeviceConnect::onConnect,this,[=](int kbId){
+        ui->frameDead->setValue(0,true);
+        ui->frameDead->setValue(0,0);
+        ui->frameKeyboard->showMtFlag();
+    });
     srand(time(nullptr));
 }
-
 
 void FrameMagic::updateList()
 {

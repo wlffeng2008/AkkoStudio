@@ -1,8 +1,10 @@
 #include "ModuleGenKeymapping.h"
 #include "qcontainerfwd.h"
 #include "qtypes.h"
+#include "MainWindow.h"
 #include <QDebug>
 #include <QEvent>
+#include <QFile>
 
 static ModuleGenKeymapping *s_map = nullptr;
 
@@ -122,9 +124,6 @@ void ModuleGenKeymapping::initList()
     m_fnList.push_back(new keyItem({0x0E, 0x01, 0x01, 0x00}, tr("蓝牙配对"      )));
     m_fnList.push_back(new keyItem({0x00, 0x00, 0x49, 0x00}, tr("Insert键"      )));
     m_fnList.push_back(new keyItem({0x00, 0x00, 0x46, 0x00}, tr("Print Screen键")));
-
-    //Insert 键
-
 
     // ---------------------------------------------------------------------------
     m_muList.push_back(new keyItem({0x01, 0x00, 0xf0, 0x00}, tr("左键单击"    )));
@@ -319,7 +318,8 @@ static quint8 defaultKeyMatrix_id2807[] =
     0,0,0,0   // 127 line
 };
 
-static quint8 defaultFunMatrix_id2807[] = {
+static quint8 defaultFunMatrix_id2807[] =
+{
     0,    0,    0,    0,
     10,   2,    0,    0,
     0,    0,    0,    0,
@@ -471,6 +471,38 @@ QByteArray getDefaultFunMatrix()
 void setDefaultFunMatrix(const QByteArray&data)
 {
     matrixFunData = data;
+}
+
+bool ModuleGenKeymapping::switchDefalutMatrix(int kbId)
+{
+    QString strKFile = getConfigPath() + QString::asprintf("/defaultKeyMatrix-%04d.txt",kbId);
+
+    QFile DFile(strKFile);
+
+    if(!DFile.open(QIODevice::ReadOnly))
+    {
+        qDebug() << DFile.errorString() << strKFile;
+        return false;
+    }
+
+    matrixKeyData.clear();
+    QTextStream in(&DFile);
+    while(!in.atEnd())
+    {
+        QString strLine = in.readLine().trimmed();
+        //qDebug() << strLine;
+        QStringList data = strLine.split(',');
+
+        if(data.count() >= 4)
+        {
+            matrixKeyData.append((quint8)data[0].toUInt());
+            matrixKeyData.append((quint8)data[1].toUInt());
+            matrixKeyData.append((quint8)data[2].toUInt());
+            matrixKeyData.append((quint8)data[3].toUInt());
+        }
+    }
+
+    return true;
 }
 
 quint8 getIndex(quint8 hid)

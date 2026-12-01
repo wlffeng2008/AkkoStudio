@@ -6,40 +6,124 @@
 #include <QPaintEvent>
 #include <QPainter>
 #include <QTimer>
+#include <QFile>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonArray>
 
+#include "MainWindow.h"
 #include "keyboardbutton.h"
 #include "DialogDeviceConnect.h"
 
 static QList<ModuleKeyboard*>s_kbInstance;
 
-ModuleKeyboard::ModuleKeyboard(QWidget *parent)
-    : QFrame(parent)
-    , ui(new Ui::ModuleKeyboard)
+static QString s_kbLayoutJson;
+
+void ModuleKeyboard::switchLayout(int bkId)
 {
-    ui->setupUi(this);
+    s_kbLayoutJson = getConfigPath() + QString::asprintf("/keyboard-layout-%04d.json",bkId);
+    for (auto mkb: s_kbInstance)
+        mkb->rebuildLayout();
+}
 
-    setMinimumHeight(400);
-    setMinimumWidth(960);
+void ModuleKeyboard::rebuildLayout()
+{
+    QString strDFile(s_kbLayoutJson);
+    QFile DFile(strDFile);
+    if (!DFile.open(QIODevice::ReadOnly))
+    {
+        qDebug() << DFile.errorString() << strDFile;
+        return;
+    }
 
+    QByteArray data = DFile.readAll();
+    DFile.close();
+
+    {
+        auto list = findChildren<QWidget*>(QString(), Qt::FindDirectChildrenOnly);
+        for (auto w: list)
+        {
+            if(w->objectName().contains("pushButton"))
+            {
+                w->hide();
+                w->setObjectName("xxx");
+                w->deleteLater();
+            }
+        }
+    }
+
+    int nX1 = 10000;
+    int nY1 = 10000;
+    int nX2 = -10000;
+    int nY2 = -10000;
+
+    QJsonDocument jDoc(QJsonDocument::fromJson(data));
+    if(jDoc.isObject())
+    {
+        QJsonObject jRoot = jDoc.object();
+        if(!jRoot["version"].isNull())
+        {
+            QJsonObject jVer  = jRoot["version"].toObject();
+            QJsonArray jItems = jRoot["items"].toArray();
+
+            KeyboardButton::setRoundButton(jVer["volroundbtn"].toBool());
+
+            for(int i=0; i<jItems.count(); i++)
+            {
+                QJsonObject jObj = jItems[i].toObject();
+                KeyboardButton *btn = new KeyboardButton(this);
+                btn->setObjectName(QString::asprintf("pushButton_Hid%03d",jObj["hid"].toInt()));
+                QString text(jObj["text"].toString());
+                text.replace("\\n","\n");
+                text.replace("\\\"","\"");
+                text.replace("&","&&");
+                btn->setText(text);
+                btn->setVisible(true);
+
+                int x = jObj["x"].toInt();
+                int y = jObj["y"].toInt();
+                int w = jObj["w"].toInt();
+                int h = jObj["h"].toInt();
+                int rx= x+w;
+                int ry= y+h;
+
+                if(nX1 > x) nX1 = x;
+                if(nY1 > y) nY1 = y;
+
+                if(nX2 < rx) nX2 = rx;
+                if(nY2 < ry) nY2 = ry;
+
+                btn->setGeometry(QRect(x,y,w,h));
+            }
+        }
+    }
+
+    int nWidth = nX1+nX2;
+
+    setFixedWidth(nWidth);
+
+    ui->frameFlag->setGeometry(QRect(0,height()-42,nWidth,32));
+
+    if(!pNewGroup) delete pNewGroup;
+
+    pNewGroup = new QButtonGroup();
     for(int i=0; i<255; i++)
     {
-        QString strName = QString::asprintf("pushButton_Hid%03d",i) ;
+        QString strName = QString::asprintf("pushButton_Hid%03d",i);
         KeyboardButton *btn = findChild<KeyboardButton*>(strName);
         if(!btn) continue;
         btn->setCheckable(false);
         btn->setFocusPolicy(Qt::NoFocus);
         btn->setCursor(Qt::PointingHandCursor);
-        ui->buttonGroup->removeButton(btn);
-        ui->buttonGroup->addButton(btn,i);
+        pNewGroup->addButton(btn,i);
     }
 
-    ui->buttonGroup->setExclusive(false);
+    pNewGroup->setExclusive(false);
 
-    connect(ui->buttonGroup,&QButtonGroup::idClicked, this, [=](int id){
-
+    connect(pNewGroup,&QButtonGroup::idClicked, this, [=](int id){
         if(m_nSelectCount>1)
         {
-            const QList<QAbstractButton*>btns = ui->buttonGroup->buttons();
+            auto btns = pNewGroup->buttons();
             int nChecked = 0;
             for(QAbstractButton*btn:btns)
             {
@@ -54,9 +138,24 @@ ModuleKeyboard::ModuleKeyboard(QWidget *parent)
             }
         }
 
-        QPushButton *btn = static_cast<QPushButton *>(ui->buttonGroup->button(id));
+        auto btn = pNewGroup->button(id);
         emit onKeyClicked(btn->text(),btn->objectName().right(3).toUInt());
         emit onSelect();
+    });
+}
+
+ModuleKeyboard::ModuleKeyboard(QWidget *parent)
+    : QFrame(parent)
+    , ui(new Ui::ModuleKeyboard)
+{
+    ui->setupUi(this);
+
+    setMinimumHeight(400);
+    setMinimumWidth(960);
+
+    QTimer::singleShot(500,this,[=]{
+        s_kbLayoutJson =  getConfigPath() + "/keyboard-layout-3039.json";
+        rebuildLayout();
     });
 
     m_Menu = new CustomTooltip();
@@ -69,10 +168,16 @@ ModuleKeyboard::ModuleKeyboard(QWidget *parent)
     s_kbInstance.push_back(this);
 }
 
+KeyboardButton *ModuleKeyboard::getButton(int hid)
+{
+   return findChild<KeyboardButton*>(QString::asprintf("pushButton_Hid%03d",hid), Qt::FindDirectChildrenOnly);
+}
+
 void ModuleKeyboard::selectAll(bool select)
 {
-    const QList<QAbstractButton*>btns = ui->buttonGroup->buttons();
-    for(QAbstractButton*btn:btns)
+    if(!pNewGroup) return;
+    auto btns = pNewGroup->buttons();
+    for(auto btn:btns)
     {
         btn->setChecked(select);
     }
@@ -81,9 +186,10 @@ void ModuleKeyboard::selectAll(bool select)
 
 int ModuleKeyboard::getSelected(QList<quint8>&hids)
 {
+    if(!pNewGroup) return 0;
     hids.clear();
-    const QList<QAbstractButton*>btns = ui->buttonGroup->buttons();
-    for(QAbstractButton*btn:btns)
+    auto btns = pNewGroup->buttons();
+    for(auto btn:btns)
     {
         if(btn->isChecked())
         {
@@ -127,15 +233,19 @@ ModuleKeyboard::~ModuleKeyboard()
 
 void ModuleKeyboard::setFnKeyEnable(bool enable)
 {
-    ui->pushButton_Hid250->setEnabled(enable);
+    auto btn = getButton(0);
+    if(btn) btn->setEnabled(enable);
 }
 
 void ModuleKeyboard::keepSpeacial()
 {
-    // return;
-    KeyboardButton *btn1 = ui->pushButton_Hid234;
-    KeyboardButton *btn2 = ui->pushButton_Hid233;
-    KeyboardButton *btn3 = ui->pushButton_Hid235;
+    KeyboardButton *btn1 = getButton(233);
+    KeyboardButton *btn2 = getButton(234);
+    KeyboardButton *btn3 = getButton(235);
+    if(!btn1) return;
+    if(!btn2) return;
+    if(!btn3) return;
+
     if(m_bSetLightMode || m_bSetMtMode || m_bFixMode)
     {
         btn1->hide();
@@ -152,16 +262,15 @@ void ModuleKeyboard::keepSpeacial()
 
 void ModuleKeyboard::showEvent(QShowEvent *event)
 {
-    QTimer::singleShot(20,this,[=]{
-        keepSpeacial();
-    });
+    keepSpeacial();
 }
 
 void ModuleKeyboard::setLightMode()
 {
+    if(!pNewGroup) return;
     m_bSetLightMode=true;
 
-    const QList<QAbstractButton*>btns = ui->buttonGroup->buttons();
+    const QList<QAbstractButton*>btns = pNewGroup->buttons();
     for(QAbstractButton*btn:btns)
     {
         KeyboardButton *pKb = (KeyboardButton *)btn;
@@ -169,18 +278,19 @@ void ModuleKeyboard::setLightMode()
         pKb->setCheckable(true);
     }
     keepSpeacial();
-    ui->pushButton_Hid250->setEnabled(true);
+    auto btn = getButton(0);
+    if(btn) btn->setEnabled(true);
 }
 
 void ModuleKeyboard::setSelectCount(int count)
 {
     m_nSelectCount = count;
-    ui->buttonGroup->setExclusive(false);
+    if(pNewGroup) pNewGroup->setExclusive(false);
 }
 
 void ModuleKeyboard::setSingleMode(bool set)
 {
-    ui->buttonGroup->setExclusive(set);
+    if(pNewGroup) pNewGroup->setExclusive(set);
 }
 
 void ModuleKeyboard::keyPressEvent(QKeyEvent *event)
@@ -196,8 +306,9 @@ void ModuleKeyboard::showFlag(bool show)
 
 void ModuleKeyboard::showMtFlag(bool show)
 {
+    if(!pNewGroup) return;
     m_bSetMtMode=true;
-    const QList<QAbstractButton*>btns = ui->buttonGroup->buttons();
+    const QList<QAbstractButton*>btns = pNewGroup->buttons();
     for(QAbstractButton*btn:btns)
     {
         btn->setCheckable(true);
@@ -210,8 +321,9 @@ void ModuleKeyboard::showMtFlag(bool show)
 
 void ModuleKeyboard::showDZFlag(bool show)
 {
+    if(!pNewGroup) return;
     m_bSetMtMode=true;
-    const QList<QAbstractButton*>btns = ui->buttonGroup->buttons();
+    const QList<QAbstractButton*>btns = pNewGroup->buttons();
     for(QAbstractButton*btn:btns)
     {
         btn->setCheckable(true);
@@ -224,7 +336,8 @@ void ModuleKeyboard::showDZFlag(bool show)
 
 void ModuleKeyboard::showRTFlag(bool show)
 {
-    const QList<QAbstractButton*>btns = ui->buttonGroup->buttons();
+    if(!pNewGroup) return;
+    const QList<QAbstractButton*>btns = pNewGroup->buttons();
     for(QAbstractButton*btn:btns)
     {
         btn->setCheckable(true);
@@ -236,48 +349,46 @@ void ModuleKeyboard::showRTFlag(bool show)
 
 void ModuleKeyboard::setDeathZone(quint8 hid,float top,float bottom)
 {
-    QString strName = QString::asprintf("pushButton_Hid%03d",hid);
-    QPushButton *btn = findChild<QPushButton*>(strName);
+    auto btn = getButton(hid);
     if(btn)
     {
-        static_cast<KeyboardButton *>(btn)->setDeathZone(top,bottom);
+        btn->setDeathZone(top,bottom);
     }
 }
 
 void ModuleKeyboard::setUpdown(quint8 hid,float up,float down)
 {
-    QString strName = QString::asprintf("pushButton_Hid%03d",hid);
-    QPushButton *btn = findChild<QPushButton*>(strName);
+    auto btn = getButton(hid);
     if(btn)
     {
-        static_cast<KeyboardButton *>(btn)->setKeyPress(up,down);
+        btn->setKeyPress(up,down);
     }
 }
 
 void ModuleKeyboard::setUpdownRt(quint8 hid,float up,float down,bool bRtOn)
 {
-    QString strName = QString::asprintf("pushButton_Hid%03d",hid);
-    QPushButton *btn = findChild<QPushButton*>(strName);
-    if(btn)
+    auto btn = getButton(hid);
     {
-        static_cast<KeyboardButton *>(btn)->setKeyPressRt(up,down,bRtOn);
+        btn->setKeyPressRt(up,down,bRtOn);
     }
 }
 
 void ModuleKeyboard::setColor(quint8 hid, const QColor &color)
 {
+    if(!pNewGroup) return;
+
     if(hid == 0xFF)
     {
-        const QList<QAbstractButton*>btns = ui->buttonGroup->buttons();
-        for(QAbstractButton*btn:btns)
+        auto btns = pNewGroup->buttons();
+        for(auto btn:btns)
         {
             //btn->setCheckable(true);
             (static_cast<KeyboardButton *>(btn))->setColor(color);
         }
         return;
     }
-    QString strName = QString::asprintf("pushButton_Hid%03d",hid);
-    QPushButton *btn = findChild<QPushButton*>(strName);
+
+    QPushButton *btn = getButton(hid);
     if(btn)
     {
         static_cast<KeyboardButton *>(btn)->setColor(color);
@@ -286,11 +397,10 @@ void ModuleKeyboard::setColor(quint8 hid, const QColor &color)
 
 void ModuleKeyboard::setMtColor(quint8 hid, const QColor &color)
 {
-    QString strName = QString::asprintf("pushButton_Hid%03d",hid);
-    QPushButton *btn = findChild<QPushButton*>(strName);
+    auto btn = getButton(hid);
     if(btn)
     {
-        static_cast<KeyboardButton *>(btn)->setMtFlag(color);
+        btn->setMtFlag(color);
     }
 }
 
@@ -349,8 +459,7 @@ void ModuleKeyboard::setKeyEnable(const QString&objname, bool bEnable, bool bToD
             quint8 index=::getIndex(hid);
             quint8 snapKid=pCnn->getSnapkey(index);
             pCnn->send65Cmd(0x07,snapKid,0,true);
-            QString strName = QString::asprintf("pushButton_Hid%03d",snapKid);
-            KeyboardButton *btn = findChild<KeyboardButton*>(strName);
+            KeyboardButton *btn = getButton(snapKid);
             btn->setTipText();
         }
         pCnn->enableKey(hid,bEnable);
@@ -366,8 +475,7 @@ void ModuleKeyboard::setkeyHited(int id)
     if(nCode == 0)
         nCode = 0x81;
 
-    QString strName = QString::asprintf("pushButton_Hid%03d",nCode);
-    QPushButton *btn = findChild<QPushButton*>(strName);
+    QPushButton *btn = getButton(id);
     if(btn)
     {
         btn->setStyleSheet(R"(
@@ -380,9 +488,10 @@ void ModuleKeyboard::setKeyFixMode()
 {
     ui->frameFlag->hide();
 
+    if(!pNewGroup) return;
     QTimer::singleShot(10,this,[=]{
         m_bFixMode = true;
-        const QList<QAbstractButton*>btns = ui->buttonGroup->buttons();
+        const QList<QAbstractButton*>btns = pNewGroup->buttons();
         for(QAbstractButton*btn:btns)
         {
             btn->setEnabled(false);
@@ -411,12 +520,12 @@ bool ModuleKeyboard::event(QEvent *event)
     if(event->type() == QEvent::MouseButtonRelease)
     {
         m_draging = false;
-        QMouseEvent *pME = static_cast<QMouseEvent *>(event);
-        if(pME->button() == Qt::RightButton && m_Menu)
+        auto pME = static_cast<QMouseEvent *>(event);
+        if(pME->button() == Qt::RightButton && m_Menu && pNewGroup)
         {
             QPoint clkPt = mapFromGlobal(cursor().pos());
-            const QList<QAbstractButton*>btns = ui->buttonGroup->buttons();
-            for(QAbstractButton*btn:btns)
+            auto btns = pNewGroup->buttons();
+            for(auto btn:btns)
             {
                 if(btn->geometry().contains(clkPt))
                 {
@@ -439,7 +548,7 @@ bool ModuleKeyboard::eventFilter(QObject *watched,QEvent *event)
 {
     if(event->type() == QEvent::MouseButtonRelease)
     {
-        QMouseEvent *pME = static_cast<QMouseEvent *>(event) ;
+        auto pME = static_cast<QMouseEvent *>(event) ;
         if(pME->button() == Qt::RightButton && m_Menu)
         {
             for(QAbstractButton*btn:m_disables)
@@ -474,12 +583,12 @@ void ModuleKeyboard::mousePressEvent(QMouseEvent *event)
 
 void ModuleKeyboard::mouseMoveEvent(QMouseEvent *event)
 {
-    if(m_draging && m_clkPt.x()>0)
+    if(m_draging && m_clkPt.x()>0 && pNewGroup)
     {
         m_nowPt = event->pos() ;
         QRect rect(m_clkPt,m_nowPt);
 
-        const QList<QAbstractButton*>btns = ui->buttonGroup->buttons();
+        const QList<QAbstractButton*>btns = pNewGroup->buttons();
         for(QAbstractButton*btn:btns)
         {
             if(!btn->isVisible()) continue;
