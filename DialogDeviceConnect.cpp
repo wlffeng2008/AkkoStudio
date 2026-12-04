@@ -421,210 +421,7 @@ DialogDeviceConnect::DialogDeviceConnect(QWidget *parent)
         addReadCmd(data,true);
     });
 
-    connect(ui->pushButtonRead,&QPushButton::clicked,this,[=]{
-
-        int nlen = 0;
-        char buf[1024] = {0};
-
-        if(m_bleMode)
-        {
-            nlen = hid_read_timeout(m_pDev1,(quint8 *)buf,66,400);
-            if(buf[0] == 0x06 && buf[1] == 0x77)
-                nlen = hid_read_timeout(m_pDev1,(quint8 *)buf,66,400);
-        }
-        else
-        {
-            while(1)
-            {
-                nlen = hid_get_feature_report(m_pDev1,(quint8 *)buf,65);
-                if(!(buf[1] == 0x0D && buf[2] == 0x00))
-                    break;
-            }
-        }
-
-        int nHead = (m_bleMode ? 2 : 1);
-
-        if(nlen > 0)
-        {
-            QByteArray data(buf+nHead,nlen-nHead);
-            quint8 cmd = (quint8)data[0];
-            int row = getRow(cmd);
-
-            if(cmd & 0x80)
-            {
-                for(int i=1; i<8; i++)
-                {
-                    setRowValue(row,2+i,(quint8)data[i]);
-                }
-            }
-            quint8 *pCmd=(quint8 *)m_lastCmd.data();
-            QString strInfo;
-
-            switch(pCmd[0])
-            {
-            case CMD_GET_INFOR:
-                m_Info = data;
-                m_bSaveMatix = true;
-                m_version  = *(quint16*)(data.data()+7);
-                m_deviceId = *(quint32*)(data.data()+1);
-                strInfo = QString::asprintf("Ver:0x%03X Id:%d[%03X]",m_version,m_deviceId,m_deviceId);
-                ModuleKeyboard::switchLayout(m_deviceId);
-                if(ModuleGenKeymapping::switchDefalutMatrix(m_deviceId))
-                {
-                    m_KeyMatrix[0] = ::getDefaultKeyMatrix();
-                    m_FunMatrix[0] = ::getDefaultFunMatrix();
-                    m_bSaveMatix = false;
-                }
-                else
-                {
-                    m_bSaveMatix = true;
-                }
-
-                emit onConnect(m_deviceId);
-                ui->labelVersion->setText(strInfo);
-
-                if(m_version >= 0x300)
-                    m_isSupportAxis = true;
-                if(m_version >= 0x400)
-                    m_isSupportTopDeadZone = true;
-
-                if(m_version < 0x300)
-                    m_multiple = 10;
-                else if(m_version < 0x500)
-                    m_multiple = 100;
-                else if(m_version >= 0x500)
-                    m_multiple = 200;
-
-                if(m_deviceId == 3779)
-                    m_multiple = 1000;
-                if(m_deviceId == 3039)
-                    m_isSupportAxis = false;
-
-                qDebug() << "CMD_GET_INFOR" << strInfo << m_multiple;
-
-                if(m_isSupportAxis)
-                    addReadCmd(CMD_GET_KBOPTION,true);
-                else
-                    addReadCmd(CMD_GET_PROFILE,true);
-
-                break;
-
-            case CMD_GET_KBOPTION:
-                if(!m_isSupportAxis)
-                {
-                    m_tmp0[pCmd[1]].append(data);
-                    break;
-                }
-                m_Optn = data;
-
-                addReadCmd(CMD_GET_PROFILE,true);
-                break;
-
-            case CMD_GET_PROFILE:
-                emit onUpdataLayer(data[1]);
-                QTimer::singleShot(200,this,[=]{ readAllData(); });
-                break;
-
-            case CMD_GET_KEYMATRIX:
-                m_tmp0[pCmd[4]].append(data);
-                break;
-            case CMD_GET_FN:
-                if(!m_isSupportAxis)
-                    m_tmp1[pCmd[1]].append(data);
-                else
-                    m_tmp1[pCmd[2]].append(data);
-                break;
-
-            case CMD_GET_SLEEPTIME:
-                m_sleepTime = *(sleepTime *)(data.data() + 8);
-                break;
-
-            case CMD_GET_DEBOUNCE:
-                m_debounce = data[1];
-                break;
-
-            case CMD_GET_REPORT:
-                m_report = data[2];
-                break;
-
-            case CMD_GET_USERPIC:
-                m_userPic.append(data);
-                if(pCmd[3] == 5)
-                    emit onGetPictrue(m_userPic);
-                break;
-
-            case CMD_GET_LEDPARAM:
-            {
-                m_ColorKB[data[1]] = data;
-
-                int row = getRow(CMD_SET_LEDPARAM);
-                setRowValue(row,3,data[1]);
-                setRowValue(row,4,4 - data[2]);
-                setRowValue(row,5,data[3]);
-
-                //if(data[1] == 0x16) m_bSendMusic=true;
-            }
-            break;
-
-            case CMD_GET_SLEDPARAM:
-            {
-                m_ColorSL[data[1]] = data;
-
-                int row = getRow(CMD_SET_SLEDPARAM);
-                setRowValue(row,3,data[1]);
-                setRowValue(row,4,4 - data[2]);
-                setRowValue(row,5,data[3]);
-            }
-            break;
-
-            case 0xE5:
-                if(m_bCalibration && pCmd[1] == 0xFE)
-                {
-                    m_Cali.append(data);
-                    if(pCmd[3] == 3)
-                    {
-                        static QByteArray tmp;
-                        tmp = m_Cali;
-                        m_Cali.clear();
-                        emit onCalibration(tmp);
-                    }
-                    break;
-                }
-
-                if(pCmd[1] == 0x00) m_E500.append(data);
-                if(pCmd[1] == 0x01) m_E501.append(data);
-                if(pCmd[1] == 0x02) m_E502.append(data);
-                if(pCmd[1] == 0x03) m_E503.append(data);
-                if(pCmd[1] == 0x04) m_E504.append(data);
-                if(pCmd[1] == 0x05) m_E505.append(data);
-                if(pCmd[1] == 0x06) m_E506.append(data);
-                if(pCmd[1] == 0x07) m_E507.append(data);
-                //if(pCmd[1] == 0x08) m_E508.append(data);
-                if(pCmd[1] == 0x09) m_E509.append(data);
-                if(pCmd[1] == 0x0A) m_E50A.append(data);
-                if(pCmd[1] == 0xFF) m_E5FF.append(data);
-                if(pCmd[1] == 0xFE) m_E5FE.append(data);
-                if(pCmd[1] == 0xFC) m_E5FC.append(data);
-                if(pCmd[1] == 0xFB) m_E5FB.append(data);
-
-                if(pCmd[1] == 0x08) { m_E508Set[pCmd[8]] = *(quint32*)(data.data()); };
-
-                break;
-            }
-
-            emit onReadBack(data);
-            if(isVisible())
-            {
-                addLog(m_lastCmd.left(8),false);
-                addLog(data);
-            }
-
-            QTimer::singleShot(5,this,[=]{
-                qDebug().noquote() << "get_:" << data.toHex(' ').toUpper();
-                executeCmd(); // next cmd
-            });
-        }
-    });
+    connect(ui->pushButtonRead,&QPushButton::clicked,this,[=]{ readBackData();  });
 
     pTMClear = new QTimer(this);
     connect(pTMClear,&QTimer::timeout,this,[=]{
@@ -719,8 +516,7 @@ void DialogDeviceConnect::DoConnectDevice(quint16 VID, quint16 PID, bool bleMode
 
 void DialogDeviceConnect::readAllData()
 {
-    qDebug() << "readAllData()";
-   emit onReadAll();
+    emit onReadAll();
 
     m_bReadAll=true;
     m_bSendMusic=false;
@@ -760,9 +556,9 @@ void DialogDeviceConnect::readAllData()
     {
         addReadCmd(CMD_GET_SLEEPTIME);
 
-        for(quint8 sonLayer= 0; sonLayer<4; sonLayer++) // subLayer
+        for(quint8 sonLayer= 0; sonLayer<4; sonLayer++)
         {
-            for(quint8 page = 0; page < 8; page++) // page
+            for(quint8 page = 0; page < 8; page++)
             {
                 quint8 tmp[8] = {CMD_GET_KEYMATRIX, layer, 0xFF, page, sonLayer,0,0,0};
                 QByteArray cmd((char *)tmp,8);
@@ -770,11 +566,11 @@ void DialogDeviceConnect::readAllData()
             }
         }
 
-        for(quint8 number=0; number<1; number++) // number;
+        for(quint8 number = 0; number < 1; number++)
         {
-            for(quint8 index=0; index<1; index ++)
+            for(quint8 index = 0; index < 1; index++)
             {
-                for(quint8 page=0; page < 8; page++) // page
+                for(quint8 page = 0; page < 8; page++)
                 {
                     quint8 tmp[8] = {CMD_GET_FN,number,index,0xFF,page, 0,0,0};
                     QByteArray cmd((char *)tmp,8);
@@ -817,14 +613,14 @@ void DialogDeviceConnect::readAllData()
     }
     else
     {
-        for(quint8 page = 0; page < 8; page++) // page
+        for(quint8 page = 0; page < 8; page++)
         {
             quint8 tmp[8] = {0x89, layer, page, 0, 0, 0, 0, 0};
             QByteArray cmd((char *)tmp,8);
             addReadCmd(cmd);
         }
 
-        for(quint8 page = 0; page < 8; page++) // page
+        for(quint8 page = 0; page < 8; page++)
         {
             quint8 tmp[8] = {CMD_GET_FN, 0, page, 0, 0, 0, 0, 0};
             QByteArray cmd((char *)tmp,8);
@@ -843,8 +639,7 @@ void DialogDeviceConnect::executeCmd()
             {
                 m_KeyMatrix[i] = m_tmp0[i];
                 m_FunMatrix[i] = m_tmp1[i];
-
-                qDebug().noquote() << m_tmp0[i].length() << "GET:" << m_tmp0[i].mid(1,16).toHex(' ').toUpper();
+                //qDebug().noquote() << m_tmp0[i].length() << "GET:" << m_tmp0[i].toHex(' ').toUpper();
             }
             if(m_bSaveMatix)
                 ui->pushButtonSaveMatrix->click();
@@ -853,7 +648,10 @@ void DialogDeviceConnect::executeCmd()
                 emit onReadDone();
             });
         }
+
+        m_bSaveMatix = false;
         m_bReadAll = false;
+
         return;
     }
 
@@ -894,7 +692,212 @@ void DialogDeviceConnect::executeCmd()
         });
     }
 
-    qDebug().noquote() << "send:" << cmd.mid(1,16).toHex(' ').toUpper();
+    //qDebug().noquote() << "send:" << cmd.mid(1,16).toHex(' ').toUpper();
+}
+
+void DialogDeviceConnect::readBackData()
+{
+    int nlen = 0;
+    char buf[1024] = {0};
+
+    if(m_bleMode)
+    {
+        nlen = hid_read_timeout(m_pDev1,(quint8 *)buf,66,400);
+        if(buf[0] == 0x06 && buf[1] == 0x77)
+            nlen = hid_read_timeout(m_pDev1,(quint8 *)buf,66,400);
+    }
+    else
+    {
+        while(1)
+        {
+            nlen = hid_get_feature_report(m_pDev1,(quint8 *)buf,65);
+            if(!(buf[1] == 0x0D && buf[2] == 0x00))
+                break;
+        }
+    }
+
+    int nHead = (m_bleMode ? 2 : 1);
+
+    if(nlen > 0)
+    {
+        QByteArray data(buf+nHead,nlen-nHead);
+        quint8 cmd = (quint8)data[0];
+        int row = getRow(cmd);
+
+        if(cmd & 0x80)
+        {
+            for(int i=1; i<8; i++)
+            {
+                setRowValue(row,2+i,(quint8)data[i]);
+            }
+        }
+        quint8 *pCmd=(quint8 *)m_lastCmd.data();
+        QString strInfo;
+
+        switch(pCmd[0])
+        {
+        case CMD_GET_INFOR:
+            m_Info = data;
+            m_bSaveMatix = true;
+            m_version  = *(quint16*)(data.data()+7);
+            m_deviceId = *(quint32*)(data.data()+1);
+            strInfo = QString::asprintf("Ver:0x%03X Id:%d[%03X]",m_version,m_deviceId,m_deviceId);
+            ModuleKeyboard::switchLayout(m_deviceId);
+            if(ModuleGenKeymapping::switchDefalutMatrix(m_deviceId))
+            {
+                m_KeyMatrix[0] = ::getDefaultKeyMatrix();
+                m_FunMatrix[0] = ::getDefaultFunMatrix();
+                m_bSaveMatix = false;
+            }
+            else
+            {
+                m_bSaveMatix = true;
+            }
+
+            emit onConnect(m_deviceId);
+            ui->labelVersion->setText(strInfo);
+
+            if(m_version >= 0x300)
+                m_isSupportAxis = true;
+            if(m_version >= 0x400)
+                m_isSupportTopDeadZone = true;
+
+            if(m_version < 0x300)
+                m_multiple = 10;
+            else if(m_version < 0x500)
+                m_multiple = 100;
+            else if(m_version >= 0x500)
+                m_multiple = 200;
+
+            if(m_deviceId == 3779)
+                m_multiple = 1000;
+            if(m_deviceId == 3039)
+                m_isSupportAxis = false;
+
+            qDebug() << "CMD_GET_INFOR" << strInfo << m_multiple;
+
+            if(m_isSupportAxis)
+                addReadCmd(CMD_GET_KBOPTION,true);
+            else
+                addReadCmd(CMD_GET_PROFILE,true);
+
+            break;
+
+        case CMD_GET_KBOPTION:
+            if(!m_isSupportAxis)
+            {
+                m_tmp0[pCmd[1]].append(data);
+                break;
+            }
+            m_Optn = data;
+
+            addReadCmd(CMD_GET_PROFILE,true);
+            break;
+
+        case CMD_GET_PROFILE:
+            emit onUpdataLayer(data[1]);
+            QTimer::singleShot(200,this,[=]{ readAllData(); });
+            break;
+
+        case CMD_GET_KEYMATRIX:
+            m_tmp0[pCmd[4]].append(data);
+            break;
+        case CMD_GET_FN:
+            if(!m_isSupportAxis)
+                m_tmp1[pCmd[1]].append(data);
+            else
+                m_tmp1[pCmd[2]].append(data);
+            break;
+
+        case CMD_GET_SLEEPTIME:
+            m_sleepTime = *(sleepTime *)(data.data() + 8);
+            break;
+
+        case CMD_GET_DEBOUNCE:
+            m_debounce = data[1];
+            break;
+
+        case CMD_GET_REPORT:
+            m_report = data[2];
+            break;
+
+        case CMD_GET_USERPIC:
+            m_userPic.append(data);
+            if(pCmd[3] == 5)
+                emit onGetPictrue(m_userPic);
+            break;
+
+        case CMD_GET_LEDPARAM:
+        {
+            m_ColorKB[data[1]] = data;
+
+            int row = getRow(CMD_SET_LEDPARAM);
+            setRowValue(row,3,data[1]);
+            setRowValue(row,4,4 - data[2]);
+            setRowValue(row,5,data[3]);
+
+            //if(data[1] == 0x16) m_bSendMusic=true;
+        }
+        break;
+
+        case CMD_GET_SLEDPARAM:
+        {
+            m_ColorSL[data[1]] = data;
+
+            int row = getRow(CMD_SET_SLEDPARAM);
+            setRowValue(row,3,data[1]);
+            setRowValue(row,4,4 - data[2]);
+            setRowValue(row,5,data[3]);
+        }
+        break;
+
+        case 0xE5:
+            if(m_bCalibration && pCmd[1] == 0xFE)
+            {
+                m_Cali.append(data);
+                if(pCmd[3] == 3)
+                {
+                    static QByteArray tmp;
+                    tmp = m_Cali;
+                    m_Cali.clear();
+                    emit onCalibration(tmp);
+                }
+                break;
+            }
+
+            if(pCmd[1] == 0x00) m_E500.append(data);
+            if(pCmd[1] == 0x01) m_E501.append(data);
+            if(pCmd[1] == 0x02) m_E502.append(data);
+            if(pCmd[1] == 0x03) m_E503.append(data);
+            if(pCmd[1] == 0x04) m_E504.append(data);
+            if(pCmd[1] == 0x05) m_E505.append(data);
+            if(pCmd[1] == 0x06) m_E506.append(data);
+            if(pCmd[1] == 0x07) m_E507.append(data);
+            //if(pCmd[1] == 0x08) m_E508.append(data);
+            if(pCmd[1] == 0x09) m_E509.append(data);
+            if(pCmd[1] == 0x0A) m_E50A.append(data);
+            if(pCmd[1] == 0xFF) m_E5FF.append(data);
+            if(pCmd[1] == 0xFE) m_E5FE.append(data);
+            if(pCmd[1] == 0xFC) m_E5FC.append(data);
+            if(pCmd[1] == 0xFB) m_E5FB.append(data);
+
+            if(pCmd[1] == 0x08) { m_E508Set[pCmd[8]] = *(quint32*)(data.data()); };
+
+            break;
+        }
+
+        emit onReadBack(data);
+        if(isVisible())
+        {
+            addLog(m_lastCmd.left(8),false);
+            addLog(data);
+        }
+
+        QTimer::singleShot(5,this,[=]{
+            // qDebug().noquote() << "get_:" << data.toHex(' ').toUpper();
+            executeCmd(); // next cmd
+        });
+    }
 }
 
 bool DialogDeviceConnect::isLoading()
@@ -988,6 +991,7 @@ quint32 DialogDeviceConnect::get65Value(quint8 option, quint8 index)
 
 quint8 DialogDeviceConnect::getKeyType(quint8 hid)
 {
+    if(!m_isSupportAxis) return 0;
     int index = getIndex(hid);
     quint8 type = (get65Value(0x07,index) & ~0x80);
     return type;
@@ -1146,9 +1150,11 @@ void DialogDeviceConnect::setAllLnValue(float valueUp,float valueDown)
 void DialogDeviceConnect::changeKey(quint8 hid,  keyData*pDk, quint8 subLayer, quint8 save)
 {
     if(m_bReadAll) return;
+    quint8 cmd = CMD_SET_KEYMATRIX;
+    if(!m_isSupportAxis) cmd = 0x13;
 
     quint8 index=getIndex(hid);
-    quint8 pack[12] = {CMD_SET_KEYMATRIX, m_layer, index, 0,   4, save, subLayer, 0,   pDk->b0, pDk->b1, pDk->b2, pDk->b3};
+    quint8 pack[12] = {cmd, m_layer, index, 0,   4, save, subLayer, 0,   pDk->b0, pDk->b1, pDk->b2, pDk->b3};
     QByteArray snd((char*)pack,12);
     addReadCmd(snd,true);
 

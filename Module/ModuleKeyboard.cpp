@@ -239,6 +239,7 @@ void ModuleKeyboard::setFnKeyEnable(bool enable)
 
 void ModuleKeyboard::keepSpeacial()
 {
+    return;
     KeyboardButton *btn1 = getButton(233);
     KeyboardButton *btn2 = getButton(234);
     KeyboardButton *btn3 = getButton(235);

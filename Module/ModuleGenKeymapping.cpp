@@ -529,10 +529,10 @@ quint8 getHid(quint8 index)
 {
     switch(index)
     {
-    case 65: return 250;
-    case 92: return 251;
-    case 96: return 252;
-    case 97: return 253;
+    //case 65: return 250;
+    //case 92: return 251;
+    //case 96: return 252;
+    //case 97: return 253;
     }
 
     if(index<128)
@@ -622,34 +622,34 @@ static QList<keyMapItem> s_keMapTable=
 
     { "Insert",       73, 57426 },
     { "Delete",       76, 57427 },
-    { "←"    ,       80, 57419 },
+    { "←"    ,        80, 57419 },
     { "Home",         74, 57415 },
     { "End",          77, 57423 },
-    { "↑",           82, 57416 },
-    { "↓",           81, 57424 },
+    { "↑",            82, 57416 },
+    { "↓",             81, 57424 },
     { "Pgup",         75, 57417 },
     { "Pgdn",         78, 57425 },
-    { "→",           79, 57421 },
+    { "→",            79, 57421 },
 
     { "Num-Lock",     83, 57413 },
     { "Num-7",        95,    71 },
     { "Num-Home",     74,    71 },
     { "Num-4",        92,    75 },
-    { "Num-←",       80,    75 },
+    { "Num-←",        80,    75 },
     { "Num-1",        89,    79 },
     { "Num-End",      77,    79 },
     { "Num-/",        84, 57397 },
     { "Num-8",        96,    72 },
-    { "Num-↑",       82,    72 },
+    { "Num-↑",        82,    72 },
     { "Num-5",        93,    76 },
     { "Num-2",        90,    80 },
-    { "Num-↓",       81,    80 },
+    { "Num-↓",        81,    80 },
     { "Num-0",        98,    82 },
     { "Num-*",        85,    55 },
     { "Num-9",        97,    73 },
     { "Num-Pgup",     75,    73 },
     { "Num-6",        94,    77 },
-    { "Num-→",       79,    77 },
+    { "Num-→",        79,    77 },
     { "Num-3",        91,    81 },
     { "Num-Pgdn",     78,    82 },
     { "Num-.",        99,    83 },
@@ -673,13 +673,15 @@ static QList<keyMapItem> s_keMapTable=
     { "Print-Screen", 70, 57436 },
     { "Scroll-Lock" , 71,    70 },
     { "Pause-Break" , 72,    69 },
-    { "VOL+",        234,     0 },
-    { "VOL-",        233,     0 }
+    { "VOL+",        233,     0 },
+    { "VOL-",        234,     0 },
+    { "Mute",        235,     0 },
+    { "Calc",        146,     0 }
 };
 
 QString getKeyValue(quint16 hid)
 {
-    QString value="";
+    QString value;
     for(const keyMapItem&key:std::as_const(s_keMapTable))
     {
         if(key.hid == hid)
@@ -783,7 +785,12 @@ bool isKeyEqual(const keyData*kdA, const keyData*kdB)
 
 bool isKeyChanged(quint8 index,const keyData*kd)
 {
-    return !isKeyEqual(getMatData(index),kd);
+    keyData*tk0 = getMatData(index);
+    if(index == 0x60)
+    {
+        //qDebug() << Qt::hex << tk0->b0 << tk0->b1  << tk0->b2  << tk0->b3  << "VS" << kd->b0 << kd->b1  << kd->b2  << kd->b3 ;
+    }
+    return !isKeyEqual(tk0,kd);
 }
 
 bool isKeyDisabled(quint8 index)

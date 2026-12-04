@@ -210,6 +210,7 @@ private:
     void addReadCmd(const QString&strCmd,bool execute=false);
 
     void executeCmd();
+    void readBackData();
     QSettings *m_pCntSet = nullptr;
 
     hid_device *m_pDev0 = nullptr;

@@ -264,6 +264,8 @@ FrameKeySetting::FrameKeySetting(QWidget *parent)
     });
 
     connect(ui->frameKeyboard,&ModuleKeyboard::onKeyClicked,this,[=](const QString&text,quint8 hid){
+        qDebug() << "onKeyClicked:" << QString::asprintf("0x%02X, %d",hid,hid);
+        if(hid == 0 || hid == 235) return;
 
         int index = getIndex(hid);
 
@@ -529,6 +531,9 @@ void FrameKeySetting::refresh()
 
             QStringList res = pCnn->getKeyString(hid);
 
+            if(i == 0x60)
+                qDebug() << strT1 << strT2 ;
+
             if(type == 2)
             {
                 pCnn->ReadE508Value(hid);
@@ -573,6 +578,7 @@ void FrameKeySetting::refresh()
             {
                 strT1 = QString("DISABLED");
             }
+
             ui->frameKeyboard->setKeyTip(hid, strT1.trimmed(), strT2.trimmed());
         }
         else

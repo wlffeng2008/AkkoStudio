@@ -168,8 +168,8 @@ void KeyboardButton::setTipText(const QString&strText1,const QString&strText2)
 
     if(bRoundAudioButton)
     {
-        if(strName.contains("_Hid233")) strSet = strVolP;
-        if(strName.contains("_Hid234")) strSet = strVolM;
+        if(strName.contains("_Hid233")) strSet = strVolM;
+        if(strName.contains("_Hid234")) strSet = strVolP;
         if(strName.contains("_Hid235")) strSet = strVolF;
     }
 
