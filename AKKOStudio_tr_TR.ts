@@ -1105,61 +1105,61 @@
 <context>
     <name>FrameDeviceHolder</name>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="444"/>
+        <location filename="FrameDeviceHolder.ui" line="431"/>
         <source>板载 1</source>
         <translation>Profil 1</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="480"/>
+        <location filename="FrameDeviceHolder.ui" line="436"/>
         <source>板载 2</source>
         <translation>Profil 2</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="513"/>
+        <location filename="FrameDeviceHolder.ui" line="441"/>
         <source>板载 3</source>
         <translation>Profil 3</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="546"/>
+        <location filename="FrameDeviceHolder.ui" line="446"/>
         <source>板载 4</source>
         <translation>Profil 4</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="592"/>
+        <location filename="FrameDeviceHolder.ui" line="481"/>
         <source>对码</source>
         <translation>Eşleştir</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="626"/>
+        <location filename="FrameDeviceHolder.ui" line="515"/>
         <source>恢复默认</source>
         <translation>Varsayılan ayarları geri yükle</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="660"/>
+        <location filename="FrameDeviceHolder.ui" line="549"/>
         <source>行程校准</source>
         <translation>Strok kalibrasyonu</translation>
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="105"/>
-        <location filename="FrameDeviceHolder.cpp" line="188"/>
+        <location filename="FrameDeviceHolder.cpp" line="149"/>
         <source>首页</source>
         <translation>Ana sayfa</translation>
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="136"/>
-        <location filename="FrameDeviceHolder.cpp" line="189"/>
+        <location filename="FrameDeviceHolder.cpp" line="150"/>
         <source>键盘设置</source>
         <translation>Klavye ayarları</translation>
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="167"/>
-        <location filename="FrameDeviceHolder.cpp" line="190"/>
+        <location filename="FrameDeviceHolder.cpp" line="151"/>
         <source>磁轴设置</source>
         <translation>Manyetik eksen ayarları</translation>
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="198"/>
-        <location filename="FrameDeviceHolder.cpp" line="192"/>
+        <location filename="FrameDeviceHolder.cpp" line="153"/>
         <source>宏设置</source>
         <translation>Makro ayarları</translation>
     </message>
@@ -1170,22 +1170,22 @@
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="260"/>
-        <location filename="FrameDeviceHolder.cpp" line="193"/>
+        <location filename="FrameDeviceHolder.cpp" line="154"/>
         <source>关于</source>
         <translation>Hakkında</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.cpp" line="191"/>
+        <location filename="FrameDeviceHolder.cpp" line="152"/>
         <source>灯光设置</source>
         <translation>Işık ayarları</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.cpp" line="194"/>
+        <location filename="FrameDeviceHolder.cpp" line="155"/>
         <source>用户</source>
         <translation>Kullanıcı</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.cpp" line="195"/>
+        <location filename="FrameDeviceHolder.cpp" line="156"/>
         <source>返回</source>
         <translation>Geri</translation>
     </message>
@@ -1201,32 +1201,32 @@
 <context>
     <name>FrameKeySetting</name>
     <message>
-        <location filename="FrameKeySetting.cpp" line="77"/>
+        <location filename="FrameKeySetting.cpp" line="75"/>
         <source>Fn层按键设置</source>
         <translation>Fn Katmanı Tuş Ayarları</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="82"/>
+        <location filename="FrameKeySetting.cpp" line="80"/>
         <source>自定义按键</source>
         <translation>Özel Tuşlar</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="536"/>
+        <location filename="FrameKeySetting.cpp" line="535"/>
         <source>动态键程</source>
         <translation>Dinamik Aktüasyon Mesafesi</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="545"/>
+        <location filename="FrameKeySetting.cpp" line="544"/>
         <source>按住单击</source>
         <translation>Basılı / Tek Tık (MT)</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="552"/>
+        <location filename="FrameKeySetting.cpp" line="551"/>
         <source>切换开关</source>
         <translation>Geçiş Anahtarı (TGL)</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="618"/>
+        <location filename="FrameKeySetting.cpp" line="616"/>
         <source>系统按键</source>
         <translation>Sistem Tuşları</translation>
     </message>
@@ -1345,47 +1345,47 @@
         <translation>SnapKey</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1224"/>
+        <location filename="FrameKeySetting.ui" line="1135"/>
         <source>绑定2个选定按键(分别从上面选择)，当两个按键被同时按下时，以最后按下的按键为准</source>
         <translation>İki tuş bağlayın. İki tuşa aynı anda basıldığında son basılan tuş aktif olur</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1246"/>
+        <location filename="FrameKeySetting.ui" line="1243"/>
         <source>选择A键</source>
         <translation>A Tuşunu Seç</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1256"/>
+        <location filename="FrameKeySetting.ui" line="1253"/>
         <source>选择B键</source>
         <translation>B Tuşunu Seç</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1319"/>
+        <location filename="FrameKeySetting.ui" line="1318"/>
         <source>键盘回报率</source>
         <translation>Klavye Yoklama Hızı</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1371"/>
+        <location filename="FrameKeySetting.ui" line="1370"/>
         <source>2.4G关闭背光</source>
         <translation>2.4G Modunda Arka Işığı Kapat</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1423"/>
+        <location filename="FrameKeySetting.ui" line="1422"/>
         <source>蓝牙关闭背光</source>
         <translation>Bluetooth Modunda Arka Işığı Kapat</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1481"/>
+        <location filename="FrameKeySetting.ui" line="1480"/>
         <source>2.4G深度睡眠时间</source>
         <translation>2.4G Derin Uyuma Süresi</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1561"/>
+        <location filename="FrameKeySetting.ui" line="1560"/>
         <source>蓝牙深度睡眠时间</source>
         <translation>Bluetooth Derin Uyuma Süresi</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1641"/>
+        <location filename="FrameKeySetting.ui" line="1640"/>
         <source>按键防抖等级设置</source>
         <translation>Tuş Titreşim Önleme Seviyesi</translation>
     </message>
@@ -1680,19 +1680,19 @@
         <translation>Özel</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="286"/>
-        <location filename="FrameMagic.cpp" line="304"/>
+        <location filename="FrameMagic.cpp" line="287"/>
+        <location filename="FrameMagic.cpp" line="305"/>
         <source>已开启</source>
         <translation>Açık</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="286"/>
-        <location filename="FrameMagic.cpp" line="304"/>
+        <location filename="FrameMagic.cpp" line="287"/>
+        <location filename="FrameMagic.cpp" line="305"/>
         <source>已关闭</source>
         <translation>Kapalı</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="315"/>
+        <location filename="FrameMagic.cpp" line="316"/>
         <source>已选中按键的数量</source>
         <translation>Seçilen tuş sayısı</translation>
     </message>
@@ -1846,12 +1846,12 @@ Kapalı ise, tuş bırakıldığında aktüasyon mesafesine ulaşıldığında t
         <translation>Okunan Değer</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="154"/>
+        <location filename="FrameMagic.cpp" line="155"/>
         <source>顶部死区</source>
         <translation>Üst Ölü Bölge</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="154"/>
+        <location filename="FrameMagic.cpp" line="155"/>
         <source>底部死区</source>
         <translation>Alt Ölü Bölge</translation>
     </message>
@@ -2008,7 +2008,7 @@ Kapalı ise, tuş bırakıldığında aktüasyon mesafesine ulaşıldığında t
     </message>
     <message>
         <location filename="MainWindow.ui" line="335"/>
-        <location filename="MainWindow.cpp" line="1533"/>
+        <location filename="MainWindow.cpp" line="1536"/>
         <source>我的设备</source>
         <translation>Cihazım</translation>
     </message>
@@ -2023,48 +2023,58 @@ Kapalı ise, tuş bırakıldığında aktüasyon mesafesine ulaşıldığında t
         <translation> Dil Seçimi</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="665"/>
+        <location filename="MainWindow.cpp" line="663"/>
         <source>正在读取数据，请耐心等候...</source>
         <translation>Veri okunuyor, lütfen bekleyin...</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="670"/>
+        <location filename="MainWindow.cpp" line="668"/>
         <source>读取数据完成!</source>
         <translation>Veri okuma tamamlandı!</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1536"/>
+        <location filename="MainWindow.cpp" line="915"/>
+        <source>温馨提示</source>
+        <translation>Bilgi</translation>
+    </message>
+    <message>
+        <location filename="MainWindow.cpp" line="915"/>
+        <source>对不起，请使用网页版驱动！</source>
+        <translation>Üzgünüm, lütfen sürücünün web sürümünü kullanın!</translation>
+    </message>
+    <message>
+        <location filename="MainWindow.cpp" line="1539"/>
         <source>显示窗口</source>
         <translation>Pencereyi Göster</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1537"/>
+        <location filename="MainWindow.cpp" line="1540"/>
         <source>隐藏窗口</source>
         <translation>Pencereyi Gizle</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1538"/>
+        <location filename="MainWindow.cpp" line="1541"/>
         <source>退出程序</source>
         <translation>Programdan Çık</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1730"/>
+        <location filename="MainWindow.cpp" line="1733"/>
         <source>正在搜索设备</source>
         <translation>Cihaz aranıyor</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="857"/>
-        <location filename="MainWindow.cpp" line="1756"/>
+        <location filename="MainWindow.cpp" line="855"/>
+        <location filename="MainWindow.cpp" line="1759"/>
         <source>提示</source>
         <translation>Uyarı</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="857"/>
+        <location filename="MainWindow.cpp" line="855"/>
         <source>发现新版本，现在要立即更新吗？</source>
         <translation>Yeni bir sürüm bulundu, şimdi hemen güncellemek ister misin?</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1756"/>
+        <location filename="MainWindow.cpp" line="1759"/>
         <source>确定要退出 AKKO 驱动程序？</source>
         <translation>AKKO sürücüsünden çıkmak istediğinizden emin misiniz?</translation>
     </message>
@@ -3034,22 +3044,22 @@ Kapalı ise, tuş bırakıldığında aktüasyon mesafesine ulaşıldığında t
         <translation>Y Azalış</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="740"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="595"/>
         <source>宏设置</source>
         <translation>Makro Ayarları</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="747"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="602"/>
         <source>功能</source>
         <translation>İşlev</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="755"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="610"/>
         <source>鼠标</source>
         <translation>Fare</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="765"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="620"/>
         <source>组合</source>
         <translation>Kombinasyon</translation>
     </message>
@@ -3072,17 +3082,17 @@ Kapalı ise, tuş bırakıldığında aktüasyon mesafesine ulaşıldığında t
         <translation>Devre Dışı Tuş</translation>
     </message>
     <message>
-        <location filename="Module/ModuleKeyboard.cpp" line="533"/>
+        <location filename="Module/ModuleKeyboard.cpp" line="538"/>
         <source>清除设置</source>
         <translation>Ayarları Temizle</translation>
     </message>
     <message>
-        <location filename="Module/ModuleKeyboard.cpp" line="533"/>
+        <location filename="Module/ModuleKeyboard.cpp" line="538"/>
         <source>禁用按键</source>
         <translation>Tuşu Devre Dışı Bırak</translation>
     </message>
     <message>
-        <location filename="Module/ModuleKeyboard.cpp" line="559"/>
+        <location filename="Module/ModuleKeyboard.cpp" line="564"/>
         <source>取消禁用</source>
         <translation>Devre Dışından Çıkar</translation>
     </message>

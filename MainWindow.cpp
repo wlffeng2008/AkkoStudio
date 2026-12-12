@@ -44,6 +44,7 @@
 
 #include <QSharedMemory>
 #include <QStandardPaths>
+#include <QDesktopServices>
 
 #ifdef Q_OS_WIN
 #include <windows.h>
@@ -82,8 +83,6 @@ static bool killProcess(const QString&processName)
         bProcess = ::Process32Next(hRootSnap, &pEntry);
     }
     ::CloseHandle(hRootSnap);
-
-    qDebug() << "killProcess:" << processName ;
 
     return bKill;
 }
@@ -277,7 +276,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     setWindowFlags(windowFlags() | Qt::FramelessWindowHint | Qt::MSWindowsFixedSizeDialogHint);
     setAttribute(Qt::WA_TranslucentBackground);
-    setWindowTitle(m_bForMGK ? "MonsGeek Dirver Hub" : "Akko Dirver Hub");
+    setWindowTitle(m_bForMGK ? "MonsGeek Driver Hub" : "Akko Driver Hub");
 
     setStyleSheet("QMainWindow{ background-color: rgba(255, 255, 255, 1); border: 1px solid skyblue; border-radius: 20px; }");
 
@@ -912,6 +911,15 @@ void MainWindow::addToHub(DeviceEnumInfo *pDevInfo, int index)
             }
         }
 
+        if(m_creator == 2 || m_creator == 3)
+        {
+            QMessageBox::information(this,tr("温馨提示"),tr("对不起，请使用网页版驱动！"));
+
+            QString strUrl("https://hub.akkogear.com/");
+            QDesktopServices::openUrl(QUrl(strUrl));
+            return;
+        }
+
         if(dev->driverId == 80 || dev->driverId == 81 || dev->driverId == 82)
         {
             //ui->stackedWidget->setCurrentIndex(3);
@@ -928,7 +936,8 @@ void MainWindow::addToHub(DeviceEnumInfo *pDevInfo, int index)
         if(m_creator == 0)
         {
             QList<quint16>IdList={2807,3779,4177}; //,2743,3131,3800
-            if(IdList.contains(dev->driverId) || (dev->strName.contains("5075") && !dev->strName.contains("V3")) || 1)
+            //if(IdList.contains(dev->driverId) || (dev->strName.contains("5075") && !dev->strName.contains("V3")))
+            if(AkkoDeviceBase::isSupportInsideDriver(dev->driverId))
             {
                 bool bleMode = (dev->connectType == 2);
                 DialogDeviceConnect::instance()->DoConnectDevice(dev->VID,dev->PID,bleMode,dev->strPath1,dev->strPath2);
@@ -1073,15 +1082,14 @@ void MainWindow::addDevice(quint16 VID, quint16 PID, quint64 driverId, const QSt
     {
         if(driverId == 0 || driverId > 0x10000)
             return;
-        strName = getDisplayName(driverId, deviceType, m_bForMGK ? 1 : 0);
+        strName = AkkoDeviceBase::getDisplayName(driverId, deviceType, m_bForMGK ? 1 : 0);
     }
     else
     {
-        driverId = getExtrasDevice(VID,PID,driverId,strName,deviceType,connect);
+        driverId = AkkoDeviceBase::getExtrasDevice(VID,PID,driverId,strName,deviceType,connect);
     }
 
-    if(strName.isEmpty())
-        return;
+    if(strName.isEmpty()) return;
 
     int count = m_tmp.count();
     for(int i=0; i<count; i++)

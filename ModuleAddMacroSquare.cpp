@@ -1,9 +1,9 @@
 #include "ModuleAddMacroSquare.h"
-#include "qdialog.h"
-#include "qevent.h"
 #include "ui_ModuleAddMacroSquare.h"
 #include "ModuleGenKeymapping.h"
-#include "ModuleGeneralMasker.h"
+
+#include <QKeyEvent>
+#include <QDialog>
 
 ModuleAddMacroSquare::ModuleAddMacroSquare(bool enablePostion, QWidget *parent)
     : QFrame(parent)
@@ -15,19 +15,12 @@ ModuleAddMacroSquare::ModuleAddMacroSquare(bool enablePostion, QWidget *parent)
         ui->framePosition->setDisabled(true);
 
     connect(ui->pushButtonOK,&QPushButton::clicked,this,[=]{
-        //ModuleGeneralMasker *pTop = static_cast<ModuleGeneralMasker *>(this->parent());
-        //pTop->setFlag(QDialog::Accepted);
-
-
-        QDialog *pTop = static_cast<QDialog *>(this->parent());
+        auto pTop = static_cast<QDialog *>(this->parent());
         pTop->accept();
         hide();
     });
 
     connect(ui->pushButtonInsert,&QPushButton::clicked,this,[=]{
-        //ModuleGeneralMasker *pTop = static_cast<ModuleGeneralMasker *>(this->parent());
-        //pTop->setFlag(QDialog::Rejected);
-        //hide();
         emit insert();
     });
 }

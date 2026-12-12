@@ -12,12 +12,12 @@ CODECFORSRC = UTF-8
 
 DESTDIR = ../../bin/Main
 RC_ICONS = AKKO.ico
-VERSION = 1.8.7.0
+VERSION = 1.8.9.0
 TARGET = AkkoStudio
 QMAKE_TARGET_COMPANY = "AKKO"
 QMAKE_TARGET_PRODUCT = "AKKO"
 QMAKE_TARGET_DESCRIPTION = "AKKO Driver Hub"
-QMAKE_TARGET_COPYRIGHT = "AKKO(2026.11)"
+QMAKE_TARGET_COPYRIGHT = "AKKO(2026.12)"
 RC_LANG = 0x0004
 
 # You can make your code fail to compile if it uses deprecated APIs.
@@ -31,8 +31,8 @@ win32 {
 
 LIBS += -L$$PWD -lhidapi
 LIBS += -lgdi32
-INCLUDEPATH += ./Module
 
+INCLUDEPATH += ./Module
 
 SOURCES += \
     AkkoDeviceBase.cpp \

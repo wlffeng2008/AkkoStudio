@@ -166,7 +166,6 @@ void ModuleGenKeymapping::changeEvent(QEvent *pEvt)
 {
     if(pEvt->type() == QEvent::LanguageChange)
     {
-        //ui->retranslateUi(this);
         initList();
     }
 
@@ -318,140 +317,8 @@ static quint8 defaultKeyMatrix_id2807[] =
     0,0,0,0   // 127 line
 };
 
-static quint8 defaultFunMatrix_id2807[] =
-{
-    0,    0,    0,    0,
-    10,   2,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    13,   8,    0,    0,
-    3,    0,  148,    1,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    10,   3,    0,    0,
-    3,    0,  138,    1,
-    0,    0,    0,    0,
-    10,  10,    0,    0,
-    0,    0,    0,   13,
-    8,    1,    0,   13,
-    8,    3,    0,    3,
-    0,   33,    2,    0,
-    0,    0,    0,   14,
-    0,    0,    0,    0,
-    0,    0,    0,   13,
-    8,    2,    0,    0,
-    0,    0,    0,    3,
-    0,   35,    2,    0,
-    0,    0,    0,   14,
-    0,    1,    0,    0,
-    0,    0,    0,    3,
-    0,  146,    1,    0,
-    0,    0,    0,    3,
-    0,  131,    1,    0,
-    0,    0,    0,   14,
-    0,    2,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    3,
-    0,  205,    0,    0,
-    0,    0,    0,   14,
-    0,    5,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,   10,
-    8,    0,    0,    3,
-    0,  182,    0,    0,
-    0,    0,    0,   14,
-    0,    6,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    3,
-    0,  181,    0,    0,
-    0,    0,    0,    0,
-    0,   73,    0,    0,
-    0,    0,    0,    3,
-    0,  226,    0,    0,
-    0,    0,    0,    8,
-    0,    4,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,   10,
-    12,   0,    0,    3,
-    0,  234,    0,   10,
-    11,   0,    0,    8,
-    0,    4,    1,    0,
-    0,    0,    0,    0,
-    0,   70,    0,    0,
-    0,    0,    0,    3,
-    0,  233,    0,    0,
-    0,    0,    0,    8,
-    0,    4,    2,   13,
-    3,    1,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,   10,
-    23,   0,    0,    8,
-    0,    4,    3,   13,
-    3,    2,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,   13,
-    5,    0,    2,    0,
-    0,    0,    0,    0,
-    0,    0,    0,   13,
-    5,    1,    0,    0,
-    0,    0,    0,   13,
-    2,    1,    0,   13,
-    2,    2,    0,    0,
-    0,    0,    0,   13,
-    1,    4,    0,   13,
-    1,    5,    0,   13,
-    1,    7,    0,   13,
-    1,    6,    0,   13,
-    5,    0,    1,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0,
-    0,    0,    0,    0
-};
 
 static QByteArray matrixKeyData((char *)defaultKeyMatrix_id2807,512);
-static QByteArray matrixFunData((char *)defaultFunMatrix_id2807,512);
 
 QByteArray getDefaultKeyMatrix()
 {
@@ -463,22 +330,10 @@ void setDefaultKeyMatrix(const QByteArray&data)
     matrixKeyData = data;
 }
 
-QByteArray getDefaultFunMatrix()
-{
-    return matrixFunData;
-}
-
-void setDefaultFunMatrix(const QByteArray&data)
-{
-    matrixFunData = data;
-}
-
 bool ModuleGenKeymapping::switchDefalutMatrix(int kbId)
 {
     QString strKFile = getConfigPath() + QString::asprintf("/defaultKeyMatrix-%04d.txt",kbId);
-
     QFile DFile(strKFile);
-
     if(!DFile.open(QIODevice::ReadOnly))
     {
         qDebug() << DFile.errorString() << strKFile;
@@ -490,9 +345,7 @@ bool ModuleGenKeymapping::switchDefalutMatrix(int kbId)
     while(!in.atEnd())
     {
         QString strLine = in.readLine().trimmed();
-        //qDebug() << strLine;
         QStringList data = strLine.split(',');
-
         if(data.count() >= 4)
         {
             matrixKeyData.append((quint8)data[0].toUInt());

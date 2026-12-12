@@ -1105,61 +1105,61 @@
 <context>
     <name>FrameDeviceHolder</name>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="444"/>
+        <location filename="FrameDeviceHolder.ui" line="431"/>
         <source>板载 1</source>
         <translation>Inbyggd 1</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="480"/>
+        <location filename="FrameDeviceHolder.ui" line="436"/>
         <source>板载 2</source>
         <translation>Inbyggd 2</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="513"/>
+        <location filename="FrameDeviceHolder.ui" line="441"/>
         <source>板载 3</source>
         <translation>Inbyggd 3</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="546"/>
+        <location filename="FrameDeviceHolder.ui" line="446"/>
         <source>板载 4</source>
         <translation>Inbyggd 4</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="592"/>
+        <location filename="FrameDeviceHolder.ui" line="481"/>
         <source>对码</source>
         <translation>Parning</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="626"/>
+        <location filename="FrameDeviceHolder.ui" line="515"/>
         <source>恢复默认</source>
         <translation>Återställ standard</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="660"/>
+        <location filename="FrameDeviceHolder.ui" line="549"/>
         <source>行程校准</source>
         <translation>kalibrering av körsträcka</translation>
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="105"/>
-        <location filename="FrameDeviceHolder.cpp" line="188"/>
+        <location filename="FrameDeviceHolder.cpp" line="149"/>
         <source>首页</source>
         <translation>förstasidan</translation>
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="136"/>
-        <location filename="FrameDeviceHolder.cpp" line="189"/>
+        <location filename="FrameDeviceHolder.cpp" line="150"/>
         <source>键盘设置</source>
         <translation>Knappinställningar</translation>
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="167"/>
-        <location filename="FrameDeviceHolder.cpp" line="190"/>
+        <location filename="FrameDeviceHolder.cpp" line="151"/>
         <source>磁轴设置</source>
         <translation>Inställningar för magnetaxel</translation>
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="198"/>
-        <location filename="FrameDeviceHolder.cpp" line="192"/>
+        <location filename="FrameDeviceHolder.cpp" line="153"/>
         <source>宏设置</source>
         <translation>Makroinställningar</translation>
     </message>
@@ -1170,22 +1170,22 @@
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="260"/>
-        <location filename="FrameDeviceHolder.cpp" line="193"/>
+        <location filename="FrameDeviceHolder.cpp" line="154"/>
         <source>关于</source>
         <translation>Om</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.cpp" line="191"/>
+        <location filename="FrameDeviceHolder.cpp" line="152"/>
         <source>灯光设置</source>
         <translation>Ljusinställningar</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.cpp" line="194"/>
+        <location filename="FrameDeviceHolder.cpp" line="155"/>
         <source>用户</source>
         <translation>Användare</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.cpp" line="195"/>
+        <location filename="FrameDeviceHolder.cpp" line="156"/>
         <source>返回</source>
         <translation>Startsida</translation>
     </message>
@@ -1201,32 +1201,32 @@
 <context>
     <name>FrameKeySetting</name>
     <message>
-        <location filename="FrameKeySetting.cpp" line="77"/>
+        <location filename="FrameKeySetting.cpp" line="75"/>
         <source>Fn层按键设置</source>
         <translation>Fn-lagers knappinställningar</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="82"/>
+        <location filename="FrameKeySetting.cpp" line="80"/>
         <source>自定义按键</source>
         <translation>Anpassade knappar</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="536"/>
+        <location filename="FrameKeySetting.cpp" line="535"/>
         <source>动态键程</source>
         <translation>Dynamisk körsträcka</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="545"/>
+        <location filename="FrameKeySetting.cpp" line="544"/>
         <source>按住单击</source>
         <translation>Håll och klicka</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="552"/>
+        <location filename="FrameKeySetting.cpp" line="551"/>
         <source>切换开关</source>
         <translation>Växla brytare</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="618"/>
+        <location filename="FrameKeySetting.cpp" line="616"/>
         <source>系统按键</source>
         <translation>Systemknappar</translation>
     </message>
@@ -1345,47 +1345,47 @@
         <translation>SnapKey</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1224"/>
+        <location filename="FrameKeySetting.ui" line="1135"/>
         <source>绑定2个选定按键(分别从上面选择)，当两个按键被同时按下时，以最后按下的按键为准</source>
         <translation>Länka två valda knappar (välj ovanifrån). När båda knapparna trycks samtidigt gäller den senast nedtryckta knappen</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1246"/>
+        <location filename="FrameKeySetting.ui" line="1243"/>
         <source>选择A键</source>
         <translation>Välj knapp A</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1256"/>
+        <location filename="FrameKeySetting.ui" line="1253"/>
         <source>选择B键</source>
         <translation>Välj knapp B</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1319"/>
+        <location filename="FrameKeySetting.ui" line="1318"/>
         <source>键盘回报率</source>
         <translation>Tangentbordets pollningsfrekvens</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1371"/>
+        <location filename="FrameKeySetting.ui" line="1370"/>
         <source>2.4G关闭背光</source>
         <translation>Stäng av bakgrundsbelysning vid 2.4G</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1423"/>
+        <location filename="FrameKeySetting.ui" line="1422"/>
         <source>蓝牙关闭背光</source>
         <translation>Stäng av bakgrundsbelysning vid Bluetooth</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1481"/>
+        <location filename="FrameKeySetting.ui" line="1480"/>
         <source>2.4G深度睡眠时间</source>
         <translation>Djupsömntid för 2.4G</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1561"/>
+        <location filename="FrameKeySetting.ui" line="1560"/>
         <source>蓝牙深度睡眠时间</source>
         <translation>Djupsömntid för Bluetooth</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1641"/>
+        <location filename="FrameKeySetting.ui" line="1640"/>
         <source>按键防抖等级设置</source>
         <translation>Inställning av knappdämpningsnivå</translation>
     </message>
@@ -1680,19 +1680,19 @@
         <translation>Anpassad</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="286"/>
-        <location filename="FrameMagic.cpp" line="304"/>
+        <location filename="FrameMagic.cpp" line="287"/>
+        <location filename="FrameMagic.cpp" line="305"/>
         <source>已开启</source>
         <translation>Aktiverad</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="286"/>
-        <location filename="FrameMagic.cpp" line="304"/>
+        <location filename="FrameMagic.cpp" line="287"/>
+        <location filename="FrameMagic.cpp" line="305"/>
         <source>已关闭</source>
         <translation>Avaktiverad</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="315"/>
+        <location filename="FrameMagic.cpp" line="316"/>
         <source>已选中按键的数量</source>
         <translation>Antal valda knappar</translation>
     </message>
@@ -1846,12 +1846,12 @@ När avaktiverad avslutas snabb utlösning när knappen släpps till axelns utl�
         <translation>Ingångsvärde</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="154"/>
+        <location filename="FrameMagic.cpp" line="155"/>
         <source>顶部死区</source>
         <translation>Övre dödzon</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="154"/>
+        <location filename="FrameMagic.cpp" line="155"/>
         <source>底部死区</source>
         <translation>Nedre dödzon</translation>
     </message>
@@ -2017,7 +2017,7 @@ När avaktiverad avslutas snabb utlösning när knappen släpps till axelns utl�
     </message>
     <message>
         <location filename="MainWindow.ui" line="335"/>
-        <location filename="MainWindow.cpp" line="1533"/>
+        <location filename="MainWindow.cpp" line="1536"/>
         <source>我的设备</source>
         <translation>Min enhet</translation>
     </message>
@@ -2031,32 +2031,42 @@ När avaktiverad avslutas snabb utlösning när knappen släpps till axelns utl�
         <translation type="obsolete">Lägg till enhet</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="665"/>
+        <location filename="MainWindow.cpp" line="663"/>
         <source>正在读取数据，请耐心等候...</source>
         <translation>Läser data, vänta...</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="670"/>
+        <location filename="MainWindow.cpp" line="668"/>
         <source>读取数据完成!</source>
         <translation>Data läst!</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1536"/>
+        <location filename="MainWindow.cpp" line="915"/>
+        <source>温馨提示</source>
+        <translation>Information</translation>
+    </message>
+    <message>
+        <location filename="MainWindow.cpp" line="915"/>
+        <source>对不起，请使用网页版驱动！</source>
+        <translation>Tyvärr, vänligen använd webbversionen av drivrutinen!</translation>
+    </message>
+    <message>
+        <location filename="MainWindow.cpp" line="1539"/>
         <source>显示窗口</source>
         <translation>Visa fönster</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1537"/>
+        <location filename="MainWindow.cpp" line="1540"/>
         <source>隐藏窗口</source>
         <translation>Dölj fönster</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1538"/>
+        <location filename="MainWindow.cpp" line="1541"/>
         <source>退出程序</source>
         <translation>Avsluta programmet</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1730"/>
+        <location filename="MainWindow.cpp" line="1733"/>
         <source>正在搜索设备</source>
         <translation>Söker efter enhet</translation>
     </message>
@@ -2065,18 +2075,18 @@ När avaktiverad avslutas snabb utlösning när knappen släpps till axelns utl�
         <translation type="obsolete">Avsluta programmet</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="857"/>
-        <location filename="MainWindow.cpp" line="1756"/>
+        <location filename="MainWindow.cpp" line="855"/>
+        <location filename="MainWindow.cpp" line="1759"/>
         <source>提示</source>
         <translation>Antydan</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="857"/>
+        <location filename="MainWindow.cpp" line="855"/>
         <source>发现新版本，现在要立即更新吗？</source>
         <translation>En ny version har upptäckts, vill du uppdatera nu?</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1756"/>
+        <location filename="MainWindow.cpp" line="1759"/>
         <source>确定要退出 AKKO 驱动程序？</source>
         <translation>Är du säker på att du vill avsluta AKKO-drivrutinen?</translation>
     </message>
@@ -3052,22 +3062,22 @@ När avaktiverad avslutas snabb utlösning när knappen släpps till axelns utl�
         <translation>YDOWN</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="740"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="595"/>
         <source>宏设置</source>
         <translation>Makroinställningar</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="747"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="602"/>
         <source>功能</source>
         <translation>Funktion</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="755"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="610"/>
         <source>鼠标</source>
         <translation>Mus</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="765"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="620"/>
         <source>组合</source>
         <translation>Kombination</translation>
     </message>
@@ -3090,17 +3100,17 @@ När avaktiverad avslutas snabb utlösning när knappen släpps till axelns utl�
         <translation>Inaktiverade knappar</translation>
     </message>
     <message>
-        <location filename="Module/ModuleKeyboard.cpp" line="533"/>
+        <location filename="Module/ModuleKeyboard.cpp" line="538"/>
         <source>清除设置</source>
         <translation>Rensa inställningar</translation>
     </message>
     <message>
-        <location filename="Module/ModuleKeyboard.cpp" line="533"/>
+        <location filename="Module/ModuleKeyboard.cpp" line="538"/>
         <source>禁用按键</source>
         <translation>Inaktivera knapp</translation>
     </message>
     <message>
-        <location filename="Module/ModuleKeyboard.cpp" line="559"/>
+        <location filename="Module/ModuleKeyboard.cpp" line="564"/>
         <source>取消禁用</source>
         <translation>Aktivera igen</translation>
     </message>

@@ -22,10 +22,9 @@ FrameKeySetting::FrameKeySetting(QWidget *parent)
 {
     ui->setupUi(this);
 
-    DialogDeviceConnect *pCnn = DialogDeviceConnect::instance();
+    auto pCnn = DialogDeviceConnect::instance();
     {
         QString strStyle(R"(
-
             QPushButton {
                 width: 200px;
                 max-height: 32px;
@@ -47,7 +46,6 @@ FrameKeySetting::FrameKeySetting(QWidget *parent)
                 background: #6329B6; }
 
             QPushButton:hover {border: 1px solid #6329B6; }
-
         )") ;
 
         QLayout *pLayout = ui->frameBL->layout();
@@ -89,6 +87,7 @@ FrameKeySetting::FrameKeySetting(QWidget *parent)
         });
         ui->pushButtonSet1->click();
     }
+
     {
         QTimer *pTMUpdate = new QTimer(this);
         connect(pTMUpdate,&QTimer::timeout,this,[=]{
@@ -140,16 +139,10 @@ FrameKeySetting::FrameKeySetting(QWidget *parent)
         m_DKSLen = text.toFloat();
         ui->labelPress1->setText(QString::asprintf("%.2f mm",m_DKSLen));
         ui->labelRelease2->setText(QString::asprintf("%.2f mm",m_DKSLen));
-
-        //ui->labelPress2->setText(QString::asprintf("%.2f mm",3.9 - text.toFloat()));
-        //ui->labelRelease1->setText(QString::asprintf("%.2f mm",3.9 - text.toFloat()));
     });
 
     connect(ui->pushButton_Snap1,&QPushButton::clicked,this,[=]{
-        // static ModuleGeneralMasker *mask = new ModuleGeneralMasker(nullptr,ui->frameTab2) ;
-        // mask->setStyleSheet("QDialog { background-color: rgba(255, 255, 255, 0.8); border: none; border-radius: 32px; }");
-        // mask->show();
-        // m_pMask = mask;
+
     });
 
     connect(ui->tabWidgetAdv,&QTabWidget::currentChanged,this,[=](int index){
@@ -277,7 +270,7 @@ FrameKeySetting::FrameKeySetting(QWidget *parent)
                 return;
             setTo = FNDlg.m_kd;
 
-            ModuleMacroManager *pMM = ModuleMacroManager::instance();
+            auto pMM = ModuleMacroManager::instance();
             if(m_setType == 0)
             {
                 if(FNDlg.m_macro)
@@ -473,9 +466,9 @@ bool FrameKeySetting::eventFilter(QObject*watched,QEvent*event)
             watched == ui->lineEditV2 ||
             watched == ui->lineEditV3 )
         {
-            QWheelEvent *pQW = static_cast<QWheelEvent *>(event);
+            auto pQW = static_cast<QWheelEvent *>(event);
             QPoint angleDelta = pQW->angleDelta();
-            QLineEdit *pLE = static_cast<QLineEdit *>(watched);
+            auto pLE = static_cast<QLineEdit *>(watched);
             int value = pLE->text().toInt();
             if(angleDelta.y()>0)
                 value ++ ;
@@ -497,6 +490,7 @@ void FrameKeySetting::reshowTip()
 {
     if(m_setType == 0)
         refresh();
+
     if(m_setType == 3)
         refreshFn();
 }
@@ -508,10 +502,9 @@ void FrameKeySetting::showEvent(QShowEvent *event)
 
 void FrameKeySetting::refresh()
 {
-    DialogDeviceConnect *pCnn = DialogDeviceConnect::instance();
-    if(pCnn->isLoading())
-        return;
-    ModuleMacroManager  *pMM  = ModuleMacroManager::instance();
+    auto pCnn = DialogDeviceConnect::instance();
+    if(pCnn->isLoading()) return;
+    auto pMM  = ModuleMacroManager::instance();
 
     m_bUpdating = true;    
     QTimer::singleShot(500,this,[=]{ m_bUpdating = false; });
@@ -524,6 +517,11 @@ void FrameKeySetting::refresh()
         quint8 hid = ::getHid(i);
         quint8 type = (pCnn->getKeyType(hid) & ~0x80);
 
+        if(pCnn->deviceId() == 2786)
+            type = 0;
+
+        ui->frameKeyboard->setKeyTip(hid);
+
         if(isKeyChanged(i,&kd) || type != 0)
         {
             QString strT1 = getKeyValue(hid);
@@ -531,13 +529,9 @@ void FrameKeySetting::refresh()
 
             QStringList res = pCnn->getKeyString(hid);
 
-            if(i == 0x60)
-                qDebug() << strT1 << strT2 ;
-
             if(type == 2)
             {
                 pCnn->ReadE508Value(hid);
-                QThread::msleep(100);
                 strT2 = QString(tr("动态键程")) + QString("(DKS):\n");
                 strT2 += res[0] + QString("\n");
                 strT2 += res[1] + QString("\n");
@@ -560,6 +554,7 @@ void FrameKeySetting::refresh()
 
             if(type == 7)
             {
+                qDebug() << hid << i ;
                 strT2 = QString(tr("SnapKey")) + QString(":\n");
                 strT2 += res[0];
             }
@@ -579,11 +574,7 @@ void FrameKeySetting::refresh()
                 strT1 = QString("DISABLED");
             }
 
-            ui->frameKeyboard->setKeyTip(hid, strT1.trimmed(), strT2.trimmed());
-        }
-        else
-        {
-            ui->frameKeyboard->setKeyTip(hid);
+            ui->frameKeyboard->setKeyTip(hid, strT1, strT2);
         }
     }
 
@@ -598,9 +589,8 @@ void FrameKeySetting::refresh()
 
 void FrameKeySetting::refreshFn()
 {
-    DialogDeviceConnect *pCnn = DialogDeviceConnect::instance();
-    if(pCnn->isLoading())
-        return;
+    auto pCnn = DialogDeviceConnect::instance();
+    if(pCnn->isLoading()) return;
 
     m_bUpdating = true;
     QTimer::singleShot(500,this,[=]{ m_bUpdating = false; });
@@ -609,6 +599,9 @@ void FrameKeySetting::refreshFn()
     {
         keyData kd;
         pCnn->getKeydata(&kd,i,0xF0);
+        quint8 hid = ::getHid(i);
+
+        ui->frameKeyboard->setKeyTip(hid);
 
         if(kd.b0 == 0x00 &&  kd.b1 == 0x00 && kd.b2 == 0x00 && kd.b3 == 0x00)
             continue;
@@ -616,7 +609,6 @@ void FrameKeySetting::refreshFn()
         if(kd.b0 == 0xFF &&  kd.b1 == 0xFF && kd.b2 == 0xFF && kd.b3 == 0xFF)
             continue;
 
-        quint8 hid = ::getHid(i);
         ui->frameKeyboard->setKeyTip(hid);
         QString strT1 = QString("Fn + ") + getKeyValue(hid);
         QString strT2 = getKeyString(&kd);

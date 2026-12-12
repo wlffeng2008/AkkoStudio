@@ -39,8 +39,7 @@ quint16 getKeyNCode(quint16 hid);
 
 QByteArray getDefaultKeyMatrix();
 void setDefaultKeyMatrix(const QByteArray&data);
-QByteArray getDefaultFunMatrix();
-void setDefaultFunMatrix(const QByteArray&data);
+
 
 class ModuleGenKeymapping:public QWidget
 {

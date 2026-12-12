@@ -108,9 +108,7 @@ DialogDeviceConnect::DialogDeviceConnect(QWidget *parent)
     setWindowFlags(windowFlags() |  Qt::MSWindowsFixedSizeDialogHint);
     setWindowFlags(windowFlags() & ~Qt::WindowContextHelpButtonHint );
 
-    s_connect = this ;
-    m_KeyMatrix[0] = ::getDefaultKeyMatrix();
-    m_FunMatrix[0] = ::getDefaultFunMatrix();
+    s_connect = this;
 
     {
         // static ma_device_config config = ma_device_config_init(ma_device_type_loopback);
@@ -172,38 +170,18 @@ DialogDeviceConnect::DialogDeviceConnect(QWidget *parent)
 
     connect(ui->pushButtonSaveMatrix,&QPushButton::clicked,this,[=]{
         setDefaultKeyMatrix(m_KeyMatrix[0]);
-        setDefaultFunMatrix(m_FunMatrix[0]);
-
+        QString strFile = ::getConfigPath() + QString::asprintf("/defaultKeyMatrix-%04d.txt",m_deviceId);
+        QFile MF(strFile);
+        if(MF.open(QIODevice::WriteOnly))
         {
-            QString strFile = ::getConfigPath() + QString::asprintf("/defaultKeyMatrix-%04d.txt",m_deviceId);
-            QFile MF(strFile);
-            if(MF.open(QIODevice::WriteOnly))
+            quint8 *data = (quint8 *)m_KeyMatrix[0].data();
+            for(int i=0; i<512; i+=4)
             {
-                quint8 *data = (quint8 *)m_KeyMatrix[0].data();
-                for(int i=0; i<512; i+=4)
-                {
-                    QString line = QString::asprintf("%3d,%3d,%3d,%3d,  // %3d  0x%08X", data[i+0], data[i+1], data[i+2], data[i+3], i/4, qToBigEndian(*(quint32*)(data + i)) );
-                    qDebug().noquote() << line;
-                    MF.write((line + "\n").toLocal8Bit());
-                }
-                MF.close();
+                QString line = QString::asprintf("%3d,%3d,%3d,%3d,  // %3d  0x%08X", data[i+0], data[i+1], data[i+2], data[i+3], i/4, qToBigEndian(*(quint32*)(data + i)) );
+                qDebug().noquote() << line;
+                MF.write((line + "\n").toLocal8Bit());
             }
-        }
-
-        {
-            QString strFile = ::getConfigPath() + QString::asprintf("/defaultFunMatrix-%04d.txt",m_deviceId);
-            QFile MF(strFile);
-            if(MF.open(QIODevice::WriteOnly))
-            {
-                quint8 *data = (quint8 *)m_FunMatrix[0].data();
-                for(int i=0; i<512; i+=4)
-                {
-                    QString line = QString::asprintf("%3d,%3d,%3d,%3d,  // %3d  0x%08X", data[i+0], data[i+1], data[i+2], data[i+3], i/4, qToBigEndian(*(quint32*)(data + i)) );
-                    qDebug().noquote() << line;
-                    MF.write((line + "\n").toLocal8Bit());
-                }
-                MF.close();
-            }
+            MF.close();
         }
     });
 
@@ -599,7 +577,7 @@ void DialogDeviceConnect::readAllData()
         };
 
         QString strCmd;
-        int nCount = sizeof(readE5s)/sizeof(quint8);
+        int nCount = sizeof(readE5s) / sizeof(quint8);
         for(int i=0; i<nCount; i+=2)
         {
             quint8 option = readE5s[i+0];
@@ -641,15 +619,16 @@ void DialogDeviceConnect::executeCmd()
                 m_FunMatrix[i] = m_tmp1[i];
                 //qDebug().noquote() << m_tmp0[i].length() << "GET:" << m_tmp0[i].toHex(' ').toUpper();
             }
+
             if(m_bSaveMatix)
                 ui->pushButtonSaveMatrix->click();
+            m_bSaveMatix = false;
 
             QTimer::singleShot(5,this,[=]{
                 emit onReadDone();
             });
         }
 
-        m_bSaveMatix = false;
         m_bReadAll = false;
 
         return;
@@ -745,22 +724,14 @@ void DialogDeviceConnect::readBackData()
             ModuleKeyboard::switchLayout(m_deviceId);
             if(ModuleGenKeymapping::switchDefalutMatrix(m_deviceId))
             {
-                m_KeyMatrix[0] = ::getDefaultKeyMatrix();
-                m_FunMatrix[0] = ::getDefaultFunMatrix();
                 m_bSaveMatix = false;
-            }
-            else
-            {
-                m_bSaveMatix = true;
             }
 
             emit onConnect(m_deviceId);
             ui->labelVersion->setText(strInfo);
 
-            if(m_version >= 0x300)
-                m_isSupportAxis = true;
-            if(m_version >= 0x400)
-                m_isSupportTopDeadZone = true;
+            if(m_version >= 0x300) m_isSupportAxis = true;
+            if(m_version >= 0x400) m_isSupportTopDeadZone = true;
 
             if(m_version < 0x300)
                 m_multiple = 10;
@@ -769,12 +740,11 @@ void DialogDeviceConnect::readBackData()
             else if(m_version >= 0x500)
                 m_multiple = 200;
 
-            if(m_deviceId == 3779)
-                m_multiple = 1000;
-            if(m_deviceId == 3039)
-                m_isSupportAxis = false;
+            if(m_deviceId == 3779) m_multiple = 1000;
+            if(m_deviceId == 3039) m_isSupportAxis = false;
+            if(m_deviceId == 2786) m_isSupportAxis = true;
 
-            qDebug() << "CMD_GET_INFOR" << strInfo << m_multiple;
+            qDebug() << "CMD_GET_INFOR:" << strInfo << ", 倍数：" << m_multiple;
 
             if(m_isSupportAxis)
                 addReadCmd(CMD_GET_KBOPTION,true);
@@ -887,6 +857,7 @@ void DialogDeviceConnect::readBackData()
         }
 
         emit onReadBack(data);
+
         if(isVisible())
         {
             addLog(m_lastCmd.left(8),false);
@@ -1091,7 +1062,7 @@ void DialogDeviceConnect::setAllRtValue(float value)
     QByteArray pack;
     for(int i=0; i<14; i++)
         pack.append(val);
-    for(quint8 index = '\0'; index < 5; index ++)
+    for(quint8 index = 0; index < 5; index ++)
     {
         quint8 pack2[8] = {0x65, 2, 1, index, 0, 0, 0, 0};
         quint8 pack3[8] = {0x65, 3, 1, index, 1, 0, 0, 0};
@@ -1104,6 +1075,7 @@ void DialogDeviceConnect::setAllRtValue(float value)
         snd3.append(pack);
         addReadCmd(snd3,true);
     }
+
     for(quint8 i=0; i<128; i++)
     {
         set65Value(2,i,setValue);
@@ -1127,7 +1099,7 @@ void DialogDeviceConnect::setAllLnValue(float valueUp,float valueDown)
         data0.append(val0);
         data1.append(val1);
     }
-    for(quint8 index = '\0'; index < 5; index ++)
+    for(quint8 index = 0; index < 5; index ++)
     {
         quint8 pack0[8] = {0x65, 0, 1, index, 0, 0, 0, 0};
         quint8 pack1[8] = {0x65, 1, 1, index, 1, 0, 0, 0};
@@ -1330,10 +1302,8 @@ void DialogDeviceConnect::makeCmd(int row, bool autoSend)
 
 void DialogDeviceConnect::reset()
 {
-    m_KeyMatrix[0] = ::getDefaultKeyMatrix();
-    m_FunMatrix[0] = ::getDefaultFunMatrix();
     makeCmd(getRow(CMD_SET_RESET),true);
-    readAllData();
+    QTimer::singleShot(1000,this,[=]{  m_bSaveMatix = true; readAllData(); });
 }
 
 void DialogDeviceConnect::disconnect()

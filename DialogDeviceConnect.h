@@ -178,6 +178,7 @@ public:
     void DoConnectDevice(quint16 VID,quint16 PID,bool bleMode,const QString&path1,const QString&path2);
 
     bool isLoading();
+    int  deviceId(){ return m_deviceId; }
 
     float getPressDeep();
 

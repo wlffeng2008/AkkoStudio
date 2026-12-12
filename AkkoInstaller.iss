@@ -2,7 +2,7 @@
 ; SEE THE DOCUMENTATION FOR DETAILS ON CREATING INNO SETUP SCRIPT FILES!
 #define AppName "Akko Hub"
 #define AppId "E4CA0A60-4573-483B-8E56-884F19770908"
-#define AppVerName "Akko Hub V1.8.8"
+#define AppVerName "Akko Hub V1.8.9"
 #define AppExe "AKKOStudio.exe"
 
 [Setup]
@@ -21,7 +21,7 @@ DefaultGroupName={#AppName}
 AllowNoIcons=yes
 UsePreviousAppDir=yes
 OutputDir=Z:\·¢²¼Èí¼þ
-OutputBaseFilename=AkkoHubInstaller-V5.48-Win20261201
+OutputBaseFilename=AkkoHubInstaller-V5.49-Win20261212
 SetupIconFile=Akko.ico
 Compression=lzma
 SolidCompression=yes
@@ -56,8 +56,8 @@ Name: "Italian"; MessagesFile: "compiler:Languages\Italian.isl"
 Name: "vietnamese"; MessagesFile: "compiler:Languages\Vietnamese.isl"
 
 [Files]
-Source: bin\ByExe\*; DestDir: {app}\ByExe; Flags: recursesubdirs ignoreversion overwritereadonly
-Source: bin\JmExe\*; DestDir: {app}\JmExe; Flags: recursesubdirs ignoreversion overwritereadonly
+;Source: bin\ByExe\*; DestDir: {app}\ByExe; Flags: recursesubdirs ignoreversion overwritereadonly
+;Source: bin\JmExe\*; DestDir: {app}\JmExe; Flags: recursesubdirs ignoreversion overwritereadonly
 Source: bin\RyExe\*; DestDir: {app}\RyExe; Flags: recursesubdirs ignoreversion overwritereadonly
 Source: bin\WsExe\*; DestDir: {app}\WsExe; Flags: recursesubdirs ignoreversion overwritereadonly
 Source: bin\Main\*; DestDir: {app}; Flags: recursesubdirs ignoreversion overwritereadonly

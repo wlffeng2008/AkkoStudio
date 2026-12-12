@@ -8,7 +8,7 @@
 
 //#include <Windows.h>
 // 12345678
-static QString g_strVer("1.8.8");
+static QString g_strVer("1.8.9");
 
 QString currentVersion()
 {
@@ -45,7 +45,7 @@ FrameSystemInfo::FrameSystemInfo(QWidget *parent)
     ui->checkBox->setChecked(!regSet1.value("AkkoHub").toString().isEmpty());
 
     connect(ui->pushButtonOK,&QPushButton::clicked,this,[=]{
-        ModuleGeneralMasker *pTop = static_cast<ModuleGeneralMasker *>(this->parent());
+        auto pTop = static_cast<ModuleGeneralMasker *>(this->parent());
         pTop->setFlag(QDialog::Accepted);
         regSet1.remove("AkkoHub");
         if(ui->checkBox->isChecked())
@@ -58,7 +58,7 @@ FrameSystemInfo::FrameSystemInfo(QWidget *parent)
     });
 
     connect(ui->pushButtonClose,&QPushButton::clicked,this,[=]{
-        ModuleGeneralMasker *pTop = static_cast<ModuleGeneralMasker *>(this->parent());
+        auto pTop = static_cast<ModuleGeneralMasker *>(this->parent());
         pTop->setFlag(QDialog::Rejected);
         hide();
     });

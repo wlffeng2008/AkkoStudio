@@ -90,71 +90,12 @@ KeyboardButton::KeyboardButton(QWidget *parent):QPushButton(parent)
     QTimer::singleShot(300,this,[=]{ setTipText(); });
 }
 
-static QString strBasic(R"(
-    QPushButton {
-            color: black;
-            border: 1px solid #EAEAEA;
-            background-color: #FBFBFB;
-            border-radius:14px;
-            padding: 0px 0px;
-            outline: none;
-            font-weight: 600;
-            [==set==]
-        }
-
-    QPushButton:hover    { background-color: #D8D8D8; border: 1px solid #EAEAEA;}
-    QPushButton:pressed  { background-color: #D8D8D8; color: white; }
-    QPushButton:checked  { background-color: #3F3F3F; color: white; }
-    QPushButton:disabled { background-color: #EAEAEA; color: gray; }
-)");
-
-static QString strSetTip(R"(
-    QPushButton {
-            color: black;
-            border: 1px solid #D8BDFF;
-            background-color: #FAF7FF;
-            border-radius:14px;
-            padding: 0px 0px;
-            outline: none;
-            font-weight:600;
-            [==set==]
-        }
-
-    QPushButton:hover    { background-color: #D8D8D8; border: 1px solid #EAEAEA;}
-    QPushButton:pressed  { background-color: #D8D8D8; color: white; }
-    QPushButton:checked  { background-color: #D8BDFF; color: white; }
-    QPushButton:disabled { background-color: #EAEAEA; color: gray; }
-)");
-
-static QString strVolP(R"(
-    min-width:14px;
-    max-width:14px;
-    border-radius: 0px;
-    border-top-left-radius: 14px;
-    border-bottom-left-radius: 14px;
-)");
-
-static QString strVolM(R"(
-    min-width:14px;
-    max-width:14px;
-    border-radius: 0px;
-    border-top-right-radius: 14px;
-    border-bottom-right-radius: 14px;
-)");
-
-static QString strVolF(R"(
-    min-width:14px;
-    max-width:14px;
-    border-radius: 0px;
-)");
-
 bool KeyboardButton::hasTip()
 {
     return  (m_tip != nullptr);
 }
 
 static bool bRoundAudioButton = false;
-
 void KeyboardButton::setRoundButton(bool bSet)
 {
     bRoundAudioButton = bSet;
@@ -162,9 +103,67 @@ void KeyboardButton::setRoundButton(bool bSet)
 
 void KeyboardButton::setTipText(const QString&strText1,const QString&strText2)
 {
+    static QString strBasic(R"(
+        QPushButton {
+                color: black;
+                border: 1px solid #EAEAEA;
+                background-color: #FBFBFB;
+                border-radius:14px;
+                padding: 0px 0px;
+                outline: none;
+                font-weight: 600;
+                [==set==]
+            }
+
+        QPushButton:hover    { background-color: #D8D8D8; border: 1px solid #EAEAEA;}
+        QPushButton:pressed  { background-color: #D8D8D8; color: white; }
+        QPushButton:checked  { background-color: #3F3F3F; color: white; }
+        QPushButton:disabled { background-color: #EAEAEA; color: gray; }
+    )");
+
+    static QString strSetTip(R"(
+        QPushButton {
+                color: black;
+                border: 1px solid #D8BDFF;
+                background-color: #FAF7FF;
+                border-radius:14px;
+                padding: 0px 0px;
+                outline: none;
+                font-weight:600;
+                [==set==]
+            }
+
+        QPushButton:hover    { background-color: #D8D8D8; border: 1px solid #EAEAEA;}
+        QPushButton:pressed  { background-color: #D8D8D8; color: white; }
+        QPushButton:checked  { background-color: #D8BDFF; color: white; }
+        QPushButton:disabled { background-color: #EAEAEA; color: gray; }
+    )");
+
+    static QString strVolP(R"(
+        min-width:14px;
+        max-width:14px;
+        border-radius: 0px;
+        border-top-left-radius: 14px;
+        border-bottom-left-radius: 14px;
+    )");
+
+    static QString strVolM(R"(
+        min-width:14px;
+        max-width:14px;
+        border-radius: 0px;
+        border-top-right-radius: 14px;
+        border-bottom-right-radius: 14px;
+    )");
+
+    static QString strVolF(R"(
+        min-width:14px;
+        max-width:14px;
+        border-radius: 0px;
+    )");
+
     QString strStyle = strBasic;
-    QString strName=objectName();
-    QString strSet("");
+    QString strName = objectName();
+    QString strSet;
 
     if(bRoundAudioButton)
     {
@@ -198,30 +197,26 @@ bool KeyboardButton::event(QEvent *event)
     {
     case QEvent::Enter:
     {
-        if(m_tip)
-        {
-            if(m_firstShow)
-            {
-                m_tip->show();
-                m_tip->hide();
-                m_firstShow=false;
-            }
+        if(!m_tip) break;
 
-            QPoint pos = parentWidget()->mapToGlobal( mapToParent( QPoint(rect().center().x()-m_tip->width()/2-5,rect().top()-m_tip->height())));
-            m_tip->move(pos);
-            m_tip->updateGeometry();
-            m_tip->update() ;
-            m_tip->repaint() ;
+        if(m_firstShow)
+        {
             m_tip->show();
+            m_tip->hide();
+            m_firstShow=false;
         }
+
+        QPoint pos = parentWidget()->mapToGlobal( mapToParent( QPoint(rect().center().x()-m_tip->width()/2-5,rect().top()-m_tip->height())));
+        m_tip->move(pos);
+        m_tip->updateGeometry();
+        m_tip->update() ;
+        m_tip->repaint() ;
+        m_tip->show();
     }
         break;
 
     case QEvent::Leave:
-        if(m_tip)
-        {
-            m_tip->hide();
-        }
+        if(m_tip)  m_tip->hide();
         break;
 
     default:
@@ -320,15 +315,12 @@ void KeyboardButton::paintEvent(QPaintEvent *event)
     QFont font = painter.font();
     font.setBold(true);
     painter.setFont(font);
-    QString strTxt=text().trimmed().replace("&&","&");
-    if(objectName() == "pushButton_Hid082") strTxt="↑";
-    if(objectName() == "pushButton_Hid081") strTxt="↓";
-    if(objectName() == "pushButton_Hid080") strTxt="←";
-    if(objectName() == "pushButton_Hid079") strTxt="→";
-
-    //painter.drawRoundedRect(rect(),14,14);
-    //painter.setPen(Qt::black);
-    //painter.drawText(rect(),Qt::AlignCenter,strTxt);
+    QString strTxt = text().trimmed().replace("&&","&");
+    if(objectName() == "pushButton_Hid082") strTxt="▲";
+    if(objectName() == "pushButton_Hid081") strTxt="▼";
+    if(objectName() == "pushButton_Hid080") strTxt="◀";
+    if(objectName() == "pushButton_Hid079") strTxt="▶";
+    setText(strTxt);
 
     int nW = rect().width();
     int nH = rect().height();
@@ -342,18 +334,6 @@ void KeyboardButton::paintEvent(QPaintEvent *event)
         painter.drawText(rect(),Qt::AlignCenter,strTxt);
         return;
     }
-
-    /*if(m_showMtFlag)
-    {
-        painter.setBrush(Qt::NoBrush);
-        QPen mtPen(m_mtColor,1.2,Qt::SolidLine,Qt::RoundCap);
-        mtPen.setCosmetic(true);
-        painter.setPen(mtPen);
-        painter.fillRect(rect(), Qt::white);
-        painter.drawRoundedRect(rect(),14,14);
-        painter.drawText(rect(),Qt::AlignCenter,strTxt);
-        return;
-    }*/
 
     if(m_showFlag == 2)
     {

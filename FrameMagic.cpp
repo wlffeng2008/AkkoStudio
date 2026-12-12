@@ -75,7 +75,7 @@ FrameMagic::FrameMagic(QWidget *parent)
 
             ui->frameKeyboard->showMtFlag(false);
             float fMultiple = pCnn->getMultiple();
-            qDebug() << "pCnn->getMultiple:" <<fMultiple;
+            //qDebug() << "pCnn->getMultiple:" <<fMultiple;
 
             if(id == 0)
             {
@@ -105,6 +105,7 @@ FrameMagic::FrameMagic(QWidget *parent)
                     ui->frameKeyboard->setDeathZone(hid,top,btm);
                 }
             }
+
             if(id == 2)
             {
                 ui->frameKeyboard->showMtFlag(true);

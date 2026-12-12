@@ -100,51 +100,15 @@ FrameDeviceHolder::FrameDeviceHolder(QWidget *parent)
         T.exec();
     });
 
-    {
-        QString strStyle(R"(
-            QPushButton {
-                border-radius: 16px;
 
-                outline: none;
-                width: 80px;
-                height: 30px;
-
-                color: black;
-                border: 1px solid #ECECEC;
-                background: #ECECEC; }
-
-            QPushButton:checked {
-                color: white;
-                border: 1px solid #6329B6;
-                background: #6329B6; }
-            QPushButton:hover { border: 1px solid #6329B6; }
-            )");
-        ui->pushButtonLayer0->setStyleSheet(strStyle);
-        ui->pushButtonLayer1->setStyleSheet(strStyle);
-        ui->pushButtonLayer2->setStyleSheet(strStyle);
-        ui->pushButtonLayer3->setStyleSheet(strStyle);
-    }
-
-    connect(ui->buttonGroupLayer,&QButtonGroup::idClicked,this,[=](int clikedId){
-        qDebug() << "buttonGroupLayer" << clikedId;
-        switch (clikedId) {
-        case -2: pCnnt->setProfile(0); break;
-        case -3: pCnnt->setProfile(1); break;
-        case -4: pCnnt->setProfile(2); break;
-        case -5: pCnnt->setProfile(3); break;
-        default: break;
-        }
+    connect(ui->comboBoxProfile,&QComboBox::activated,this,[=](int index){
+        pCnnt->setProfile(index);
     });
 
     connect(pCnnt,&DialogDeviceConnect::onReadDone,this,[=]{
         pKS->reshowTip();
         qDebug() << "DialogDeviceConnect::onReadDone";
     });
-
-    ui->pushButtonLayer0->installEventFilter(this);
-    ui->pushButtonLayer1->installEventFilter(this);
-    ui->pushButtonLayer2->installEventFilter(this);
-    ui->pushButtonLayer3->installEventFilter(this);
 }
 
 FrameDeviceHolder::~FrameDeviceHolder()
@@ -162,10 +126,7 @@ void FrameDeviceHolder::setDevice(void *device,const QString&strImage,const QStr
 
 void FrameDeviceHolder::updateLayer(int layer)
 {
-    ui->pushButtonLayer0->setChecked(layer == 0);
-    ui->pushButtonLayer1->setChecked(layer == 1);
-    ui->pushButtonLayer2->setChecked(layer == 2);
-    ui->pushButtonLayer3->setChecked(layer == 3);
+    ui->comboBoxProfile->setCurrentIndex(layer);
 }
 
 void FrameDeviceHolder::updateBattery(void *device,const QString&battImg,const QString&typeImg,const QString&tip,const QString&qss)
@@ -235,11 +196,6 @@ bool FrameDeviceHolder::eventFilter(QObject *watch, QEvent *event)
                 break;
             }
         }
-
-        // if(watch == ui->pushButtonLayer0) updateLayer(0);
-        // if(watch == ui->pushButtonLayer1) updateLayer(1);
-        // if(watch == ui->pushButtonLayer2) updateLayer(2);
-        // if(watch == ui->pushButtonLayer3) updateLayer(3);
     }
 
     return QFrame::eventFilter(watch, event);

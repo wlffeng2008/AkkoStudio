@@ -1105,61 +1105,61 @@
 <context>
     <name>FrameDeviceHolder</name>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="444"/>
+        <location filename="FrameDeviceHolder.ui" line="431"/>
         <source>板载 1</source>
         <translation>Profil 1</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="480"/>
+        <location filename="FrameDeviceHolder.ui" line="436"/>
         <source>板载 2</source>
         <translation>Profil 2</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="513"/>
+        <location filename="FrameDeviceHolder.ui" line="441"/>
         <source>板载 3</source>
         <translation>Profil 3</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="546"/>
+        <location filename="FrameDeviceHolder.ui" line="446"/>
         <source>板载 4</source>
         <translation>Profil 4</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="592"/>
+        <location filename="FrameDeviceHolder.ui" line="481"/>
         <source>对码</source>
         <translation>Seznanitev</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="626"/>
+        <location filename="FrameDeviceHolder.ui" line="515"/>
         <source>恢复默认</source>
         <translation>Obnovi privzeto</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="660"/>
+        <location filename="FrameDeviceHolder.ui" line="549"/>
         <source>行程校准</source>
         <translation>kalibracija gibanja</translation>
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="105"/>
-        <location filename="FrameDeviceHolder.cpp" line="188"/>
+        <location filename="FrameDeviceHolder.cpp" line="149"/>
         <source>首页</source>
         <translation>naslovnica</translation>
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="136"/>
-        <location filename="FrameDeviceHolder.cpp" line="189"/>
+        <location filename="FrameDeviceHolder.cpp" line="150"/>
         <source>键盘设置</source>
         <translation>Nastavitve gumbov</translation>
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="167"/>
-        <location filename="FrameDeviceHolder.cpp" line="190"/>
+        <location filename="FrameDeviceHolder.cpp" line="151"/>
         <source>磁轴设置</source>
         <translation>Nastavitve magnetne osi</translation>
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="198"/>
-        <location filename="FrameDeviceHolder.cpp" line="192"/>
+        <location filename="FrameDeviceHolder.cpp" line="153"/>
         <source>宏设置</source>
         <translation>Nastavitve makra</translation>
     </message>
@@ -1170,22 +1170,22 @@
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="260"/>
-        <location filename="FrameDeviceHolder.cpp" line="193"/>
+        <location filename="FrameDeviceHolder.cpp" line="154"/>
         <source>关于</source>
         <translation>O nas</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.cpp" line="191"/>
+        <location filename="FrameDeviceHolder.cpp" line="152"/>
         <source>灯光设置</source>
         <translation>Nastavitve svetlobnih učinkov</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.cpp" line="194"/>
+        <location filename="FrameDeviceHolder.cpp" line="155"/>
         <source>用户</source>
         <translation>Uporabnik</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.cpp" line="195"/>
+        <location filename="FrameDeviceHolder.cpp" line="156"/>
         <source>返回</source>
         <translation>Nazaj</translation>
     </message>
@@ -1201,32 +1201,32 @@
 <context>
     <name>FrameKeySetting</name>
     <message>
-        <location filename="FrameKeySetting.cpp" line="77"/>
+        <location filename="FrameKeySetting.cpp" line="75"/>
         <source>Fn层按键设置</source>
         <translation>Nastavitve tipk Fn plasti</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="82"/>
+        <location filename="FrameKeySetting.cpp" line="80"/>
         <source>自定义按键</source>
         <translation>Prilagojene tipke</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="536"/>
+        <location filename="FrameKeySetting.cpp" line="535"/>
         <source>动态键程</source>
         <translation>Dinamična pot tipke</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="545"/>
+        <location filename="FrameKeySetting.cpp" line="544"/>
         <source>按住单击</source>
         <translation>MT: Pritisni / klik</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="552"/>
+        <location filename="FrameKeySetting.cpp" line="551"/>
         <source>切换开关</source>
         <translation>TGL: Preklopnik</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="618"/>
+        <location filename="FrameKeySetting.cpp" line="616"/>
         <source>系统按键</source>
         <translation>Sistemske tipke</translation>
     </message>
@@ -1345,47 +1345,47 @@
         <translation>SnapKey</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1224"/>
+        <location filename="FrameKeySetting.ui" line="1135"/>
         <source>绑定2个选定按键(分别从上面选择)，当两个按键被同时按下时，以最后按下的按键为准</source>
         <translation>Poveži dve izbrani tipki. Ko sta pritisnjeni hkrati, se upošteva zadnja pritisnjena tipka.</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1246"/>
+        <location filename="FrameKeySetting.ui" line="1243"/>
         <source>选择A键</source>
         <translation>Izberi tipko A</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1256"/>
+        <location filename="FrameKeySetting.ui" line="1253"/>
         <source>选择B键</source>
         <translation>Izberi tipko B</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1319"/>
+        <location filename="FrameKeySetting.ui" line="1318"/>
         <source>键盘回报率</source>
         <translation>Hitrost poročanja tipkovnice</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1371"/>
+        <location filename="FrameKeySetting.ui" line="1370"/>
         <source>2.4G关闭背光</source>
         <translation>Izključi osvetlitev v načinu 2.4G</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1423"/>
+        <location filename="FrameKeySetting.ui" line="1422"/>
         <source>蓝牙关闭背光</source>
         <translation>Izključi osvetlitev v načinu Bluetooth</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1481"/>
+        <location filename="FrameKeySetting.ui" line="1480"/>
         <source>2.4G深度睡眠时间</source>
         <translation>Čas globokega spanja (2.4G)</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1561"/>
+        <location filename="FrameKeySetting.ui" line="1560"/>
         <source>蓝牙深度睡眠时间</source>
         <translation>Čas globokega spanja (Bluetooth)</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1641"/>
+        <location filename="FrameKeySetting.ui" line="1640"/>
         <source>按键防抖等级设置</source>
         <translation>Nastavitev stopnje filtriranja tresenja tipk</translation>
     </message>
@@ -1680,19 +1680,19 @@
         <translation>Prilagojeno</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="286"/>
-        <location filename="FrameMagic.cpp" line="304"/>
+        <location filename="FrameMagic.cpp" line="287"/>
+        <location filename="FrameMagic.cpp" line="305"/>
         <source>已开启</source>
         <translation>Vklopljeno</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="286"/>
-        <location filename="FrameMagic.cpp" line="304"/>
+        <location filename="FrameMagic.cpp" line="287"/>
+        <location filename="FrameMagic.cpp" line="305"/>
         <source>已关闭</source>
         <translation>Izklopljeno</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="315"/>
+        <location filename="FrameMagic.cpp" line="316"/>
         <source>已选中按键的数量</source>
         <translation>Število izbranih tipk</translation>
     </message>
@@ -1846,12 +1846,12 @@
         <translation>Izmerjena vrednost</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="154"/>
+        <location filename="FrameMagic.cpp" line="155"/>
         <source>顶部死区</source>
         <translation>Zgornja mrtva cona</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="154"/>
+        <location filename="FrameMagic.cpp" line="155"/>
         <source>底部死区</source>
         <translation>Spodnja mrtva cona</translation>
     </message>
@@ -2012,7 +2012,7 @@
     </message>
     <message>
         <location filename="MainWindow.ui" line="335"/>
-        <location filename="MainWindow.cpp" line="1533"/>
+        <location filename="MainWindow.cpp" line="1536"/>
         <source>我的设备</source>
         <translation>Moje naprave</translation>
     </message>
@@ -2031,32 +2031,42 @@
         <translation> Izbira jezika</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="665"/>
+        <location filename="MainWindow.cpp" line="663"/>
         <source>正在读取数据，请耐心等候...</source>
         <translation>Branje podatkov, prosimo počakajte ...</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="670"/>
+        <location filename="MainWindow.cpp" line="668"/>
         <source>读取数据完成!</source>
         <translation>Branje končano!</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1536"/>
+        <location filename="MainWindow.cpp" line="915"/>
+        <source>温馨提示</source>
+        <translation>Obvestilo</translation>
+    </message>
+    <message>
+        <location filename="MainWindow.cpp" line="915"/>
+        <source>对不起，请使用网页版驱动！</source>
+        <translation>Oprostite, prosimo, uporabite spletno različico gonilnika!</translation>
+    </message>
+    <message>
+        <location filename="MainWindow.cpp" line="1539"/>
         <source>显示窗口</source>
         <translation>Pokaži okno</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1537"/>
+        <location filename="MainWindow.cpp" line="1540"/>
         <source>隐藏窗口</source>
         <translation>Skrij okno</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1538"/>
+        <location filename="MainWindow.cpp" line="1541"/>
         <source>退出程序</source>
         <translation>Zapri program</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1730"/>
+        <location filename="MainWindow.cpp" line="1733"/>
         <source>正在搜索设备</source>
         <translation>Iskanje naprave</translation>
     </message>
@@ -2065,18 +2075,18 @@
         <translation type="vanished">Vstavite napravo</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="857"/>
-        <location filename="MainWindow.cpp" line="1756"/>
+        <location filename="MainWindow.cpp" line="855"/>
+        <location filename="MainWindow.cpp" line="1759"/>
         <source>提示</source>
         <translation>Namig</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="857"/>
+        <location filename="MainWindow.cpp" line="855"/>
         <source>发现新版本，现在要立即更新吗？</source>
         <translation>Odkrita je nova različica, ali jo želite takoj posodobiti?</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1756"/>
+        <location filename="MainWindow.cpp" line="1759"/>
         <source>确定要退出 AKKO 驱动程序？</source>
         <translation>Ali ste prepričani, da želite zapreti gonilnik AKKO?</translation>
     </message>
@@ -3052,22 +3062,22 @@
         <translation>YDOWN</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="740"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="595"/>
         <source>宏设置</source>
         <translation>Nastavenia makra</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="747"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="602"/>
         <source>功能</source>
         <translation>Funkcia</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="755"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="610"/>
         <source>鼠标</source>
         <translation>Myš</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="765"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="620"/>
         <source>组合</source>
         <translation>Kombinácia</translation>
     </message>
@@ -3090,17 +3100,17 @@
         <translation>Zakázaná klávesa</translation>
     </message>
     <message>
-        <location filename="Module/ModuleKeyboard.cpp" line="533"/>
+        <location filename="Module/ModuleKeyboard.cpp" line="538"/>
         <source>清除设置</source>
         <translation>Vymazať nastavenia</translation>
     </message>
     <message>
-        <location filename="Module/ModuleKeyboard.cpp" line="533"/>
+        <location filename="Module/ModuleKeyboard.cpp" line="538"/>
         <source>禁用按键</source>
         <translation>Zakázať klávesu</translation>
     </message>
     <message>
-        <location filename="Module/ModuleKeyboard.cpp" line="559"/>
+        <location filename="Module/ModuleKeyboard.cpp" line="564"/>
         <source>取消禁用</source>
         <translation>Povoliť klávesu</translation>
     </message>

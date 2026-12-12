@@ -1106,61 +1106,61 @@
 <context>
     <name>FrameDeviceHolder</name>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="444"/>
+        <location filename="FrameDeviceHolder.ui" line="431"/>
         <source>板载 1</source>
         <translation>โปรไฟล์ 1</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="480"/>
+        <location filename="FrameDeviceHolder.ui" line="436"/>
         <source>板载 2</source>
         <translation>โปรไฟล์ 2</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="513"/>
+        <location filename="FrameDeviceHolder.ui" line="441"/>
         <source>板载 3</source>
         <translation>โปรไฟล์ 3</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="546"/>
+        <location filename="FrameDeviceHolder.ui" line="446"/>
         <source>板载 4</source>
         <translation>โปรไฟล์ 4</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="592"/>
+        <location filename="FrameDeviceHolder.ui" line="481"/>
         <source>对码</source>
         <translation>จับคู่สัญญาณ</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="626"/>
+        <location filename="FrameDeviceHolder.ui" line="515"/>
         <source>恢复默认</source>
         <translation>คืนค่าเป็นค่าเริ่มต้น</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.ui" line="660"/>
+        <location filename="FrameDeviceHolder.ui" line="549"/>
         <source>行程校准</source>
         <translation>การปรับเทียบการเดินทาง</translation>
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="105"/>
-        <location filename="FrameDeviceHolder.cpp" line="188"/>
+        <location filename="FrameDeviceHolder.cpp" line="149"/>
         <source>首页</source>
         <translation>หน้าแรก</translation>
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="136"/>
-        <location filename="FrameDeviceHolder.cpp" line="189"/>
+        <location filename="FrameDeviceHolder.cpp" line="150"/>
         <source>键盘设置</source>
         <translation>การตั้งค่าปุ่ม</translation>
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="167"/>
-        <location filename="FrameDeviceHolder.cpp" line="190"/>
+        <location filename="FrameDeviceHolder.cpp" line="151"/>
         <source>磁轴设置</source>
         <translation>การตั้งค่าแกนแม่เหล็ก</translation>
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="198"/>
-        <location filename="FrameDeviceHolder.cpp" line="192"/>
+        <location filename="FrameDeviceHolder.cpp" line="153"/>
         <source>宏设置</source>
         <translation>การตั้งค่ามาโคร</translation>
     </message>
@@ -1171,22 +1171,22 @@
     </message>
     <message>
         <location filename="FrameDeviceHolder.ui" line="260"/>
-        <location filename="FrameDeviceHolder.cpp" line="193"/>
+        <location filename="FrameDeviceHolder.cpp" line="154"/>
         <source>关于</source>
         <translation>เกี่ยวกับ</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.cpp" line="191"/>
+        <location filename="FrameDeviceHolder.cpp" line="152"/>
         <source>灯光设置</source>
         <translation>การตั้งค่าไฟ</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.cpp" line="194"/>
+        <location filename="FrameDeviceHolder.cpp" line="155"/>
         <source>用户</source>
         <translation>ผู้ใช้</translation>
     </message>
     <message>
-        <location filename="FrameDeviceHolder.cpp" line="195"/>
+        <location filename="FrameDeviceHolder.cpp" line="156"/>
         <source>返回</source>
         <translation>ย้อนกลับ</translation>
     </message>
@@ -1202,32 +1202,32 @@
 <context>
     <name>FrameKeySetting</name>
     <message>
-        <location filename="FrameKeySetting.cpp" line="77"/>
+        <location filename="FrameKeySetting.cpp" line="75"/>
         <source>Fn层按键设置</source>
         <translation>การตั้งค่าปุ่มชั้น Fn</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="82"/>
+        <location filename="FrameKeySetting.cpp" line="80"/>
         <source>自定义按键</source>
         <translation>ปุ่มกำหนดเอง</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="536"/>
+        <location filename="FrameKeySetting.cpp" line="535"/>
         <source>动态键程</source>
         <translation>ระยะกดแบบไดนามิก</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="545"/>
+        <location filename="FrameKeySetting.cpp" line="544"/>
         <source>按住单击</source>
         <translation>กดค้าง / กดครั้งเดียว</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="552"/>
+        <location filename="FrameKeySetting.cpp" line="551"/>
         <source>切换开关</source>
         <translation>สลับเปิดปิด</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.cpp" line="618"/>
+        <location filename="FrameKeySetting.cpp" line="616"/>
         <source>系统按键</source>
         <translation>ปุ่มระบบ</translation>
     </message>
@@ -1346,47 +1346,47 @@
         <translation>SnapKey</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1224"/>
+        <location filename="FrameKeySetting.ui" line="1135"/>
         <source>绑定2个选定按键(分别从上面选择)，当两个按键被同时按下时，以最后按下的按键为准</source>
         <translation>ผูกปุ่มที่เลือกไว้ 2 ปุ่ม (เลือกจากด้านบน) เมื่อกดทั้งสองปุ่มพร้อมกัน จะใช้ปุ่มที่กดทีหลังเป็นหลัก</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1246"/>
+        <location filename="FrameKeySetting.ui" line="1243"/>
         <source>选择A键</source>
         <translation>เลือกปุ่ม A</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1256"/>
+        <location filename="FrameKeySetting.ui" line="1253"/>
         <source>选择B键</source>
         <translation>เลือกปุ่ม B</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1319"/>
+        <location filename="FrameKeySetting.ui" line="1318"/>
         <source>键盘回报率</source>
         <translation>อัตราการรีพอร์ตคีย์บอร์ด</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1371"/>
+        <location filename="FrameKeySetting.ui" line="1370"/>
         <source>2.4G关闭背光</source>
         <translation>ปิดไฟแบ็คไลท์ (2.4G)</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1423"/>
+        <location filename="FrameKeySetting.ui" line="1422"/>
         <source>蓝牙关闭背光</source>
         <translation>ปิดไฟแบ็คไลท์ (บลูทูธ)</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1481"/>
+        <location filename="FrameKeySetting.ui" line="1480"/>
         <source>2.4G深度睡眠时间</source>
         <translation>เวลาเข้าสู่โหมดสลีปลึก (2.4G)</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1561"/>
+        <location filename="FrameKeySetting.ui" line="1560"/>
         <source>蓝牙深度睡眠时间</source>
         <translation>เวลาเข้าสู่โหมดสลีปลึก (บลูทูธ)</translation>
     </message>
     <message>
-        <location filename="FrameKeySetting.ui" line="1641"/>
+        <location filename="FrameKeySetting.ui" line="1640"/>
         <source>按键防抖等级设置</source>
         <translation>การตั้งค่าระดับป้องกันการสั่นของปุ่ม</translation>
     </message>
@@ -1688,19 +1688,19 @@
         <translation>矮磁轴</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="286"/>
-        <location filename="FrameMagic.cpp" line="304"/>
+        <location filename="FrameMagic.cpp" line="287"/>
+        <location filename="FrameMagic.cpp" line="305"/>
         <source>已开启</source>
         <translation>เปิดใช้งาน</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="286"/>
-        <location filename="FrameMagic.cpp" line="304"/>
+        <location filename="FrameMagic.cpp" line="287"/>
+        <location filename="FrameMagic.cpp" line="305"/>
         <source>已关闭</source>
         <translation>ปิดใช้งาน</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="315"/>
+        <location filename="FrameMagic.cpp" line="316"/>
         <source>已选中按键的数量</source>
         <translation>จำนวนปุ่มที่เลือก</translation>
     </message>
@@ -1848,12 +1848,12 @@
         <translation>ค่าที่อ่านได้</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="154"/>
+        <location filename="FrameMagic.cpp" line="155"/>
         <source>顶部死区</source>
         <translation>เดดโซนด้านบน</translation>
     </message>
     <message>
-        <location filename="FrameMagic.cpp" line="154"/>
+        <location filename="FrameMagic.cpp" line="155"/>
         <source>底部死区</source>
         <translation>เดดโซนด้านล่าง</translation>
     </message>
@@ -2010,7 +2010,7 @@
     </message>
     <message>
         <location filename="MainWindow.ui" line="335"/>
-        <location filename="MainWindow.cpp" line="1533"/>
+        <location filename="MainWindow.cpp" line="1536"/>
         <source>我的设备</source>
         <translation>อุปกรณ์ของฉัน</translation>
     </message>
@@ -2025,48 +2025,58 @@
         <translation> เลือกภาษา</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="665"/>
+        <location filename="MainWindow.cpp" line="663"/>
         <source>正在读取数据，请耐心等候...</source>
         <translation>กำลังอ่านข้อมูล กรุณารอสักครู่...</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="670"/>
+        <location filename="MainWindow.cpp" line="668"/>
         <source>读取数据完成!</source>
         <translation>อ่านข้อมูลเสร็จแล้ว!</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1536"/>
+        <location filename="MainWindow.cpp" line="915"/>
+        <source>温馨提示</source>
+        <translation>แจ้งเตือน</translation>
+    </message>
+    <message>
+        <location filename="MainWindow.cpp" line="915"/>
+        <source>对不起，请使用网页版驱动！</source>
+        <translation>ขออภัย กรุณาใช้ไดรเวอร์เวอร์ชันเว็บ!</translation>
+    </message>
+    <message>
+        <location filename="MainWindow.cpp" line="1539"/>
         <source>显示窗口</source>
         <translation>แสดงหน้าต่าง</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1537"/>
+        <location filename="MainWindow.cpp" line="1540"/>
         <source>隐藏窗口</source>
         <translation>ซ่อนหน้าต่าง</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1538"/>
+        <location filename="MainWindow.cpp" line="1541"/>
         <source>退出程序</source>
         <translation>ออกจากโปรแกรม</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1730"/>
+        <location filename="MainWindow.cpp" line="1733"/>
         <source>正在搜索设备</source>
         <translation>กำลังค้นหาอุปกรณ์</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="857"/>
-        <location filename="MainWindow.cpp" line="1756"/>
+        <location filename="MainWindow.cpp" line="855"/>
+        <location filename="MainWindow.cpp" line="1759"/>
         <source>提示</source>
         <translation>คำใบ้</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="857"/>
+        <location filename="MainWindow.cpp" line="855"/>
         <source>发现新版本，现在要立即更新吗？</source>
         <translation>พบเวอร์ชันใหม่ ต้องการอัปเดตตอนนี้เลยไหม?</translation>
     </message>
     <message>
-        <location filename="MainWindow.cpp" line="1756"/>
+        <location filename="MainWindow.cpp" line="1759"/>
         <source>确定要退出 AKKO 驱动程序？</source>
         <translation>คุณแน่ใจหรือไม่ว่าต้องการออกจากไดรเวอร์ AKKO?</translation>
     </message>
@@ -3038,22 +3048,22 @@
         <translation>YDOWN</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="740"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="595"/>
         <source>宏设置</source>
         <translation>การตั้งค่ามาโคร</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="747"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="602"/>
         <source>功能</source>
         <translation>ฟังก์ชัน</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="755"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="610"/>
         <source>鼠标</source>
         <translation>เมาส์</translation>
     </message>
     <message>
-        <location filename="Module/ModuleGenKeymapping.cpp" line="765"/>
+        <location filename="Module/ModuleGenKeymapping.cpp" line="620"/>
         <source>组合</source>
         <translation>ปุ่มผสม</translation>
     </message>
@@ -3076,17 +3086,17 @@
         <translation>ปุ่มที่ปิดใช้งาน</translation>
     </message>
     <message>
-        <location filename="Module/ModuleKeyboard.cpp" line="533"/>
+        <location filename="Module/ModuleKeyboard.cpp" line="538"/>
         <source>清除设置</source>
         <translation>ล้างการตั้งค่า</translation>
     </message>
     <message>
-        <location filename="Module/ModuleKeyboard.cpp" line="533"/>
+        <location filename="Module/ModuleKeyboard.cpp" line="538"/>
         <source>禁用按键</source>
         <translation>ปิดใช้งานปุ่ม</translation>
     </message>
     <message>
-        <location filename="Module/ModuleKeyboard.cpp" line="559"/>
+        <location filename="Module/ModuleKeyboard.cpp" line="564"/>
         <source>取消禁用</source>
         <translation>ยกเลิกการปิดใช้งาน</translation>
     </message>
