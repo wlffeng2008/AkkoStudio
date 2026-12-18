@@ -32,6 +32,7 @@ public:
     quint16 VID;
     quint16 PID;
     quint64 driverId;
+    quint32 extrasId;
     quint8 deeviceType; //0 KB, 1 Mouse, 2 HP
     quint8 creator;
     quint8 connectType;
@@ -140,7 +141,7 @@ public:
     QTranslator *m_pMainTrB = nullptr;
 
     void enumDevice();
-    void addDevice(quint16 VID, quint16 PID, quint64 driverId, const QString&path1, const QString&path2, int connectType, int creator);
+    void addDevice(quint16 VID, quint16 PID, quint64 driverId, const QString&path1, const QString&path2, int connectType, int creator,int extrasId=0);
 
 protected:
     void changeEvent(QEvent *pEvt) final;

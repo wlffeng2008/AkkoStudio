@@ -246,7 +246,7 @@ public:
 
     void updateName(const QString&name);
     void updateImage(const QString&image);
-    void startConnect();
+    void startConnect(int index);
 
     void changeName();
 
@@ -273,6 +273,8 @@ private:
     bool m_dragging = false;
     QPixmap m_devImage;
     QString m_devName;
+
+    int m_currentIndex = 0;
 
     int m_nowAngle= 0;
     int m_pressDf = 0;

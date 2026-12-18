@@ -925,7 +925,7 @@ void MainWindow::addToHub(DeviceEnumInfo *pDevInfo, int index)
             //ui->stackedWidget->setCurrentIndex(3);
             //ui->frameMouse->updateName(dev->strName);
 
-            m_pMouse->startConnect();
+            m_pMouse->startConnect(dev->extrasId);
             m_pMouse->updateName(dev->strName);
             m_pMouse->updateImage(dev->strImage);
             this->hide();
@@ -1073,7 +1073,7 @@ void MainWindow::addToHub(DeviceEnumInfo *pDevInfo, int index)
     });
 }
 
-void MainWindow::addDevice(quint16 VID, quint16 PID, quint64 driverId, const QString &path1, const QString &path2, int connectType, int creator)
+void MainWindow::addDevice(quint16 VID, quint16 PID, quint64 driverId, const QString &path1, const QString &path2, int connectType, int creator, int extrasId)
 {
     quint16 connect = connectType;
     QString strName ;
@@ -1123,6 +1123,7 @@ void MainWindow::addDevice(quint16 VID, quint16 PID, quint64 driverId, const QSt
     pDev->lastTime = time(nullptr);
     pDev->VID = VID;
     pDev->PID = PID;
+    pDev->extrasId = extrasId;
 
     m_tmp.append(pDev);
 
@@ -1186,6 +1187,7 @@ void MainWindow::enumDevice()
     QString path1,path2;
 
     {
+        int extrasId = 0;
         hid_device_info *pRoot = hid_enumerate(0, 0);
         hid_device_info *pEDev = pRoot;
         while (pEDev)
@@ -1275,20 +1277,22 @@ void MainWindow::enumDevice()
                     do
                     {
                         hid_send_feature_report(pDev, cmd, 65);
-                        QThread::msleep(150);
+                        QThread::msleep(200);
                         nlen = hid_get_feature_report(pDev, buf, 65);
                         if(buf[1] == 0x8F)
                         {
-                            if(nlen>0)
+                            if(nlen > 0)
                             {
                                 data = QByteArray((char *)buf + 1, nlen - 1);
                                 devId = *(quint32 *)(data.data() + 1);
                             }
-                            if(nTryCount++ >= 5) break;
                             if(devId > 0) break;
                         }
 
-                        QThread::msleep(50);
+                        nTryCount++;
+                        if(nTryCount > 5) break;
+
+                        QThread::msleep(200);
                     }while(true);
 
                     if(devId == 0 || devId > 10000)
@@ -1453,10 +1457,14 @@ void MainWindow::enumDevice()
                 allPaths.push_back(PATH);
             }
 
-            if(UPG == 0xFF70 && USA == 0x0071 && 0x38EE == VID && (PID == 0x0021 || PID == 0x0022 || PID == 0x0047 || PID == 0x0048))
+            if(0x38EE == VID && (PID == 0x0021 || PID == 0x0022 || PID == 0x0047 || PID == 0x0048 || PID == 0x0043))
             {
-                addDevice(VID,PID,80,"null",PATH,0,5);
-                allPaths.push_back(PATH);
+                // qDebug()<< QString::asprintf("0x%04X,0x%04X",UPG,USA) << PATH ;
+                if(UPG == 0xFFA8 /*&& USA == 0x0071*/)
+                {
+                    addDevice(VID,PID,80,"null",PATH,0,5,extrasId++);
+                    allPaths.push_back(PATH);
+                }
             }
         }
         if(pRoot) hid_free_enumeration(pRoot);

@@ -522,7 +522,7 @@ void DialogMouse::saveLoadMacroContent(int macroId, QList<macroItem*>&macroConte
     m_loading = false;
 }
 
-void DialogMouse::startConnect()
+void DialogMouse::startConnect(int index)
 {
     serviceDevice = InfortechDevice::getInstance();
     serviceDevice->openLog(false);
@@ -530,6 +530,7 @@ void DialogMouse::startConnect()
     std::vector<InfortechDef::DeviceItem> allDevices = {
         { 0x38EE, 0x0021, 0, 0, 0 },
         { 0x38EE, 0x0022, 0, 0, 0 },
+        { 0x38EE, 0x0043, 0, 0, 0 },
         { 0x38EE, 0x0047, 0, 0, 0 },
         { 0x38EE, 0x0048, 0, 0, 0 }
     };
@@ -542,11 +543,12 @@ void DialogMouse::startConnect()
 
     if(deviceSet.size())
     {
-        connected = serviceDevice->connectDevice(deviceSet[0]);
+        connected = serviceDevice->connectDevice(deviceSet[index]);
         serviceDevice->initDevice();
         getAllCfg();
-        ui->pushButtonMain3->setVisible((deviceSet[0].productId == 0x22));
+        ui->pushButtonMain3->setVisible((deviceSet[index].productId == 0x22));
     }
+    m_currentIndex = index;
 
     QTimer *pMonitorTM = new QTimer(this);
     pMonitorTM->start(500);
@@ -590,7 +592,7 @@ DialogMouse::DialogMouse(QWidget *parent)
     ui->pushButton_1733->hide();
 
     {
-        startConnect();
+        startConnect(0);
     }
 
     ui->stackedWidget->setCurrentIndex(0);
@@ -639,7 +641,7 @@ DialogMouse::DialogMouse(QWidget *parent)
         pHBox1->addWidget(btnStop);
         connect(btnStop,&QPushButton::clicked,this,[=]{
             qDebug() << "record ending ......";
-            ModuleGeneralMasker *pTop = static_cast<ModuleGeneralMasker *>(pMacroRecord->parent());
+            auto pTop = static_cast<ModuleGeneralMasker *>(pMacroRecord->parent());
             pTop->setFlag(QDialog::Accepted);
             pMacroRecord->hide();
         });
@@ -1211,7 +1213,7 @@ DialogMouse::DialogMouse(QWidget *parent)
                 fwUpdating= false;
                 connected = false;
                 pFwDlg->hide();
-                startConnect();
+                startConnect(m_currentIndex);
                 return;
             }
 
@@ -1424,7 +1426,7 @@ DialogMouse::DialogMouse(QWidget *parent)
                 updateButtonInfo();
             });
 
-            serviceDevice->setMacroKeyInf(keyId, macroKeyData, true);
+            serviceDevice->setMacroKeyInf(keyId, macroKeyData);
             EasyToast::information(tr("宏 设置成功！"));
         });
 
@@ -1877,7 +1879,7 @@ DialogMouse::DialogMouse(QWidget *parent)
         if(QMessageBox::question(this,tr("提示"),tr("确定要恢复出厂设置吗？")) == QMessageBox::Yes)
         {
             serviceDevice->restoreDefaultConfig();
-            QTimer::singleShot(2000,this,[=]{ startConnect(); });
+            QTimer::singleShot(2000,this,[=]{ startConnect(m_currentIndex); });
         }
     });
 
@@ -2813,16 +2815,16 @@ const KeyMap KEYBOARD_MAP[] = {
     {0x1B, 27,0x58, 88,1024,   0,   0,   0,"X"},
     {0x1C, 28,0x59, 89,1025,   0,   0,   0,"Y"},
     {0x1D, 29,0x5A, 90,1026,   0,   0,   0,"Z"},
-    {0x1E, 30,0x30, 48,1310,   0,   0,   0,"0"},
-    {0x1F, 31,0x31, 49,1301,   0,   0,   0,"1"},
-    {0x20, 32,0x32, 50,1302,   0,   0,   0,"2"},
-    {0x21, 33,0x33, 51,1303,   0,   0,   0,"3"},
-    {0x22, 34,0x34, 52,1304,   0,   0,   0,"4"},
-    {0x23, 35,0x35, 53,1305,   0,   0,   0,"5"},
-    {0x24, 36,0x36, 54,1306,   0,   0,   0,"6"},
-    {0x25, 37,0x37, 55,1307,   0,   0,   0,"7"},
-    {0x26, 38,0x38, 56,1308,   0,   0,   0,"8"},
-    {0x27, 39,0x39, 57,1309,   0,   0,   0,"9"},
+    {0x1E, 30,0x30, 48,1110,   0,   0,   0,"0"},
+    {0x1F, 31,0x31, 49,1101,   0,   0,   0,"1"},
+    {0x20, 32,0x32, 50,1102,   0,   0,   0,"2"},
+    {0x21, 33,0x33, 51,1103,   0,   0,   0,"3"},
+    {0x22, 34,0x34, 52,1104,   0,   0,   0,"4"},
+    {0x23, 35,0x35, 53,1105,   0,   0,   0,"5"},
+    {0x24, 36,0x36, 54,1106,   0,   0,   0,"6"},
+    {0x25, 37,0x37, 55,1107,   0,   0,   0,"7"},
+    {0x26, 38,0x38, 56,1108,   0,   0,   0,"8"},
+    {0x27, 39,0x39, 57,1109,   0,   0,   0,"9"},
     {0x29, 41,0x1B, 27,1502,   0,   0,   0,"ESC"},
     {0x28, 40,0x0D, 13,1501,   0,   0,   0,"Enter"},
     {0x2A, 42,0x08,  8,1503,   0,   0,   0,"Backspace"},

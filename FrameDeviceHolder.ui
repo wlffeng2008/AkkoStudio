@@ -413,6 +413,53 @@
          </spacer>
         </item>
         <item>
+         <widget class="QComboBox" name="comboBoxProfile">
+          <property name="minimumSize">
+           <size>
+            <width>120</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>240</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="font">
+           <font>
+            <pointsize>12</pointsize>
+           </font>
+          </property>
+          <property name="maxCount">
+           <number>20</number>
+          </property>
+          <property name="sizeAdjustPolicy">
+           <enum>QComboBox::SizeAdjustPolicy::AdjustToContents</enum>
+          </property>
+          <item>
+           <property name="text">
+            <string>板载 1</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>板载 2</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>板载 3</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>板载 4</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+        <item>
          <widget class="QFrame" name="horizontalFrame">
           <property name="focusPolicy">
            <enum>Qt::FocusPolicy::StrongFocus</enum>
@@ -424,43 +471,6 @@
            <property name="rightMargin">
             <number>1</number>
            </property>
-           <item>
-            <widget class="QComboBox" name="comboBoxProfile">
-             <item>
-              <property name="text">
-               <string>板载 1</string>
-              </property>
-             </item>
-             <item>
-              <property name="text">
-               <string>板载 2</string>
-              </property>
-             </item>
-             <item>
-              <property name="text">
-               <string>板载 3</string>
-              </property>
-             </item>
-             <item>
-              <property name="text">
-               <string>板载 4</string>
-              </property>
-             </item>
-            </widget>
-           </item>
-           <item>
-            <spacer name="horizontalSpacer2">
-             <property name="orientation">
-              <enum>Qt::Orientation::Horizontal</enum>
-             </property>
-             <property name="sizeHint" stdset="0">
-              <size>
-               <width>40</width>
-               <height>20</height>
-              </size>
-             </property>
-            </spacer>
-           </item>
            <item>
             <widget class="QPushButton" name="pushButtonPairing">
              <property name="font">
@@ -620,7 +630,4 @@
   <include location="res.qrc"/>
  </resources>
  <connections/>
- <buttongroups>
-  <buttongroup name="buttonGroupLayer"/>
- </buttongroups>
 </ui>

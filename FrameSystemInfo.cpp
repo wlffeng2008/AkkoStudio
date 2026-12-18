@@ -7,8 +7,8 @@
 #include <QDesktopServices>
 
 //#include <Windows.h>
-// 12345678
-static QString g_strVer("1.8.9");
+// 123456789
+static QString g_strVer("5.51");
 
 QString currentVersion()
 {

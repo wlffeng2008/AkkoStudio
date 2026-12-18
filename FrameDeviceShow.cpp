@@ -210,8 +210,8 @@ void FrameDeviceShow::setDevieInfo(DeviceEnumInfo *pDI)
     if(pDI->creator == 5)
     {
         auto serviceDevice = InfortechDevice::getInstance();
-        auto extraCfg = serviceDevice->getMouseExtraInfo();
-        if (extraCfg != nullptr)
+        auto extraCfg = serviceDevice->getMouseExtraInfo(pDI->strPath2.toStdString().c_str());
+        if (extraCfg)
         {
             pDI->strName = "疾风TAN7 Ultra";
             if(extraCfg->mousePid == 0x48) pDI->strName = "空影TAN8 Ultra";
@@ -219,7 +219,7 @@ void FrameDeviceShow::setDevieInfo(DeviceEnumInfo *pDI)
         }
     }
 
-    // ui->labelDeviceName->setText(pDI->strName);
+    ui->labelDeviceName->setText(pDI->strName);
 
     QString strRoot = QApplication::applicationDirPath() + "/images/";
     QString strImg  = QString("%1.png").arg(pDI->strName);

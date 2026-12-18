@@ -65,6 +65,7 @@ namespace InfortechDef {
 		fwUpgradeFailed,		// 固件升级失败
 		fwUpgradeProgress,		// 固件升级进度
 		fwUpgradeSucceed,		// 固件升级完成
+		SetReceiverWallpaper,	// 接收器壁纸进度
 		DpiChange,				// dpi 挡位切换
 		RateChange,				// 轮询率切换
 		ConfChange,				// 配置文件切换
@@ -72,7 +73,8 @@ namespace InfortechDef {
 		ConnectStateChange,		// 接收器与鼠标连接状态改变
 		TriggerPosChange,		// 触觉行程上报
 		CalibrateChange,		// 触觉行程校准上报
-		SetReceiverWallpaper	// 接收器壁纸进度
+		MouseAmbientChange,		// 鼠标氛围灯上报
+		DgAmbientChange,		// 接收器氛围灯上报
 	};
 
 	class MouseRptInf {
@@ -117,6 +119,16 @@ namespace InfortechDef {
 		{
 			uint8_t mouseKeyValue;
 		};
+		// 鼠标氛围灯上报
+		struct MouseAmbientRpt
+		{
+			uint8_t mouseAmbientEffect;
+		};
+		// 接收器氛围灯上报
+		struct DgAmbientRpt
+		{
+			uint8_t dgAmbientEffect;
+		};
 		// 升级进度
 		struct FwUpProgress
 		{
@@ -136,6 +148,8 @@ namespace InfortechDef {
 		virtual std::unique_ptr<ConnectStateRpt> getConnectStateRptInf();		// 接收器与鼠标连接状态改变
 		virtual std::unique_ptr<TriggerRpt> getTriggerRptInf();					// 触觉行程上报
 		virtual std::unique_ptr<CalibrateRpt> getCalibrateRptInf();				// 触觉行程校准上报
+		virtual std::unique_ptr<MouseAmbientRpt> getMouseAmbientRptInf();		// 鼠标氛围灯上报
+		virtual std::unique_ptr<DgAmbientRpt> getDgAmbientRptInf();				// 鼠标氛围灯上报
 		virtual std::unique_ptr<FwUpProgress> getFwUpProgress();				// 升级进度
 		virtual std::unique_ptr<WpProgress> getWpProgress();					// 壁纸设置进度
 	};
@@ -161,7 +175,7 @@ namespace InfortechDef {
 		std::string getMouseFwVerStr();
 	};
 
-	// 额外配置信息
+	// 鼠标额外信息
 	struct ExtCfgInfo {
 		uint16_t mouseVid;								    // 鼠标VID，如：0x1A86
 		uint16_t mousePid;								    // 鼠标PID，如：0x1100
@@ -170,9 +184,20 @@ namespace InfortechDef {
 		uint16_t dpiStep;									// DPI 步进，例如：50
 		uint16_t maxRpt;								    // 传感支持的最大上报率，如：8000
 		bool isSupportBleBtn;							    // 当前设备是否支持设置蓝牙通道切换按键
+		uint8_t isSupportAnyStop;							// 当前设备是否支持：宏按任意键停止
 		std::unordered_set<uint32_t> indAxisBtns;		    // 支持电感轴的鼠标按钮列表，例如：[1701, 1702]
 		std::unordered_set<uint32_t> silenceHeightRange;    // 静默高度支持的设定值列表，例如：[700, 1000, 2000]，单位(um)
 		std::unordered_set<uint32_t> allMacroTypes;			// 当前设备支持的所有宏类型，例如：[0, 1, 2, 3, 4]
+	};
+
+	// 接收器额外信息
+	struct DgExtInfo {
+		uint16_t mouseVid;								    // 鼠标VID，如：0x1A86
+		uint16_t mousePid;								    // 鼠标PID，如：0x1100
+		std::array<uint8_t, 2> mouseFwVer;					// 鼠标固件版本，[次版本号，主版本号]
+		bool isSupportWallpaper;							// 是否支持壁纸功能
+
+		std::string getMouseFwVerStr();
 	};
 
 	// 基础按键
@@ -214,6 +239,11 @@ namespace InfortechDef {
 		uint8_t cycleNumber;					// 宏循环次数
 		std::vector<MacroItem> data;			// 宏数据
 	};
+	struct MacroKeyData {
+		MacroType macroType;					// 宏循环类型
+		uint8_t cycleNumber;					// 宏循环次数
+		std::vector<MacroItem> data;			// 宏数据
+	};
 
 	// 鼠标键配置
 	class MouseKeyInf {
@@ -239,12 +269,12 @@ namespace InfortechDef {
 		std::unique_ptr<MouseKeyInf> cfg;						// 按键配置
 	};
 	// 所有鼠标按键配置
-	typedef std::vector<MouseBtnInf> AllBtnCfg;					// 配置数据
+	typedef std::vector<MouseBtnInf> AllBtnCfg;		// 配置数据
 
 	// DPI 配置结构
 	struct DpiItem {
-		uint32_t xDpi;							// 水平方向 DPI
-		uint32_t yDpi;							// 竖直方向 DPI
+		uint16_t xDpi;							// 水平方向 DPI
+		uint16_t yDpi;							// 竖直方向 DPI
 		std::string color;						// DPI 挡位颜色：R:[0],G:[1],B:[2]
 	};
 	struct DpiStruct
@@ -252,7 +282,18 @@ namespace InfortechDef {
 		uint8_t curDpiId;						// 当前 DPI 挡位
 		std::vector<DpiItem> data;				// DPI 数据
 	};
-	
+
+	// 接收器配置信息
+	enum class ScreenContent : uint8_t {
+		UnSupport = 0,		// 不支持
+		DpiReport = 1,		// DPI和回报率
+		btnActLevel = 2,	// 左右按键触发等级
+		CustomText = 3		// 自定义文字
+	};
+	struct DgCfg {
+		ScreenContent screenContent;
+	};
+
 	// 鼠标配置信息
 	struct MouseCfg {
 		uint32_t reportRate;					// 轮询率（Hz）

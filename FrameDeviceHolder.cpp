@@ -100,7 +100,7 @@ FrameDeviceHolder::FrameDeviceHolder(QWidget *parent)
         T.exec();
     });
 
-
+    ui->comboBoxProfile->setSizeAdjustPolicy(QComboBox::AdjustToContents);
     connect(ui->comboBoxProfile,&QComboBox::activated,this,[=](int index){
         pCnnt->setProfile(index);
     });

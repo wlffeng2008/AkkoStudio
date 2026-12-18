@@ -56,20 +56,32 @@ public:
 	std::string getDongleVersion();
 	// 获取设备完整信息，包含 MAC 地址、固件版本、电池状态等核心数据
 	std::unique_ptr<InfortechDef::DevInf> getDeviceInf();
+
+
+	// 获取接收器配置信息（屏幕显示内容等）
+	std::unique_ptr<InfortechDef::DgCfg> getDgCfg(bool isInit = false);
 	// 获取鼠标配置信息（DPI、轮询率、休眠时间等）
 	std::unique_ptr<InfortechDef::MouseCfg> getMouseCfg();
-	// 查询鼠标额外配置，devicePath：设备路径，非空时自动连接设备并获取信息
+
+
+	// 获取接收器额外信息
+	std::unique_ptr<InfortechDef::DgExtInfo> getDgExtraInfo();
+	// 查询鼠标额外信息，devicePath：设备路径，非空时自动连接设备并获取信息
 	std::unique_ptr<InfortechDef::ExtCfgInfo> getMouseExtraInfo(const std::string& devicePath = "");
+
+
+	// 获取当前可用灯珠数
+	uint32_t getCurLedNum(bool isInit = false);
+	// 获取接收器氛围灯配置
+	std::unique_ptr<InfortechDef::DGAmbientCfg> getDGAmbientCfg(bool isInit = false);
+
+
 	// 获取鼠标所有按键的配置信息
 	std::unique_ptr<InfortechDef::AllBtnCfg> getButtonCfg();
 	// 获取鼠标传感器配置信息
 	std::unique_ptr<InfortechDef::SensorCfg> getSensorCfg();
 	// 获取鼠标电感轴配置
 	std::unique_ptr<InfortechDef::AxisCfg> getAxisCfgInfo(uint32_t keyId);
-	// 获取当前可用灯珠数
-	uint32_t getCurLedNum();
-	// 获取接收器氛围灯配置
-	std::unique_ptr<InfortechDef::DGAmbientCfg> getDGAmbientCfg();
 
 
 	// 设置基础按键功能（如将按键映射为计算器、音量调节等）
@@ -78,8 +90,10 @@ public:
 	std::unique_ptr<InfortechDef::AllBtnCfg> setFireKeyInf(uint32_t keyId, InfortechDef::FireKeyInf fireKeyData);
 	// 设置快捷键
 	std::unique_ptr<InfortechDef::AllBtnCfg> setShortcutKeyInf(uint32_t keyId, InfortechDef::ComboKeyInf shortcutKeyData);
-	// 设置宏按键，autoMacroId：自动生成宏 ID
-	std::unique_ptr<InfortechDef::AllBtnCfg> setMacroKeyInf(uint32_t keyId, InfortechDef::MacroKeyInf macroKeyData, bool autoMacroId = false);
+	// 设置宏按键
+	std::unique_ptr<InfortechDef::AllBtnCfg> setMacroKeyInf(uint32_t keyId, InfortechDef::MacroKeyData macroKeyData);
+	// 设置宏按键（自定义宏 ID）
+	std::unique_ptr<InfortechDef::AllBtnCfg> setMacroKeyInf(uint32_t keyId, InfortechDef::MacroKeyInf macroKeyInf);
 
 
 	// 设置轮询率，rate 范围：{125, 250, 500, 1000, 2000, 4000, 8000}
@@ -192,6 +206,14 @@ public:
 	bool recoverAxisCalibrate(uint32_t keyId);
 
 
+	// 加载壁纸
+	std::vector<uint8_t> loadWallpaperFile(const std::string& filePath);
+	// 设置接收器壁纸
+	bool setReceiverWallpaper(const std::vector<uint8_t>& wpBuffer);
+	// 设置接收器显示内容
+	std::unique_ptr<InfortechDef::DgCfg> setDgScreenContent(const InfortechDef::ScreenContent content);
+
+
 	// 加载固件
 	std::vector<uint8_t> loadFwFile(const std::string& filePath);
 	// 读取固件信息
@@ -208,12 +230,6 @@ public:
 	bool exportConfigFile(std::string fileName);
 	// 导入配置文件
 	bool importConfigFile(std::string fileName);
-
-
-	// 加载壁纸
-	std::vector<uint8_t> loadWallpaperFile(const std::string& filePath);
-	// 设置接收器壁纸
-	bool setReceiverWallpaper(const std::vector<uint8_t>& wpBuffer);
 
 private:
 	// 单例
